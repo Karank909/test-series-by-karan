@@ -11,9 +11,24 @@ const emailOf = (u: string) => `${u.trim().toLowerCase()}@typing-by-karan.vercel
 export interface Me { id: string; username: string; full_name: string; role: 'admin' | 'student'; batch: string; phone: string; active: boolean }
 export interface Attempt { c: number; w: number; last: string }
 export interface Mistake { st: number; due: string }
-export interface Result { kind: string; s?: string; c?: string; score: number; total: number; date: string; secs: number }
+export interface Result { kind: string; s?: string; c?: string; score: number; total: number; date: string; secs: number; testId?: string; marks?: number; max?: number }
 export interface Progress { att: Record<string, Attempt>; mis: Record<string, Mistake>; daily: Record<string, number>; results: Result[]; chaptersRead: Record<string, string> }
-export interface Content { notice?: string; questions?: Q[]; notes?: { id: string; c: string; t: string; pts: string[] }[]; examDate?: string; examName?: string }
+/** A test the admin builds: random (or fixed) questions from chosen subjects/chapters, own timing and marking. */
+export interface SeriesTest {
+  id: string; title: string; note?: string
+  /** subject ids ('cg') or chapter ids ('cg.rivers') */
+  sources: string[]
+  count: number; mins: number; marks: number; negOn: boolean; neg: number
+  /** true = everyone gets the same questions (fair rank list); false = new random set each attempt */
+  fixed: boolean
+  /** 0 = unlimited */
+  attempts: number
+  start?: string; end?: string; published: boolean; showAns: boolean; created: string
+}
+export interface Settings { mockMinsPerQ?: number; mockNegOn?: boolean; mockNeg?: number; chapterMinsPerQ?: number }
+export interface Content { notice?: string; questions?: Q[]; notes?: { id: string; c: string; t: string; pts: string[] }[]; examDate?: string; examName?: string
+  tests?: SeriesTest[]; edits?: Record<string, Q>; hidden?: string[]; settings?: Settings }
+export interface AttemptRow { id?: number; user_id: string; test_id: string; name: string; marks: number; max_marks: number; correct: number; wrong: number; skipped: number; secs: number; created_at?: string }
 export type Sync = 'idle' | 'saving' | 'saved' | 'offline'
 
 export const emptyProgress = (): Progress => ({ att: {}, mis: {}, daily: {}, results: [], chaptersRead: {} })
@@ -154,3 +169,19 @@ export const adminCreate = (a: { username: string; full_name: string; password: 
   rpc('admin_create_user', { p_username: a.username, p_full_name: a.full_name, p_password: a.password, p_batch: a.batch, p_phone: a.phone, p_role: 'student' })
 export const adminSetPassword = (id: string, pw: string) => rpc('admin_set_password', { p_user: id, p_password: pw })
 export const adminSetActive = (u: StudentRow, active: boolean) => rpc('admin_update_user', { p_user: u.id, p_full_name: u.full_name, p_batch: u.batch, p_phone: u.phone, p_active: active })
+
+// ---------------------------------------------------------------- test-series attempts (rank list)
+export async function saveAttemptRow(r: Omit<AttemptRow, 'user_id' | 'name'>) {
+  const me = st.me; if (!me) return
+  const { error } = await sb.from('ts_attempts').insert({ ...r, user_id: me.id, name: me.full_name })
+  if (error) console.warn('attempt not saved', error.message)
+}
+export async function attemptsFor(testId: string): Promise<AttemptRow[]> {
+  const { data, error } = await sb.from('ts_attempts').select('*').eq('test_id', testId).order('marks', { ascending: false }).order('secs', { ascending: true }).limit(500)
+  if (error) throw new Error(friendlyError(error))
+  return (data ?? []) as AttemptRow[]
+}
+export async function deleteAttempts(testId: string) {
+  const { error } = await sb.from('ts_attempts').delete().eq('test_id', testId)
+  if (error) throw new Error(friendlyError(error))
+}

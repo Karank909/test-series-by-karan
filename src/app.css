@@ -161,3 +161,25 @@ html[data-theme='dark'] .cbt-tabs { background: #16213a; }
   .cbt-cand { display: none; }
 }
 @media (max-width: 600px) { .cbt-qtext { font-size: 17px; } .cbt-actions .btn { flex: 1 1 45%; } .cbt-brand span { display: none; } }
+
+/* test series list */
+.ser-list { display: flex; flex-direction: column; gap: 10px; }
+.ser-card { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid #1f4aa8; padding: 14px 16px; }
+.ser-card.upcoming { border-left-color: var(--orange); } .ser-card.ended { border-left-color: var(--line-2); opacity: .8; }
+.ser-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; } .ser-main b { font-size: 16px; }
+.ser-meta { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); } .ser-meta span { display: inline-flex; gap: 5px; align-items: center; } .ser-meta .neg { color: var(--bad); font-weight: 600; }
+.ser-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.me-row td { background: var(--brand-soft) !important; font-weight: 700; }
+.rank-line { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: #1f4aa8; margin: 8px 0 0 !important; }
+/* admin: source picker + question bank */
+.src-pick { display: flex; flex-direction: column; border: 1px solid var(--line); }
+.src-subj { border-bottom: 1px solid var(--line); } .src-subj:last-child { border-bottom: 0; }
+.src-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; flex-wrap: wrap; }
+.src-ch { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; padding: 8px 12px 12px 36px; background: var(--bg); }
+.chk { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; } .chk input { width: 17px; height: 17px; accent-color: #1f4aa8; flex: none; }
+.qlist { display: flex; flex-direction: column; gap: 8px; }
+.qrow { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; }
+.qrow.off { opacity: .55; }
+.qrow-main { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 4px; }
+.qrow-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); } .qrow-opts .right { color: var(--ok); font-weight: 700; }
+.qform { border-left: 5px solid #1f4aa8; }

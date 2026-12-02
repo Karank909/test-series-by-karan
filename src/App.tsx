@@ -3,7 +3,7 @@ import { Home, SubjectsPage, SubjectPage, ChapterPage, TestsPage, QuizPage, Resu
 import { Admin } from './admin'
 import { ExamPage } from './exam'
 import { Login } from './login'
-import { initCloud, useCloud, logout } from './lib/cloud'
+import { initCloud, useCloud, logout, type SeriesTest } from './lib/cloud'
 import { buildQuiz, type Kind, type Quiz } from './lib/engine'
 import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
@@ -52,7 +52,7 @@ export default function App() {
     return () => { removeEventListener('popstate', onPop); removeEventListener('beforeunload', onUnload) }
   }, [LEAVE])
 
-  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number } = {}) => {
+  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest } = {}) => {
     const q = buildQuiz(kind, opts)
     if (!q) { alert(t('noq')); return }
     setQuiz(q); setDone(null); go('quiz', true); inTest.current = q.mode === 'exam'

@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import type { Q, Topic } from './data/types'
-import { useCloud, updateProgress, type Progress } from './lib/cloud'
-import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, type Kind, type Quiz } from './lib/engine'
+import { useCloud, getCloud, updateProgress, attemptsFor, type Progress, type SeriesTest, type AttemptRow } from './lib/cloud'
+import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, poolFor, testWindow, type Kind, type Quiz } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 import { t, nm, getLang } from './lib/i18n'
 import { scene } from './components/scene'
 import type { Done } from './App'
 
 export type Nav = (route: string, force?: boolean) => void
-type Start = (k: Kind, o?: { s?: string; c?: string; n?: number }) => void
+type Start = (k: Kind, o?: { s?: string; c?: string; n?: number; test?: SeriesTest }) => void
 const L = 'ABCD'
 const pctOf = (a: number, b: number) => b ? Math.round(a * 100 / b) : 0
 const fmtD = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
@@ -19,11 +19,13 @@ function Bar({ name, pct }: { name: string; pct: number | null }) {
   return <div className="hbar"><span>{name}</span><div className={`progress-line ${pct == null ? '' : pct < 50 ? 'low' : pct < 75 ? 'mid' : ''}`}><div style={{ width: `${pct ?? 0}%` }} /></div><span className="n">{pct == null ? '—' : pct + '%'}</span></div>
 }
 const subjAcc = (p: Progress, sid: string) => accOf(p, id => id.startsWith(sid + '.'))
+const getCloud_title = (id?: string) => (getCloud().content.tests ?? []).find(x => x.id === id)?.title ?? t('ser.h')
 /** Name of a test/practice in the interface language. */
 export function kindName(kind: string, sid?: string, cid?: string, n?: number) {
   if (kind === 'mock') return t('k.mock', { n: n ?? 0 })
   if (kind === 'daily') return t('k.daily')
   if (kind === 'revise') return t('k.revise')
+  if (kind === 'series') return getCloud_title(sid)
   if (kind === 'subject-test') { const s = subject(sid ?? ''); return `${t('k.subject-test')} · ${s ? nm(s) : ''}` }
   const c = chapter(cid ?? ''); return `${t(kind === 'practice' ? 'k.practice' : 'k.chapter-test')} · ${c ? nm(c.c) : ''}`
 }
@@ -191,6 +193,51 @@ export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Sta
   )
 }
 
+
+// ================================================================ TEST SERIES (made by admin)
+const fmtDT = (d?: string) => d ? new Date(d).toLocaleString(getLang() === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : ''
+function SeriesList({ start }: { start: Start }) {
+  const { content, prog: p, me } = useCloud()
+  const [rank, setRank] = useState<SeriesTest | null>(null)
+  const tests = (content.tests ?? []).filter(T => T.published || me?.role === 'admin').slice().reverse()
+  return <Section title={t('ser.h')} icon="trophy" sub={t('ser.sub')}>
+    {!tests.length ? <div className="empty"><Icon name="info" /> {t('ser.none')}</div> :
+      <div className="ser-list">{tests.map(T => {
+        const w = testWindow(T), mine = p.results.filter(r => r.testId === T.id), used = mine.length
+        const best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
+        const left = !T.attempts || used < T.attempts
+        const avail = Math.min(T.count, poolFor(T.sources).length)
+        return <div key={T.id} className={`ser-card ${w}`}>
+          <div className="ser-main"><b className="hi">{T.title}{!T.published && <span className="tag">draft</span>}</b>
+            {T.note && <span className="muted small hi">{T.note}</span>}
+            <div className="ser-meta"><span><Icon name="tests" size={12} /> {t('ser.q', { n: avail })}</span><span><Icon name="clock" size={12} /> {t('ser.min', { n: T.mins })}</span>
+              <span className={T.negOn ? 'neg' : ''}><Icon name="target" size={12} /> {T.negOn ? t('ser.neg', { n: T.neg }) : t('ser.noneg')}</span>
+              {w === 'upcoming' && <span><Icon name="today" size={12} /> {t('ser.upcoming', { d: fmtDT(T.start) })}</span>}
+              {w === 'live' && T.end && <span><Icon name="hourglass" size={12} /> {t('ser.until', { d: fmtDT(T.end) })}</span>}
+              {w === 'ended' && <span className="neg">{t('ser.ended')}</span>}
+              {T.attempts > 0 && <span>{t('ser.done', { n: used, m: T.attempts })}</span>}{best != null && <span className="ok-txt">{t('ser.best', { n: best })}</span>}</div></div>
+          <div className="ser-acts"><button className="btn" onClick={() => setRank(T)}><Icon name="medal" size={13} /> {t('ser.rank')}</button>
+            <button className="btn primary" disabled={w !== 'live' || !left || !avail} onClick={() => start('series', { test: T })}><Icon name="play" size={13} /> {left ? t('ser.start') : t('ser.limit')}</button></div>
+        </div> })}</div>}
+    {rank && <RankList test={rank} close={() => setRank(null)} />}
+  </Section>
+}
+export function RankList({ test, close }: { test: SeriesTest; close: () => void }) {
+  const { me } = useCloud()
+  const [rows, setRows] = useState<AttemptRow[] | null>(null), [err, setErr] = useState('')
+  useEffect(() => { attemptsFor(test.id).then(setRows).catch(e => setErr(e.message)) }, [test.id])
+  // best attempt per student
+  const best = rows ? Object.values(rows.reduce<Record<string, AttemptRow>>((m, r) => { const b = m[r.user_id]; if (!b || r.marks > b.marks || (r.marks === b.marks && r.secs < b.secs)) m[r.user_id] = r; return m }, {})).sort((a, b) => b.marks - a.marks || a.secs - b.secs) : []
+  return <div className="cbt-modal" role="dialog" aria-modal="true" onClick={e => { if (e.target === e.currentTarget) close() }}><div className="cbt-dialog">
+    <h2>{t('rank.h')} — <span className="hi">{test.title}</span></h2>
+    {err ? <p className="bad-txt">{err}</p> : !rows ? <p className="muted">{t('loading')}</p> : !best.length ? <p className="muted">{t('rank.empty')}</p> :
+      <div className="tbl-wrap"><table className="tbl"><thead><tr><th>#</th><th>{t('rank.name')}</th><th>{t('rank.marks')}</th><th>✓ / ✗</th><th>{t('rank.time')}</th></tr></thead><tbody>
+        {best.map((r, i) => <tr key={r.user_id} className={r.user_id === me?.id ? 'me-row' : ''}><td>{i + 1}</td><td>{r.name}</td><td><b>{+r.marks}</b> / {+r.max_marks}</td><td>{r.correct} / {r.wrong}</td><td>{Math.floor(r.secs / 60)}:{String(r.secs % 60).padStart(2, '0')}</td></tr>)}
+      </tbody></table></div>}
+    <div><button className="btn" onClick={close}>{t('close')}</button></div>
+  </div></div>
+}
+
 // ================================================================ TESTS
 export function TestsPage({ start }: { start: Start }) {
   const { prog: p } = useCloud()
@@ -199,6 +246,7 @@ export function TestsPage({ start }: { start: Start }) {
   return (
     <div className="page">
       <PageHead title={t('tests.h')} sub={t('tests.sub')} icon="tests" />
+      <SeriesList start={start} />
       <div className="tiles2">
         <button className="tile2 t-blue" onClick={() => start('mock', { n: 100 })}><span className="tile2-ic tone-grad"><Icon name="tests" size={22} /></span><span className="tile2-body"><b>{t('mock100')}</b><span>{t('mock100.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
         <button className="tile2 t-teal" onClick={() => start('mock', { n: 50 })}><span className="tile2-ic tone-teal"><Icon name="hourglass" size={22} /></span><span className="tile2-body"><b>{t('mock50')}</b><span>{t('mock50.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
@@ -295,6 +343,14 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
 // ================================================================ RESULT
 export function ResultPage({ done, go, start }: { done: Done; go: Nav; start: Start }) {
   const z = done.quiz, exam = z.mode === 'exam'
+  const mk = marksOf(z), showMarks = !!z.neg || z.marks !== 1 || z.kind === 'series'
+  const showAns = !z.test || z.test.showAns
+  const { me } = useCloud()
+  const [rank, setRank] = useState<{ r: number; n: number } | null>(null)
+  useEffect(() => { if (!z.test) return; const id = setTimeout(() => attemptsFor(z.test!.id).then(rows => {
+    const best: Record<string, number> = {}; for (const r of rows) best[r.user_id] = Math.max(best[r.user_id] ?? -1e9, +r.marks)
+    const vals = Object.values(best).sort((a, b) => b - a); const mine = best[me?.id ?? ''] ?? mk.marks
+    setRank({ r: vals.indexOf(mine) + 1 || vals.length + 1, n: Math.max(vals.length, 1) }) }).catch(() => {}), 1500); return () => clearTimeout(id) }, [z.test, me?.id, mk.marks])
   const list = z.qs.map((q, k) => ({ q, a: z.ans[k] })).filter(x => exam || x.a >= 0)
   const score = list.filter(x => x.a === x.q.a).length, tot = list.length, pct = pctOf(score, tot)
   const wrong = list.filter(x => x.a >= 0 && x.a !== x.q.a).length, skipped = list.filter(x => x.a < 0).length
@@ -306,19 +362,20 @@ export function ResultPage({ done, go, start }: { done: Done; go: Nav; start: St
       <div className={`result-hero ${pct >= 60 ? 'pass' : ''}`}>
         <div className="score-ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--g1)" /><stop offset="1" stopColor="var(--g2)" /></linearGradient></defs>
           <circle cx="75" cy="75" r={R} className="bg" /><circle cx="75" cy="75" r={R} className="fg" strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} /></svg>
-          <div className="lbl"><b>{pct}%</b><span>{score} / {tot}</span></div></div>
+          <div className="lbl"><b>{showMarks ? mk.marks : pct + '%'}</b><span>{showMarks ? `${t('r.marks')} / ${mk.max}` : `${score} / ${tot}`}</span></div></div>
         <div className="rh-text"><h2 className="hi">{pct >= 80 ? t('r.great') : pct >= 60 ? t('r.good') : pct >= 40 ? t('r.ok') : t('r.low')}</h2>
-          <p className="hi">{kindName(z.kind, z.s, z.c, z.qs.length)}. {t('r.p')}</p>
+          <p className="hi">{z.test ? z.test.title : kindName(z.kind, z.s, z.c, z.qs.length)}. {t('r.p')}</p>
+          {rank && <p className="rank-line"><Icon name="medal" size={14} /> {t('r.rank', { r: rank.r, n: rank.n })}</p>}
           <div className="rh-chips"><span className="stat-pill"><Icon name="ok" size={12} /><b>{score}</b> {t('r.right')}</span><span className="stat-pill"><Icon name="bad" size={12} /><b>{wrong}</b> {t('r.wrong')}</span>
             {exam && <span className="stat-pill"><Icon name="info" size={12} /><b>{skipped}</b> {t('r.skip')}</span>}<span className="stat-pill"><Icon name="clock" size={12} /><b>{Math.floor(done.secs / 60)}:{String(done.secs % 60).padStart(2, '0')}</b> {t('r.min')}</span></div>
           <div className="row gap wrap" style={{ marginTop: 14 }}>
-            <button className="btn primary" onClick={() => start(z.kind, { s: z.s, c: z.c, n: z.kind === 'mock' ? z.qs.length : undefined })}><Icon name="retry" size={13} /> {t('r.again')}</button>
+            {z.kind !== 'series' && <button className="btn primary" onClick={() => start(z.kind, { s: z.s, c: z.c, n: z.kind === 'mock' ? z.qs.length : undefined })}><Icon name="retry" size={13} /> {t('r.again')}</button>}
             {z.c && <button className="btn" onClick={() => go('chapter:' + z.c)}><Icon name="read" size={13} /> {t('readNotes')}</button>}
             <button className="btn ghost" onClick={() => go('home')}><Icon name="home" size={13} /> {t('nav.home')}</button></div></div>
       </div>
       {Object.keys(bySubj).length > 1 && <div className="panel"><h3 style={{ margin: 0 }}>{t('r.bySubj')}</h3>{Object.entries(bySubj).map(([k, v]) => <Bar key={k} name={`${subject(k) ? nm(subject(k)!) : k} (${v.c}/${v.t})`} pct={pctOf(v.c, v.t)} />)}</div>}
       <Section title={t('r.review')} icon="list">
-        <div className="qcard">{list.map(({ q, a }, k) => <ReviewRow key={k} n={k + 1} q={q} a={a} />)}</div>
+        {showAns ? <div className="qcard">{list.map(({ q, a }, k) => <ReviewRow key={k} n={k + 1} q={q} a={a} />)}</div> : <div className="empty"><Icon name="lock" /> {t('r.hidden')}</div>}
       </Section>
     </div>
   )
@@ -353,7 +410,7 @@ export function MistakesPage({ start }: { start: Start }) {
 export function ProgressPage() {
   const { prog: p } = useCloud()
   const tests = p.results.filter(r => r.kind !== 'practice').slice().reverse()
-  const name = (r: Progress['results'][number]) => kindName(r.kind, r.s, r.c, r.total)
+  const name = (r: Progress['results'][number]) => kindName(r.kind, r.kind === 'series' ? r.testId : r.s, r.c, r.total)
   return (
     <div className="page">
       <PageHead title={t('nav.progress')} sub={t('prog.sub')} icon="progress" tone="green" />
@@ -366,7 +423,7 @@ export function ProgressPage() {
         </div>
         <div className="panel"><h3 style={{ margin: 0 }}>{t('prog.tests')}</h3>
           {tests.length ? <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>{t('col.test')}</th><th>{t('col.score')}</th><th>{t('col.date')}</th></tr></thead><tbody>
-            {tests.slice(0, 40).map((r, i) => <tr key={i}><td className="hi">{name(r)}</td><td>{r.score}/{r.total} ({pctOf(r.score, r.total)}%)</td><td>{fmtD(r.date)}</td></tr>)}</tbody></table></div>
+            {tests.slice(0, 40).map((r, i) => <tr key={i}><td className="hi">{name(r)}</td><td>{r.marks != null && r.max ? `${r.marks}/${r.max}` : `${r.score}/${r.total} (${pctOf(r.score, r.total)}%)`}</td><td>{fmtD(r.date)}</td></tr>)}</tbody></table></div>
             : <p className="muted">{t('prog.none')}</p>}
         </div>
       </div>

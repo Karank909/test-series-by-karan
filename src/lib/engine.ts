@@ -1,10 +1,17 @@
 import { BUILT_IN, MOCK_MIX, SUBJECTS } from '../data'
 import type { Q } from '../data/types'
-import { getCloud, updateProgress, type Progress } from './cloud'
+import { getCloud, updateProgress, saveAttemptRow, type Progress, type SeriesTest } from './cloud'
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 export const addDays = (k: string, n: number) => { const d = new Date(k + 'T00:00'); d.setDate(d.getDate() + n); return dayKey(d) }
-export const allQuestions = (): Q[] => BUILT_IN.concat((getCloud().content.questions ?? []).map(q => ({ ...q, custom: true })))
+/** Built-in questions with the admin's edits applied and hidden ones removed, plus the admin's own questions. */
+export const allQuestions = (withHidden = false): Q[] => {
+  const c = getCloud().content, ed = c.edits ?? {}, hid = new Set(c.hidden ?? [])
+  return BUILT_IN.map(q => ed[q.id] ? { ...q, ...ed[q.id], id: q.id } : q).concat((c.questions ?? []).map(q => ({ ...q, custom: true })))
+    .filter(q => withHidden || !hid.has(q.id))
+}
+/** Questions for a list of subject ids and/or chapter ids. */
+export const poolFor = (sources: string[]) => { const set = new Set(sources); return allQuestions().filter(q => set.has(q.s) || set.has(q.c)) }
 export const shuffle = <T,>(a: T[], r = Math.random) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 const seeded = (s: string) => { let h = 1779033703 ^ s.length; for (const c of s) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19 } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296 } }
 
@@ -41,15 +48,17 @@ export function record(qs: { q: Q; ok: boolean }[]) {
   })
 }
 
-export type Kind = 'practice' | 'chapter-test' | 'subject-test' | 'mock' | 'daily' | 'revise'
+export type Kind = 'practice' | 'chapter-test' | 'subject-test' | 'mock' | 'daily' | 'revise' | 'series'
 export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode: 'instant' | 'exam'; qs: Q[]; ans: number[]; i: number; shown: boolean; start: number; end: number; armed: boolean
   /** CBT state: visited + marked-for-review per question; started after the instructions screen */
-  visited: boolean[]; marked: boolean[]; started: boolean; mins: number }
+  visited: boolean[]; marked: boolean[]; started: boolean; mins: number
+  /** marks per correct answer and per wrong answer (0 = no negative marking) */
+  marks: number; neg: number; test?: SeriesTest }
 
 /** Options are shuffled every time so answer positions can't be memorised. */
 const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
 
-export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number } = {}): Quiz | null {
+export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest } = {}): Quiz | null {
   const all = allQuestions(), p = getCloud().prog
   let qs: Q[] = [], title = ''
   if (kind === 'practice' || kind === 'chapter-test') {
@@ -71,13 +80,22 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
     const fresh = shuffle(all.filter(q => !ids.has(q.id)), r).sort((a, b) => (p.att[a.id] ? 1 : 0) - (p.att[b.id] ? 1 : 0))
     qs = shuffle(due.concat(fresh).slice(0, 20)); title = 'डेली 20'
   }
+  else if (kind === 'series' && opts.test) {
+    const T = opts.test, pool = poolFor(T.sources)
+    qs = shuffle(pool, T.fixed ? seeded('test:' + T.id) : Math.random).slice(0, T.count)
+    title = T.title
+  }
   if (!qs.length) return null
   const mode = kind === 'practice' || kind === 'daily' || kind === 'revise' ? 'instant' : 'exam'
   const now = Date.now()
   if (mode === 'exam') { const order = Object.keys(MOCK_MIX); qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) } // sections in a fixed order, like the real paper
-  const mins = Math.round(qs.length * 1.35)
+  const set = getCloud().content.settings ?? {}
+  const T = opts.test
+  const mins = T ? T.mins : Math.max(1, Math.round(qs.length * (kind === 'mock' || kind === 'subject-test' ? (set.mockMinsPerQ ?? 1.35) : (set.chapterMinsPerQ ?? 1))))
+  const marks = T ? T.marks : 1
+  const neg = T ? (T.negOn ? T.neg : 0) : (mode === 'exam' && set.mockNegOn ? (set.mockNeg ?? 0.25) : 0)
   return { kind, title, s: opts.s, c: opts.c, mode, qs: qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
-    visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins }
+    visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T }
 }
 
 /** Save a finished test/practice into progress. Returns seconds spent. */
@@ -87,8 +105,23 @@ export function saveAttempt(z: Quiz): number {
   const score = z.qs.reduce((s, q, k) => s + (z.ans[k] === q.a ? 1 : 0), 0)
   const answered = z.ans.filter(a => a >= 0).length
   const secs = Math.round((Date.now() - z.start) / 1000)
-  if (answered) updateProgress(p => ({ ...p,
-    results: [...p.results, { kind: z.kind, s: z.s, c: z.c, score, total: exam ? z.qs.length : answered, date: new Date().toISOString(), secs }].slice(-300),
+  const wrong = z.qs.filter((q, k) => z.ans[k] >= 0 && z.ans[k] !== q.a).length
+  const marks = +(score * z.marks - wrong * z.neg).toFixed(2), max = z.qs.length * z.marks
+  if (z.kind === 'series' && z.test) saveAttemptRow({ test_id: z.test.id, marks, max_marks: max, correct: score, wrong, skipped: z.qs.length - answered, secs })
+  if (answered || z.kind === 'series') updateProgress(p => ({ ...p,
+    results: [...p.results, { kind: z.kind, s: z.s, c: z.c, score, total: exam ? z.qs.length : answered, date: new Date().toISOString(), secs, testId: z.test?.id, marks, max }].slice(-300),
     daily: z.kind === 'daily' ? { ...p.daily, [dayKey()]: score } : p.daily }))
   return secs
+}
+
+/** Marks for a finished quiz (with negative marking). */
+export const marksOf = (z: Quiz) => {
+  const correct = z.qs.filter((q, k) => z.ans[k] === q.a).length, wrong = z.qs.filter((q, k) => z.ans[k] >= 0 && z.ans[k] !== q.a).length
+  return { correct, wrong, skipped: z.qs.length - correct - wrong, marks: +(correct * z.marks - wrong * z.neg).toFixed(2), max: z.qs.length * z.marks }
+}
+/** Is a series test open right now? */
+export function testWindow(T: SeriesTest, now = Date.now()): 'upcoming' | 'live' | 'ended' {
+  if (T.start && now < Date.parse(T.start)) return 'upcoming'
+  if (T.end && now > Date.parse(T.end)) return 'ended'
+  return 'live'
 }

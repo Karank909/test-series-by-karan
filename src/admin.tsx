@@ -1,59 +1,244 @@
-import { useEffect, useState } from 'react'
-import { SUBJECTS, subject } from './data'
+import { useEffect, useMemo, useState } from 'react'
+import { SUBJECTS, subject, chapter } from './data'
 import type { Q } from './data/types'
-import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, type StudentRow } from './lib/cloud'
-import { allQuestions } from './lib/engine'
+import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, attemptsFor, deleteAttempts, type StudentRow, type SeriesTest, type AttemptRow } from './lib/cloud'
+import { allQuestions, poolFor, testWindow } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 
 const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'
+const fmtDT = (d?: string) => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'
 const L = 'ABCD'
+type Flash = (m: string) => void
+type Tab = 'students' | 'series' | 'questions' | 'settings'
 
 export function Admin() {
-  const { content } = useCloud()
-  const [rows, setRows] = useState<StudentRow[] | null>(null)
-  const [err, setErr] = useState('')
-  const [msg, setMsg] = useState('')
-  const [tab, setTab] = useState<'students' | 'content'>('students')
-  const load = () => adminList().then(setRows).catch(e => setErr(e.message))
-  useEffect(() => { load() }, [])
-  const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(''), 6000) }
-  const students = (rows ?? []).filter(r => r.role === 'student')
-  const active = students.filter(r => r.summary?.answered)
+  const [msg, setMsg] = useState(''), [err, setErr] = useState('')
+  const [tab, setTab] = useState<Tab>('series')
+  const flash: Flash = m => { setMsg(m); setErr(''); setTimeout(() => setMsg(''), 6000) }
+  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['settings', 'Settings, notice & notes', 'rules']]
   return (
     <div className="page">
-      <PageHead title="Admin panel" sub="Students share one account with Typing by Karan. Here you see their test-series progress and manage questions and notes." icon="admin" />
+      <PageHead title="Admin panel" sub="Build test series, manage every question, set timing and negative marking, and follow your students." icon="admin" />
       {msg && <div className="day-note done"><Icon name="ok" size={14} /> {msg}</div>}
       {err && <div className="notice"><span className="badge-ic tone-red"><Icon name="bad" /></span><div><b>Error</b><p>{err}</p></div></div>}
-      <div className="seg" style={{ alignSelf: 'flex-start' }}>
-        <button className={tab === 'students' ? 'on' : ''} onClick={() => setTab('students')}><Icon name="users" size={14} />Students</button>
-        <button className={tab === 'content' ? 'on' : ''} onClick={() => setTab('content')}><Icon name="edit" size={14} />Questions, notes & notice</button>
-      </div>
-
-      {tab === 'students' && <>
-        <div className="kpi-row">
-          <div className="kpi kpi-blue"><div className="kpi-top"><span className="kpi-label">Students</span><span className="kpi-ic"><Icon name="users" size={15} /></span></div><div className="kpi-val">{students.length}</div><div className="kpi-sub">{active.length} have started</div></div>
-          <div className="kpi kpi-violet"><div className="kpi-top"><span className="kpi-label">Tests taken</span><span className="kpi-ic"><Icon name="tests" size={15} /></span></div><div className="kpi-val">{students.reduce((a, r) => a + (r.summary?.tests ?? 0), 0)}</div><div className="kpi-sub">by all students</div></div>
-          <div className="kpi kpi-orange"><div className="kpi-top"><span className="kpi-label">Class accuracy</span><span className="kpi-ic"><Icon name="target" size={15} /></span></div><div className="kpi-val">{active.length ? Math.round(active.reduce((a, r) => a + (r.summary?.acc ?? 0), 0) / active.length) + '%' : '—'}</div><div className="kpi-sub">average of students</div></div>
-          <div className="kpi kpi-red"><div className="kpi-top"><span className="kpi-label">Question bank</span><span className="kpi-ic"><Icon name="list" size={15} /></span></div><div className="kpi-val">{allQuestions().length}</div><div className="kpi-sub">{(content.questions ?? []).length} added by you</div></div>
-        </div>
-        <Section title="Class weak subjects" icon="chart">
-          <div className="panel">{SUBJECTS.map(s => { const vals = active.map(r => r.summary?.bySubject?.[s.id]).filter((v): v is number => typeof v === 'number'); const v = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null
-            return <div key={s.id} className="hbar"><span>{s.en}</span><div className={`progress-line ${v == null ? '' : v < 50 ? 'low' : v < 75 ? 'mid' : ''}`}><div style={{ width: `${v ?? 0}%` }} /></div><span className="n">{v == null ? '—' : v + '%'}</span></div> })}</div>
-        </Section>
-        <Section title="Students" icon="users" right={<button className="btn sm" onClick={load}><Icon name="sync" size={12} /> Refresh</button>}>
-          {!rows ? <div className="empty">Loading…</div> : !students.length ? <div className="empty">No students yet — create the first one below (you can make one for yourself too).</div> :
-            <div className="tbl-wrap"><table className="tbl stack admin-tbl"><thead><tr><th>Name</th><th>Username</th><th>Accuracy</th><th>Seen</th><th>Tests</th><th>Best</th><th>Mistakes</th><th>Last</th><th></th></tr></thead><tbody>
-              {students.map(r => <StudentLine key={r.id} r={r} onDone={(m) => { flash(m); load() }} onErr={setErr} />)}
-            </tbody></table></div>}
-        </Section>
-        <CreateStudent onDone={(m) => { flash(m); load() }} />
-      </>}
-
-      {tab === 'content' && <ContentAdmin flash={flash} setErr={setErr} />}
+      <div className="seg" style={{ alignSelf: 'flex-start', flexWrap: 'wrap' }}>{TABS.map(([k, l, ic]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}><Icon name={ic} size={14} />{l}</button>)}</div>
+      {tab === 'series' && <SeriesAdmin flash={flash} setErr={setErr} />}
+      {tab === 'questions' && <QuestionAdmin flash={flash} setErr={setErr} />}
+      {tab === 'students' && <StudentsAdmin flash={flash} setErr={setErr} />}
+      {tab === 'settings' && <SettingsAdmin flash={flash} setErr={setErr} />}
     </div>
   )
 }
+const useSave = (flash: Flash, setErr: (e: string) => void) => async (patch: Parameters<typeof saveContent>[0], m: string) => { try { await saveContent(patch); flash(m); return true } catch (e) { setErr((e as Error).message); return false } }
 
+// ================================================================ SOURCE PICKER (subjects + chapters, multi-select)
+function SourcePicker({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const set = new Set(value)
+  const [open, setOpen] = useState<string | null>(value.find(v => v.includes('.'))?.split('.')[0] ?? null)
+  const count = (src: string[]) => poolFor(src).length
+  const toggleSubject = (sid: string) => {
+    const next = value.filter(v => v !== sid && !v.startsWith(sid + '.'))
+    onChange(set.has(sid) ? next : [...next, sid])
+  }
+  const toggleChapter = (sid: string, cid: string) => {
+    const s = subject(sid)!
+    let next = value.filter(v => v !== cid)
+    if (set.has(sid)) next = [...next.filter(v => v !== sid), ...s.chapters.map(c => `${sid}.${c.id}`).filter(x => x !== cid)]
+    else if (!set.has(cid)) next = [...next, cid]
+    onChange(next)
+  }
+  return <div className="src-pick">
+    {SUBJECTS.map(s => { const chosenCh = s.chapters.filter(c => set.has(`${s.id}.${c.id}`)).length; const all = set.has(s.id)
+      return <div key={s.id} className="src-subj">
+        <div className="src-row">
+          <label className="chk"><input type="checkbox" checked={all} ref={el => { if (el) el.indeterminate = !all && chosenCh > 0 }} onChange={() => toggleSubject(s.id)} /> <b className="hi">{s.hi}</b> <span className="muted small">{s.en} · {count([s.id])} Q</span></label>
+          <button type="button" className="btn sm ghost" onClick={() => setOpen(open === s.id ? null : s.id)}>{open === s.id ? 'Hide topics' : `Pick topics${chosenCh ? ` (${chosenCh})` : ''}`}</button>
+        </div>
+        {open === s.id && <div className="src-ch">{s.chapters.map(c => { const cid = `${s.id}.${c.id}`; return <label key={cid} className="chk"><input type="checkbox" checked={all || set.has(cid)} onChange={() => toggleChapter(s.id, cid)} /> <span className="hi">{c.hi}</span> <span className="muted small">{count([cid])}</span></label> })}</div>}
+      </div> })}
+  </div>
+}
+const srcLabel = (sources: string[]) => sources.map(x => x.includes('.') ? chapter(x)?.c.hi ?? x : subject(x)?.hi ?? x).join(', ')
+
+// ================================================================ TEST SERIES
+const blank = (): SeriesTest => ({ id: 't' + Date.now(), title: '', note: '', sources: [], count: 50, mins: 60, marks: 1, negOn: true, neg: 0.25, fixed: true, attempts: 1, published: false, showAns: true, created: new Date().toISOString() })
+const toLocal = (iso?: string) => iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''
+function SeriesAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
+  const { content } = useCloud()
+  const save = useSave(flash, setErr)
+  const tests = content.tests ?? []
+  const [edit, setEdit] = useState<SeriesTest | null>(null)
+  const [results, setResults] = useState<SeriesTest | null>(null)
+  const [armed, setArmed] = useState('')
+  const upsert = async (T: SeriesTest) => {
+    const list = tests.some(x => x.id === T.id) ? tests.map(x => x.id === T.id ? T : x) : [...tests, T]
+    if (await save({ tests: list }, `Test "${T.title}" saved${T.published ? ' and published' : ' as draft'}.`)) setEdit(null)
+  }
+  if (edit) return <TestEditor T={edit} onSave={upsert} onCancel={() => setEdit(null)} />
+  return <>
+    <Section title="Your test series" icon="trophy" sub="Each test draws questions at random from the subjects and topics you pick. Students see published tests on their Tests page." right={<button className="btn primary" onClick={() => setEdit(blank())}><Icon name="add" size={14} /> New test</button>}>
+      {!tests.length ? <div className="empty"><Icon name="info" /> No tests yet. Press <b>New test</b> to make the first one — for example "CG GK Mock 1: 50 questions, 45 minutes, −0.25".</div> :
+        <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>Test</th><th>Questions from</th><th>Q / time</th><th>Marking</th><th>Window</th><th>Status</th><th></th></tr></thead><tbody>
+          {tests.slice().reverse().map(T => { const w = testWindow(T), avail = poolFor(T.sources).length
+            return <tr key={T.id}><td><b className="hi">{T.title}</b>{T.note && <div className="muted small hi">{T.note}</div>}</td>
+              <td className="hi small">{srcLabel(T.sources) || '—'}</td>
+              <td>{Math.min(T.count, avail)}{avail < T.count && <span className="tag bad">only {avail}</span>} · {T.mins} min</td>
+              <td>+{T.marks}{T.negOn ? ` / −${T.neg}` : ' · no negative'}</td>
+              <td className="small">{T.start || T.end ? `${fmtDT(T.start)} → ${fmtDT(T.end)}` : 'Always open'}</td>
+              <td>{T.published ? <span className="tag">{w === 'live' ? 'Live' : w === 'upcoming' ? 'Upcoming' : 'Ended'}</span> : <span className="tag bad">Draft</span>}<div className="muted small">{T.fixed ? 'Same Q for all' : 'Random each time'} · {T.attempts ? `${T.attempts} attempt(s)` : 'unlimited'}</div></td>
+              <td><div className="row gap wrap">
+                <button className="btn sm" onClick={() => setEdit({ ...T })}><Icon name="edit" size={12} /> Edit</button>
+                <button className="btn sm" onClick={() => save({ tests: tests.map(x => x.id === T.id ? { ...x, published: !x.published } : x) }, T.published ? 'Unpublished.' : 'Published — students can see it now.')}><Icon name={T.published ? 'eyeoff' : 'eye'} size={12} /> {T.published ? 'Unpublish' : 'Publish'}</button>
+                <button className="btn sm" onClick={() => setResults(T)}><Icon name="medal" size={12} /> Results</button>
+                <button className="btn sm" onClick={() => setEdit({ ...T, id: 't' + Date.now(), title: T.title + ' (copy)', published: false, created: new Date().toISOString() })}><Icon name="copy" size={12} /> Copy</button>
+                <button className="btn sm danger" onClick={() => { if (armed !== T.id) { setArmed(T.id); return } save({ tests: tests.filter(x => x.id !== T.id) }, 'Test deleted.'); setArmed('') }}><Icon name="trash" size={12} /> {armed === T.id ? 'Sure?' : 'Delete'}</button>
+              </div></td></tr> })}
+        </tbody></table></div>}
+    </Section>
+    {results && <TestResults T={results} close={() => setResults(null)} flash={flash} setErr={setErr} />}
+  </>
+}
+function TestEditor({ T: T0, onSave, onCancel }: { T: SeriesTest; onSave: (T: SeriesTest) => void; onCancel: () => void }) {
+  const [T, setT] = useState<SeriesTest>(T0)
+  const avail = useMemo(() => poolFor(T.sources).length, [T.sources])
+  const up = (p: Partial<SeriesTest>) => setT({ ...T, ...p })
+  const valid = T.title.trim() && T.sources.length && T.count > 0 && T.mins > 0
+  return <Section title={T0.title ? `Edit test: ${T0.title}` : 'New test'} icon="edit">
+    <form className="panel" onSubmit={e => { e.preventDefault(); if (valid) onSave({ ...T, title: T.title.trim() }) }}>
+      <div className="form-grid">
+        <label style={{ gridColumn: '1 / -1' }}>Test name<input className="inp" required value={T.title} placeholder="e.g. CG GK Mock Test 1" onChange={e => up({ title: e.target.value })} /></label>
+        <label style={{ gridColumn: '1 / -1' }}>Note for students (optional)<input className="inp" value={T.note ?? ''} placeholder="e.g. Rivers + waterfalls revision" onChange={e => up({ note: e.target.value })} /></label>
+      </div>
+      <h3 className="h-sub"><Icon name="subjects" size={15} /> Questions from — tick whole subjects, or open a subject and tick only some topics</h3>
+      <SourcePicker value={T.sources} onChange={v => up({ sources: v })} />
+      <p className={avail < T.count ? 'bad-txt' : 'muted'}>{avail} questions available in your selection{avail < T.count ? ` — the test will have only ${avail}.` : '.'}</p>
+      <div className="form-grid">
+        <label>Number of questions<input className="inp" type="number" min={1} max={500} value={T.count} onChange={e => up({ count: +e.target.value })} /></label>
+        <label>Time (minutes)<input className="inp" type="number" min={1} max={600} value={T.mins} onChange={e => up({ mins: +e.target.value })} /></label>
+        <label>Marks per correct answer<input className="inp" type="number" min={0.25} step={0.25} value={T.marks} onChange={e => up({ marks: +e.target.value })} /></label>
+        <label>Attempts allowed (0 = unlimited)<input className="inp" type="number" min={0} max={20} value={T.attempts} onChange={e => up({ attempts: +e.target.value })} /></label>
+      </div>
+      <div className="toggles">
+        <label className="toggle-row"><span className="tr-text"><b>Negative marking</b><span>Cut marks for every wrong answer</span></span><input type="checkbox" className="switch" checked={T.negOn} onChange={e => up({ negOn: e.target.checked })} /></label>
+        {T.negOn && <label className="toggle-row"><span className="tr-text"><b>Marks cut per wrong answer</b><span>Usual: 0.25 (¼) or 0.33 (⅓)</span></span>
+          <select className="inp" style={{ width: 110 }} value={T.neg} onChange={e => up({ neg: +e.target.value })}>{[0.25, 0.33, 0.5, 1].map(v => <option key={v} value={v}>−{v}</option>)}</select></label>}
+        <label className="toggle-row"><span className="tr-text"><b>Same questions for everyone</b><span>Fair rank list. Off = new random set every attempt</span></span><input type="checkbox" className="switch" checked={T.fixed} onChange={e => up({ fixed: e.target.checked })} /></label>
+        <label className="toggle-row"><span className="tr-text"><b>Show answers after submit</b><span>Off = students see only their marks</span></span><input type="checkbox" className="switch" checked={T.showAns} onChange={e => up({ showAns: e.target.checked })} /></label>
+      </div>
+      <div className="form-grid">
+        <label>Opens at (optional)<input className="inp" type="datetime-local" value={toLocal(T.start)} onChange={e => up({ start: e.target.value ? new Date(e.target.value).toISOString() : undefined })} /></label>
+        <label>Closes at (optional)<input className="inp" type="datetime-local" value={toLocal(T.end)} onChange={e => up({ end: e.target.value ? new Date(e.target.value).toISOString() : undefined })} /></label>
+      </div>
+      <label className="toggle-row"><span className="tr-text"><b>Publish now</b><span>Students see it on their Tests page</span></span><input type="checkbox" className="switch" checked={T.published} onChange={e => up({ published: e.target.checked })} /></label>
+      <div className="row gap wrap"><button className="btn primary" disabled={!valid}><Icon name="check" size={14} /> Save test</button><button type="button" className="btn" onClick={onCancel}>Cancel</button>
+        {!T.sources.length && <span className="muted small">Pick at least one subject or topic.</span>}</div>
+    </form>
+  </Section>
+}
+function TestResults({ T, close, flash, setErr }: { T: SeriesTest; close: () => void; flash: Flash; setErr: (e: string) => void }) {
+  const [rows, setRows] = useState<AttemptRow[] | null>(null), [armed, setArmed] = useState(false)
+  const load = () => attemptsFor(T.id).then(setRows).catch(e => setErr(e.message))
+  useEffect(() => { load() }, [T.id]) // eslint-disable-line
+  const avg = rows?.length ? (rows.reduce((a, r) => a + +r.marks, 0) / rows.length).toFixed(1) : '—'
+  return <div className="cbt-modal" role="dialog" aria-modal="true"><div className="cbt-dialog" style={{ width: 'min(900px,100%)' }}>
+    <h2>Results — <span className="hi">{T.title}</span></h2>
+    <p className="muted">{rows ? `${rows.length} attempt(s) · average ${avg} / ${T.count * T.marks}` : 'Loading…'}</p>
+    {rows && !!rows.length && <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>#</th><th>Student</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Time</th><th>Date</th></tr></thead><tbody>
+      {rows.map((r, i) => <tr key={r.id}><td>{i + 1}</td><td>{r.name}</td><td><b>{+r.marks}</b> / {+r.max_marks}</td><td>{r.correct}</td><td>{r.wrong}</td><td>{r.skipped}</td><td>{Math.floor(r.secs / 60)} min</td><td>{fmtDT(r.created_at)}</td></tr>)}
+    </tbody></table></div>}
+    <div className="row gap wrap"><button className="btn" onClick={close}>Close</button>
+      {!!rows?.length && <button className="btn danger" onClick={async () => { if (!armed) { setArmed(true); return } try { await deleteAttempts(T.id); flash('All results of this test cleared.'); load() } catch (e) { setErr((e as Error).message) } setArmed(false) }}><Icon name="eraser" size={12} /> {armed ? 'Sure? This clears the rank list' : 'Clear results'}</button>}</div>
+  </div></div>
+}
+
+// ================================================================ QUESTION BANK
+type Draft = { id?: string; c: string; q: string; qe: string; o: string[]; a: number; x: string }
+function QuestionAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
+  const { content } = useCloud()
+  const save = useSave(flash, setErr)
+  const [sid, setSid] = useState('cg'), [cid, setCid] = useState(''), [q, setQ] = useState(''), [showHidden, setShowHidden] = useState(false)
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const [page, setPage] = useState(0)
+  const hidden = new Set(content.hidden ?? [])
+  const all = allQuestions(true)
+  const list = all.filter(x => (!sid || x.s === sid) && (!cid || x.c === cid) && (showHidden || !hidden.has(x.id)) && (!q || (x.q + ' ' + x.o.join(' ')).toLowerCase().includes(q.toLowerCase())))
+  const PER = 40, pages = Math.ceil(list.length / PER)
+  const s = subject(sid)
+  const newDraft = (): Draft => ({ c: cid || `${sid}.${s?.chapters[0].id}`, q: '', qe: '', o: ['', '', '', ''], a: 0, x: '' })
+  const submit = async (d: Draft) => {
+    const ch = chapter(d.c)!; const base: Q = { id: d.id ?? 'x' + Date.now(), s: ch.s.id, c: d.c, q: d.q.trim(), qe: d.qe.trim(), o: d.o.map(o => o.trim()), a: d.a, x: d.x.trim() }
+    const isCustom = (content.questions ?? []).some(x => x.id === base.id) || !d.id
+    const ok = isCustom
+      ? await save({ questions: d.id ? (content.questions ?? []).map(x => x.id === d.id ? base : x) : [...(content.questions ?? []), base] }, d.id ? 'Question updated.' : 'Question added.')
+      : await save({ edits: { ...(content.edits ?? {}), [base.id]: base } }, 'Built-in question updated.')
+    if (ok) setDraft(null)
+  }
+  return <>
+    <Section title="Question bank" icon="list" sub={`${all.length - hidden.size} active questions (${(content.questions ?? []).length} added by you, ${Object.keys(content.edits ?? {}).length} edited, ${hidden.size} hidden). Edit or hide any question — tests and practice use your version.`}
+      right={<button className="btn primary" onClick={() => setDraft(newDraft())}><Icon name="add" size={14} /> Add question</button>}>
+      <div className="panel"><div className="form-grid">
+        <label>Subject<select className="inp" value={sid} onChange={e => { setSid(e.target.value); setCid(''); setPage(0) }}><option value="">All subjects</option>{SUBJECTS.map(x => <option key={x.id} value={x.id}>{x.hi} / {x.en}</option>)}</select></label>
+        <label>Topic<select className="inp" value={cid} onChange={e => { setCid(e.target.value); setPage(0) }} disabled={!sid}><option value="">All topics</option>{s?.chapters.map(c => <option key={c.id} value={`${sid}.${c.id}`}>{c.hi}</option>)}</select></label>
+        <label>Search<input className="inp" value={q} placeholder="Type a word from the question" onChange={e => { setQ(e.target.value); setPage(0) }} /></label>
+        <label className="chk" style={{ alignSelf: 'end' }}><input type="checkbox" checked={showHidden} onChange={e => setShowHidden(e.target.checked)} /> Show hidden</label>
+      </div><p className="muted small" style={{ margin: 0 }}>{list.length} questions match.</p></div>
+      {draft && <QForm d={draft} onSave={submit} onCancel={() => setDraft(null)} />}
+      <div className="qlist">{list.slice(page * PER, page * PER + PER).map(x => { const isHidden = hidden.has(x.id), edited = !!content.edits?.[x.id]
+        return <div key={x.id} className={`qrow ${isHidden ? 'off' : ''}`}>
+          <div className="qrow-main"><b className="hi">{x.q}</b>
+            <div className="qrow-opts hi">{x.o.map((o, j) => <span key={j} className={j === x.a ? 'right' : ''}>{L[j]}. {o}</span>)}</div>
+            <span className="muted small">{chapter(x.c)?.c.hi} {x.custom && <span className="tag">yours</span>}{edited && <span className="tag">edited</span>}{isHidden && <span className="tag bad">hidden</span>}</span></div>
+          <div className="row gap wrap">
+            <button className="btn sm" onClick={() => setDraft({ id: x.id, c: x.c, q: x.q, qe: x.qe, o: [...x.o], a: x.a, x: x.x })}><Icon name="edit" size={12} /> Edit</button>
+            {x.custom ? <button className="btn sm danger" onClick={() => save({ questions: (content.questions ?? []).filter(y => y.id !== x.id) }, 'Question deleted.')}><Icon name="trash" size={12} /> Delete</button>
+              : <button className="btn sm" onClick={() => save({ hidden: isHidden ? (content.hidden ?? []).filter(h => h !== x.id) : [...(content.hidden ?? []), x.id] }, isHidden ? 'Question shown again.' : 'Question hidden from tests and practice.')}><Icon name={isHidden ? 'eye' : 'eyeoff'} size={12} /> {isHidden ? 'Show' : 'Hide'}</button>}
+            {edited && <button className="btn sm ghost" onClick={() => { const e = { ...(content.edits ?? {}) }; delete e[x.id]; save({ edits: e }, 'Original question restored.') }}>Undo edit</button>}
+          </div></div> })}</div>
+      {pages > 1 && <div className="row gap wrap"><button className="btn sm" disabled={!page} onClick={() => setPage(page - 1)}>← Prev</button><span className="muted">Page {page + 1} of {pages}</span><button className="btn sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</button></div>}
+    </Section>
+  </>
+}
+function QForm({ d: d0, onSave, onCancel }: { d: Draft; onSave: (d: Draft) => void; onCancel: () => void }) {
+  const [d, setD] = useState<Draft>(d0)
+  return <form className="panel qform" onSubmit={e => { e.preventDefault(); onSave(d) }}>
+    <h3 className="h-sub"><Icon name="edit" size={15} /> {d0.id ? 'Edit question' : 'New question'}</h3>
+    <label className="lf"><span>Topic</span><select className="inp" value={d.c} onChange={e => setD({ ...d, c: e.target.value })}>{SUBJECTS.map(s => <optgroup key={s.id} label={s.en}>{s.chapters.map(c => <option key={c.id} value={`${s.id}.${c.id}`}>{c.hi}</option>)}</optgroup>)}</select></label>
+    <label className="lf"><span>Question (Hindi)</span><textarea className="inp" rows={3} required value={d.q} onChange={e => setD({ ...d, q: e.target.value })} /></label>
+    <div className="form-grid">{d.o.map((o, j) => <label key={j}>Option {L[j]}<input className="inp" required value={o} onChange={e => { const n = [...d.o]; n[j] = e.target.value; setD({ ...d, o: n }) }} /></label>)}
+      <label>Correct option<select className="inp" value={d.a} onChange={e => setD({ ...d, a: +e.target.value })}>{[0, 1, 2, 3].map(j => <option key={j} value={j}>{L[j]}</option>)}</select></label></div>
+    <label className="lf"><span>Explanation (shown after answering)</span><input className="inp" value={d.x} onChange={e => setD({ ...d, x: e.target.value })} /></label>
+    <div className="row gap wrap"><button className="btn primary"><Icon name="check" size={14} /> Save</button><button type="button" className="btn" onClick={onCancel}>Cancel</button></div>
+  </form>
+}
+
+// ================================================================ STUDENTS
+function StudentsAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
+  const { content } = useCloud()
+  const [rows, setRows] = useState<StudentRow[] | null>(null)
+  const load = () => adminList().then(setRows).catch(e => setErr(e.message))
+  useEffect(() => { load() }, []) // eslint-disable-line
+  const students = (rows ?? []).filter(r => r.role === 'student')
+  const active = students.filter(r => r.summary?.answered)
+  return <>
+    <div className="kpi-row">
+      <div className="kpi kpi-blue"><div className="kpi-top"><span className="kpi-label">Students</span><span className="kpi-ic"><Icon name="users" size={15} /></span></div><div className="kpi-val">{students.length}</div><div className="kpi-sub">{active.length} have started</div></div>
+      <div className="kpi kpi-violet"><div className="kpi-top"><span className="kpi-label">Tests taken</span><span className="kpi-ic"><Icon name="tests" size={15} /></span></div><div className="kpi-val">{students.reduce((a, r) => a + (r.summary?.tests ?? 0), 0)}</div><div className="kpi-sub">by all students</div></div>
+      <div className="kpi kpi-orange"><div className="kpi-top"><span className="kpi-label">Class accuracy</span><span className="kpi-ic"><Icon name="target" size={15} /></span></div><div className="kpi-val">{active.length ? Math.round(active.reduce((a, r) => a + (r.summary?.acc ?? 0), 0) / active.length) + '%' : '—'}</div><div className="kpi-sub">average of students</div></div>
+      <div className="kpi kpi-red"><div className="kpi-top"><span className="kpi-label">Question bank</span><span className="kpi-ic"><Icon name="list" size={15} /></span></div><div className="kpi-val">{allQuestions().length}</div><div className="kpi-sub">{(content.tests ?? []).length} test series</div></div>
+    </div>
+    <Section title="Class weak subjects" icon="chart">
+      <div className="panel">{SUBJECTS.map(s => { const vals = active.map(r => r.summary?.bySubject?.[s.id]).filter((v): v is number => typeof v === 'number'); const v = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null
+        return <div key={s.id} className="hbar"><span>{s.en}</span><div className={`progress-line ${v == null ? '' : v < 50 ? 'low' : v < 75 ? 'mid' : ''}`}><div style={{ width: `${v ?? 0}%` }} /></div><span className="n">{v == null ? '—' : v + '%'}</span></div> })}</div>
+    </Section>
+    <Section title="Students" icon="users" right={<button className="btn sm" onClick={load}><Icon name="sync" size={12} /> Refresh</button>}>
+      {!rows ? <div className="empty">Loading…</div> : !students.length ? <div className="empty">No students yet — create the first one below.</div> :
+        <div className="tbl-wrap"><table className="tbl stack admin-tbl"><thead><tr><th>Name</th><th>Username</th><th>Accuracy</th><th>Seen</th><th>Tests</th><th>Best</th><th>Mistakes</th><th>Last</th><th></th></tr></thead><tbody>
+          {students.map(r => <StudentLine key={r.id} r={r} onDone={m => { flash(m); load() }} onErr={setErr} />)}
+        </tbody></table></div>}
+    </Section>
+    <CreateStudent onDone={m => { flash(m); load() }} />
+  </>
+}
 function StudentLine({ r, onDone, onErr }: { r: StudentRow; onDone: (m: string) => void; onErr: (e: string) => void }) {
   const [armed, setArmed] = useState(false)
   const s = r.summary ?? {}
@@ -64,10 +249,9 @@ function StudentLine({ r, onDone, onErr }: { r: StudentRow; onDone: (m: string) 
     <td><div className="row gap wrap">
       <button className="btn sm" onClick={() => { const pw = prompt(`New password for ${r.username} (6+ characters):`); if (pw && pw.length >= 6) act(() => adminSetPassword(r.id, pw), `Password changed for ${r.username}: ${pw}`) }}><Icon name="key" size={12} /> Password</button>
       <button className="btn sm" onClick={() => act(() => adminSetActive(r, !r.active), `${r.username} ${r.active ? 'disabled' : 'enabled'}`)}><Icon name={r.active ? 'disable' : 'ok'} size={12} /> {r.active ? 'Disable' : 'Enable'}</button>
-      <button className="btn sm danger" onClick={() => { if (!armed) { setArmed(true); return } act(() => adminResetProgress(r.id), `Test-series progress cleared for ${r.username}`); setArmed(false) }}><Icon name="eraser" size={12} /> {armed ? 'Sure?' : 'Reset progress'}</button>
+      <button className="btn sm danger" onClick={() => { if (!armed) { setArmed(true); return } act(() => adminResetProgress(r.id), `Progress cleared for ${r.username}`); setArmed(false) }}><Icon name="eraser" size={12} /> {armed ? 'Sure?' : 'Reset progress'}</button>
     </div></td></tr>
 }
-
 function CreateStudent({ onDone }: { onDone: (m: string) => void }) {
   const [f, setF] = useState({ full_name: '', username: '', password: '', batch: '', phone: '' })
   const [busy, setBusy] = useState(false), [err, setErr] = useState('')
@@ -77,7 +261,7 @@ function CreateStudent({ onDone }: { onDone: (m: string) => void }) {
     catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
   const field = (k: keyof typeof f, label: string, extra: Record<string, unknown> = {}) => <label>{label}<input className="inp" value={f[k]} onChange={e => setF({ ...f, [k]: k === 'username' ? e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, '') : e.target.value })} {...extra} /></label>
-  return <Section title="Create a student account" icon="adduser" sub="The same username and password will work on Typing by Karan.">
+  return <Section title="Create a student account" icon="adduser" sub="The same username and password also work on Typing by Karan.">
     <form className="panel" onSubmit={sub}>
       <div className="form-grid">{field('full_name', 'Full name', { required: true })}{field('username', 'Username', { required: true, autoCapitalize: 'off' })}{field('password', 'Password (6+)', { required: true, minLength: 6 })}{field('batch', 'Batch (optional)')}{field('phone', 'Phone (optional)', { inputMode: 'tel' })}</div>
       {err && <p className="bad-txt">{err}</p>}
@@ -85,31 +269,32 @@ function CreateStudent({ onDone }: { onDone: (m: string) => void }) {
     </form></Section>
 }
 
-function ContentAdmin({ flash, setErr }: { flash: (m: string) => void; setErr: (e: string) => void }) {
+// ================================================================ SETTINGS, NOTICE, NOTES
+function SettingsAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
   const { content } = useCloud()
-  const chapters = SUBJECTS.flatMap(s => s.chapters.map(c => ({ id: `${s.id}.${c.id}`, s: s.id, label: `${s.en} — ${c.hi}` })))
+  const save = useSave(flash, setErr)
+  const st = content.settings ?? {}
+  const [S, setS] = useState({ mockMinsPerQ: st.mockMinsPerQ ?? 1.35, chapterMinsPerQ: st.chapterMinsPerQ ?? 1, mockNegOn: st.mockNegOn ?? false, mockNeg: st.mockNeg ?? 0.25 })
   const [notice, setNotice] = useState(content.notice ?? '')
   const [examDate, setExamDate] = useState(content.examDate ?? '2027-01-10')
   const [examName, setExamName] = useState(content.examName ?? 'CGSSB संयुक्त भर्ती परीक्षा — सहायक ग्रेड-3, DEO, स्टेनो')
-  const [q, setQ] = useState({ c: chapters[0].id, q: '', qe: '', o0: '', o1: '', o2: '', o3: '', a: 0, x: '' })
-  const [nt, setNt] = useState({ c: chapters[0].id, t: '', p: '' })
+  const [nt, setNt] = useState({ c: 'cg.intro', t: '', p: '' })
   const [armed, setArmed] = useState('')
-  const save = async (patch: Parameters<typeof saveContent>[0], m: string) => { try { await saveContent(patch); flash(m) } catch (e) { setErr((e as Error).message) } }
-  const addQ = (e: React.FormEvent) => {
-    e.preventDefault()
-    const ch = chapters.find(c => c.id === q.c)!
-    const nq: Q = { id: 'x' + Date.now(), s: ch.s, c: ch.id, q: q.q.trim(), qe: q.qe.trim(), o: [q.o0, q.o1, q.o2, q.o3].map(x => x.trim()), a: +q.a, x: q.x.trim() }
-    save({ questions: [...(content.questions ?? []), nq] }, 'Question added — students see it right away.')
-    setQ({ ...q, q: '', qe: '', o0: '', o1: '', o2: '', o3: '', a: 0, x: '' })
-  }
-  const addN = (e: React.FormEvent) => {
-    e.preventDefault()
-    const pts = nt.p.split('\n').map(x => x.trim()).filter(Boolean); if (!pts.length) return
-    save({ notes: [...(content.notes ?? []), { id: 'n' + Date.now(), c: nt.c, t: nt.t.trim(), pts }] }, 'Notes topic added.')
-    setNt({ ...nt, t: '', p: '' })
-  }
-  const chSel = (v: string, on: (v: string) => void) => <select className="inp" value={v} onChange={e => on(e.target.value)}>{SUBJECTS.map(s => <optgroup key={s.id} label={s.en}>{s.chapters.map(c => <option key={c.id} value={`${s.id}.${c.id}`}>{c.hi} / {c.en}</option>)}</optgroup>)}</select>
   return <>
+    <Section title="Timing and marking for built-in tests" icon="timer" sub="Applies to the full mock, mini mock, subject tests and chapter tests. Your own test series have their own settings.">
+      <div className="panel">
+        <div className="form-grid">
+          <label>Minutes per question — mock & subject tests<input className="inp" type="number" step={0.05} min={0.25} max={5} value={S.mockMinsPerQ} onChange={e => setS({ ...S, mockMinsPerQ: +e.target.value })} /></label>
+          <label>Minutes per question — chapter tests<input className="inp" type="number" step={0.05} min={0.25} max={5} value={S.chapterMinsPerQ} onChange={e => setS({ ...S, chapterMinsPerQ: +e.target.value })} /></label>
+        </div>
+        <p className="muted small">100-question mock = {Math.round(100 * S.mockMinsPerQ)} minutes. (CGSSB paper: 2 h 15 min ≈ 1.35 min per question.)</p>
+        <div className="toggles">
+          <label className="toggle-row"><span className="tr-text"><b>Negative marking in built-in tests</b><span>Cut marks for wrong answers in mocks and subject/chapter tests</span></span><input type="checkbox" className="switch" checked={S.mockNegOn} onChange={e => setS({ ...S, mockNegOn: e.target.checked })} /></label>
+          {S.mockNegOn && <label className="toggle-row"><span className="tr-text"><b>Marks cut per wrong answer</b></span><select className="inp" style={{ width: 110 }} value={S.mockNeg} onChange={e => setS({ ...S, mockNeg: +e.target.value })}>{[0.25, 0.33, 0.5, 1].map(v => <option key={v} value={v}>−{v}</option>)}</select></label>}
+        </div>
+        <div><button className="btn primary" onClick={() => save({ settings: S }, 'Timing and marking saved.')}><Icon name="check" size={14} /> Save</button></div>
+      </div>
+    </Section>
     <Section title="Notice and exam date" icon="notice" sub="Shown at the top of every student's home page.">
       <div className="panel">
         <label className="lf"><span>Notice (leave empty to hide)</span><textarea className="inp" rows={3} value={notice} onChange={e => setNotice(e.target.value)} /></label>
@@ -117,31 +302,15 @@ function ContentAdmin({ flash, setErr }: { flash: (m: string) => void; setErr: (
         <div><button className="btn primary" onClick={() => save({ notice, examDate, examName }, 'Notice and exam date saved.')}><Icon name="check" size={14} /> Save</button></div>
       </div>
     </Section>
-    <Section title="Add a question" icon="add" sub="Goes into the chapter's practice, the subject test, the mock tests and Daily 20.">
-      <form className="panel" onSubmit={addQ}>
-        <label className="lf"><span>Chapter</span>{chSel(q.c, v => setQ({ ...q, c: v }))}</label>
-        <label className="lf"><span>Question (Hindi)</span><textarea className="inp" rows={2} required value={q.q} onChange={e => setQ({ ...q, q: e.target.value })} /></label>
-        <label className="lf"><span>Question (English, optional)</span><input className="inp" value={q.qe} onChange={e => setQ({ ...q, qe: e.target.value })} /></label>
-        <div className="form-grid">{([0, 1, 2, 3] as const).map(j => <label key={j}>Option {L[j]}<input className="inp" required value={q[`o${j}`]} onChange={e => setQ({ ...q, [`o${j}`]: e.target.value })} /></label>)}
-          <label>Correct option<select className="inp" value={q.a} onChange={e => setQ({ ...q, a: +e.target.value })}>{[0, 1, 2, 3].map(j => <option key={j} value={j}>{L[j]}</option>)}</select></label></div>
-        <label className="lf"><span>Explanation (shown after answering)</span><input className="inp" value={q.x} onChange={e => setQ({ ...q, x: e.target.value })} /></label>
-        <div><button className="btn primary"><Icon name="add" size={14} /> Add question</button></div>
-      </form>
-    </Section>
     <Section title="Add a notes topic" icon="read">
-      <form className="panel" onSubmit={addN}>
-        <label className="lf"><span>Chapter</span>{chSel(nt.c, v => setNt({ ...nt, c: v }))}</label>
+      <form className="panel" onSubmit={e => { e.preventDefault(); const pts = nt.p.split('\n').map(x => x.trim()).filter(Boolean); if (!pts.length) return; save({ notes: [...(content.notes ?? []), { id: 'n' + Date.now(), c: nt.c, t: nt.t.trim(), pts }] }, 'Notes topic added.'); setNt({ ...nt, t: '', p: '' }) }}>
+        <label className="lf"><span>Chapter</span><select className="inp" value={nt.c} onChange={e => setNt({ ...nt, c: e.target.value })}>{SUBJECTS.map(s => <optgroup key={s.id} label={s.en}>{s.chapters.map(c => <option key={c.id} value={`${s.id}.${c.id}`}>{c.hi}</option>)}</optgroup>)}</select></label>
         <label className="lf"><span>Topic title</span><input className="inp" required value={nt.t} onChange={e => setNt({ ...nt, t: e.target.value })} /></label>
         <label className="lf"><span>Points — one per line</span><textarea className="inp" rows={5} required value={nt.p} onChange={e => setNt({ ...nt, p: e.target.value })} /></label>
         <div><button className="btn primary"><Icon name="add" size={14} /> Add topic</button></div>
       </form>
+      {!!content.notes?.length && <div className="panel">{content.notes.map(x => <div key={x.id} className="row between gap" style={{ borderBottom: '1px dashed var(--line)', padding: '8px 0' }}><span className="hi">{x.t}<span className="muted small"> · {chapter(x.c)?.c.hi} · {x.pts.length} points</span></span>
+        <button className="btn sm danger" onClick={() => { if (armed !== x.id) { setArmed(x.id); return } save({ notes: (content.notes ?? []).filter(y => y.id !== x.id) }, 'Topic deleted.'); setArmed('') }}>{armed === x.id ? 'Sure?' : 'Delete'}</button></div>)}</div>}
     </Section>
-    {(content.questions?.length || content.notes?.length) ? <Section title="Your added content" icon="list">
-      <div className="panel">
-        {(content.questions ?? []).map(x => <div key={x.id} className="row between gap" style={{ borderBottom: '1px dashed var(--line)', padding: '8px 0' }}><span className="hi">{x.q}<span className="muted small"> · {subject(x.s)?.en} · answer {L[x.a]}</span></span>
-          <button className="btn sm danger" onClick={() => { if (armed !== x.id) { setArmed(x.id); return } save({ questions: (content.questions ?? []).filter(y => y.id !== x.id) }, 'Question deleted.'); setArmed('') }}>{armed === x.id ? 'Sure?' : 'Delete'}</button></div>)}
-        {(content.notes ?? []).map(x => <div key={x.id} className="row between gap" style={{ borderBottom: '1px dashed var(--line)', padding: '8px 0' }}><span className="hi">{x.t}<span className="muted small"> · notes, {x.pts.length} points</span></span>
-          <button className="btn sm danger" onClick={() => { if (armed !== x.id) { setArmed(x.id); return } save({ notes: (content.notes ?? []).filter(y => y.id !== x.id) }, 'Topic deleted.'); setArmed('') }}>{armed === x.id ? 'Sure?' : 'Delete'}</button></div>)}
-      </div></Section> : null}
   </>
 }

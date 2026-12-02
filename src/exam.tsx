@@ -27,7 +27,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
   const n = z.qs.length, q = z.qs[z.i]
   const sections = [...new Set(z.qs.map(x => x.s))]
   const sec = q.s
-  const title = kindName(z.kind, z.s, z.c, n)
+  const title = z.test ? z.test.title : kindName(z.kind, z.s, z.c, n)
 
   const begin = () => { const st = Date.now(); setZ({ ...z, started: true, start: st, end: st + z.mins * 60000 }) }
   const submit = () => { const secs = saveAttempt(z); finish({ quiz: z, secs }) }
@@ -73,7 +73,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
               <tr><th>{t('cbt.questions')}</th><td>{n}</td></tr>
               <tr><th>{t('cbt.duration')}</th><td>{z.mins} {t('r.min')}</td></tr>
               <tr><th>{t('cbt.sections')}</th><td>{sections.map(s => nm(subject(s)!)).join(', ')}</td></tr>
-              <tr><th>{t('cbt.marking')}</th><td>{t('cbt.markingV')}</td></tr>
+              <tr><th>{t('cbt.marking')}</th><td>{z.neg ? t('cbt.markingQ', { m: z.marks, n: z.neg }) : t('cbt.markingV')}</td></tr>
             </tbody></table>
             <ol className="cbt-rules">{(['cbt.i1', 'cbt.i2', 'cbt.i3', 'cbt.i4', 'cbt.i5'] as const).map(k => <li key={k}>{t(k)}</li>)}</ol>
           </div>
@@ -97,7 +97,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
         {nm(subject(s)!)}<span className="cbt-tab-n">{count('an', s) + count('am', s)}/{z.qs.filter(x => x.s === s).length}</span></button>)}</div>
       <div className="cbt-body">
         <section className="cbt-q">
-          <div className="cbt-qhead"><b>{t('cbt.qno', { n: z.i + 1 })}</b><span>{t('cbt.marks')}</span></div>
+          <div className="cbt-qhead"><b>{t('cbt.qno', { n: z.i + 1 })}</b><span>{t('cbt.marksQ', { m: z.marks, n: z.neg ? '−' + z.neg : 0 })}</span></div>
           <div className="cbt-qtext hi">{q.q}</div>
           {q.s === 'eng' && q.qe && <div className="cbt-qtext-en">{q.qe}</div>}
           <div className="cbt-opts" role="radiogroup">{q.o.map((o, j) => (

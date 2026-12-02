@@ -89,6 +89,15 @@ const D = {
   'cbt.markNext': ['समीक्षा हेतु चिह्नित करें और आगे', 'Mark for Review & Next'], 'cbt.clear': ['उत्तर हटाएँ', 'Clear Response'], 'cbt.saveNext': ['सेव करें और आगे बढ़ें', 'Save & Next'],
   'cbt.choose': ['प्रश्न चुनें', 'choose a question'], 'cbt.sumH': ['परीक्षा सारांश', 'Exam summary'], 'cbt.sumQ': ['क्या आप सचमुच टेस्ट जमा करना चाहते हैं? जमा करने के बाद उत्तर नहीं बदले जा सकेंगे।', 'Are you sure you want to submit? You cannot change answers afterwards.'],
   'cbt.yes': ['हाँ, जमा करें', 'Yes, submit'], 'cbt.no': ['नहीं, वापस जाएँ', 'No, go back'],
+  // test series
+  'ser.h': ['Karan की टेस्ट सीरीज़', "Karan's test series"], 'ser.sub': ['Admin द्वारा बनाए गए टेस्ट — समय, अंकन और प्रश्न Admin तय करते हैं।', 'Tests made by the admin — timing, marking and questions set by the admin.'],
+  'ser.none': ['अभी कोई टेस्ट प्रकाशित नहीं है।', 'No tests published yet.'], 'ser.q': ['{n} प्रश्न', '{n} questions'], 'ser.min': ['{n} मिनट', '{n} min'],
+  'ser.neg': ['नकारात्मक अंकन −{n}', 'Negative −{n}'], 'ser.noneg': ['नकारात्मक अंकन नहीं', 'No negative marking'], 'ser.start': ['टेस्ट दें', 'Start test'], 'ser.rank': ['रैंक सूची', 'Rank list'],
+  'ser.upcoming': ['शुरू होगा: {d}', 'Opens: {d}'], 'ser.ended': ['समाप्त', 'Ended'], 'ser.until': ['{d} तक', 'until {d}'], 'ser.done': ['आपने {n}/{m} बार दिया', 'Attempted {n}/{m}'], 'ser.best': ['सर्वश्रेष्ठ: {n}', 'Best: {n}'], 'ser.limit': ['प्रयास पूरे हो गए', 'No attempts left'],
+  'cbt.markingQ': ['सही उत्तर पर +{m} अंक; गलत उत्तर पर −{n}; छोड़े गए प्रश्न पर 0', '+{m} per correct answer; −{n} per wrong answer; 0 for skipped'],
+  'cbt.marksQ': ['अंक: +{m} · नकारात्मक: {n}', 'Marks: +{m} · Negative: {n}'],
+  'r.marks': ['प्राप्तांक', 'Marks'], 'r.rank': ['आपकी रैंक: {r} / {n}', 'Your rank: {r} of {n}'], 'r.hidden': ['उत्तर Admin बाद में दिखाएँगे।', 'Answers will be shown later by the admin.'],
+  'rank.h': ['रैंक सूची', 'Rank list'], 'rank.name': ['नाम', 'Name'], 'rank.marks': ['अंक', 'Marks'], 'rank.time': ['समय', 'Time'], 'rank.empty': ['अभी किसी ने टेस्ट नहीं दिया।', 'Nobody has taken this test yet.'], 'close': ['बंद करें', 'Close'],
 } as const
 export type TKey = keyof typeof D
 
