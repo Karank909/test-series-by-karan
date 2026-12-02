@@ -102,7 +102,7 @@ export const CG_PHYSIO: RawUnit = {
 }
 
 export const CG_WATER: RawUnit = {
-  id: 'water', hi: 'नदियाँ, बाँध और जलप्रपात', en: 'Rivers, dams & waterfalls', sc: 'falls',
+  id: 'water', hi: 'नदी तंत्र और जलप्रपात — विस्तार से', en: 'Rivers, dams & waterfalls', sc: 'falls',
   topics: [
     { t: 'अपवाह तंत्र — चार बड़े बेसिन', te: '', pts: [
       ['राज्य का सबसे बड़ा हिस्सा महानदी बेसिन में आता है (आधे से ज़्यादा), उसके बाद गोदावरी, फिर गंगा (सोन) बेसिन; ब्रह्मणी और नर्मदा का हिस्सा बहुत छोटा है।', ''],
@@ -216,7 +216,7 @@ export const CG_CLIMATE: RawUnit = {
 }
 
 export const CG_WILD: RawUnit = {
-  id: 'wild', hi: 'वन, वन्यजीव और संरक्षित क्षेत्र', en: 'Forests, wildlife & protected areas', sc: 'forest',
+  id: 'wild', hi: 'राष्ट्रीय उद्यान, अभयारण्य और वनोपज', en: 'Forests, wildlife & protected areas', sc: 'forest',
   topics: [
     { t: 'वन नीति और वनोपज', te: '', pts: [
       ['राज्य वन नीति 2001; 4 जुलाई 2001 को "हर्बल स्टेट" घोषित — औषधीय पौधों की खेती और व्यापार बढ़ाने हेतु।', ''],
@@ -273,7 +273,7 @@ export const CG_WILD: RawUnit = {
 }
 
 export const CG_AGRI: RawUnit = {
-  id: 'agri', hi: 'कृषि और खनिज संसाधन', en: 'Agriculture & minerals', sc: 'village',
+  id: 'agri', hi: 'कृषि और खनिज — विस्तार से', en: 'Agriculture & minerals', sc: 'village',
   topics: [
     { t: 'कृषि की तस्वीर', te: '', pts: [
       ['खेती ज़्यादातर खरीफ की और एक-फसली है; धान मुख्य फसल — इसी से "धान का कटोरा"। लगभग 70% आबादी खेती पर निर्भर, 80% किसान लघु-सीमांत।', ''],
@@ -374,7 +374,7 @@ export const CG_INDUSTRY: RawUnit = {
 }
 
 export const CG_POLITY: RawUnit = {
-  id: 'polity', hi: 'शासन, विधानसभा और राज्य प्रतीक', en: 'Governance, assembly & state symbols', sc: 'assembly',
+  id: 'govt', hi: 'विधानसभा, राज्यपाल और राज्य प्रतीक', en: 'Governance, assembly & state symbols', sc: 'assembly',
   topics: [
     { t: 'राज्य का गठन और प्रतीक', te: '', pts: [
       ['1 नवंबर 2000 को देश का 26वाँ राज्य बना। आकृति समुद्री घोड़े (सी-हॉर्स) जैसी; 1918 में पं. सुंदरलाल शर्मा ने अपनी पाण्डुलिपि में इसका रेखाचित्र बनाया।', ''],
