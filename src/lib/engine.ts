@@ -1,0 +1,76 @@
+import { BUILT_IN, MOCK_MIX, SUBJECTS } from '../data'
+import type { Q } from '../data/types'
+import { getCloud, updateProgress, type Progress } from './cloud'
+
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+export const addDays = (k: string, n: number) => { const d = new Date(k + 'T00:00'); d.setDate(d.getDate() + n); return dayKey(d) }
+export const allQuestions = (): Q[] => BUILT_IN.concat((getCloud().content.questions ?? []).map(q => ({ ...q, custom: true })))
+export const shuffle = <T,>(a: T[], r = Math.random) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
+const seeded = (s: string) => { let h = 1779033703 ^ s.length; for (const c of s) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19 } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296 } }
+
+export const dueMistakes = (p: Progress) => Object.entries(p.mis).filter(([, m]) => m.due <= dayKey()).map(([id]) => id)
+export const accOf = (p: Progress, pick: (id: string) => boolean) => {
+  let c = 0, w = 0
+  for (const [id, a] of Object.entries(p.att)) if (pick(id)) { c += a.c; w += a.w }
+  return c + w ? { pct: Math.round(c * 100 / (c + w)), n: c + w } : { pct: null as number | null, n: 0 }
+}
+export const seenPct = (p: Progress, chapterId: string) => {
+  const qs = allQuestions().filter(q => q.c === chapterId)
+  return qs.length ? Math.round(qs.filter(q => p.att[q.id]).length * 100 / qs.length) : 0
+}
+export function streak(p: Progress) {
+  const days = new Set([...Object.keys(p.daily), ...p.results.map(r => r.date.slice(0, 10))])
+  let n = 0, d = dayKey(); if (!days.has(d)) d = addDays(d, -1)
+  while (days.has(d)) { n++; d = addDays(d, -1) }
+  return n
+}
+
+/** One answer: updates attempts and the spaced-repetition mistake book (back after 1, 3, 7 days). */
+export function record(qs: { q: Q; ok: boolean }[]) {
+  if (getCloud().me?.role !== 'student' && getCloud().me?.role !== 'admin') return
+  updateProgress(p => {
+    const att = { ...p.att }, mis = { ...p.mis }, t = dayKey()
+    for (const { q, ok } of qs) {
+      const a = att[q.id] ?? { c: 0, w: 0, last: t }
+      att[q.id] = { c: a.c + (ok ? 1 : 0), w: a.w + (ok ? 0 : 1), last: t }
+      const m = mis[q.id]
+      if (!ok) mis[q.id] = { st: 0, due: addDays(t, 1) }
+      else if (m && m.due <= t) { const st = m.st + 1; if (st >= 3) delete mis[q.id]; else mis[q.id] = { st, due: addDays(t, [1, 3, 7][st]) } }
+    }
+    return { ...p, att, mis }
+  })
+}
+
+export type Kind = 'practice' | 'chapter-test' | 'subject-test' | 'mock' | 'daily' | 'revise'
+export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode: 'instant' | 'exam'; qs: Q[]; ans: number[]; i: number; shown: boolean; start: number; end: number; armed: boolean }
+
+/** Options are shuffled every time so answer positions can't be memorised. */
+const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
+
+export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number } = {}): Quiz | null {
+  const all = allQuestions(), p = getCloud().prog
+  let qs: Q[] = [], title = ''
+  if (kind === 'practice' || kind === 'chapter-test') {
+    qs = shuffle(all.filter(q => q.c === opts.c))
+    const ch = SUBJECTS.flatMap(s => s.chapters.map(c => [`${s.id}.${c.id}`, c.hi] as const)).find(x => x[0] === opts.c)
+    title = (kind === 'practice' ? 'अभ्यास · ' : 'अध्याय टेस्ट · ') + (ch?.[1] ?? '')
+  } else if (kind === 'subject-test') {
+    qs = shuffle(all.filter(q => q.s === opts.s)).slice(0, opts.n ?? 25)
+    title = 'विषय टेस्ट · ' + (SUBJECTS.find(s => s.id === opts.s)?.hi ?? '')
+  } else if (kind === 'mock') {
+    const total = opts.n ?? 100
+    for (const [s, share] of Object.entries(MOCK_MIX)) qs.push(...shuffle(all.filter(q => q.s === s)).slice(0, Math.round(total * share / 100)))
+    qs = shuffle(qs); title = `फुल मॉक टेस्ट (${qs.length} प्रश्न)`
+  } else if (kind === 'revise') {
+    const ids = new Set(dueMistakes(p)); qs = shuffle(all.filter(q => ids.has(q.id))); title = 'गलतियाँ दोहराएँ'
+  } else if (kind === 'daily') {
+    const ids = new Set(dueMistakes(p)), r = seeded((getCloud().me?.id ?? 'x') + dayKey())
+    const due = shuffle(all.filter(q => ids.has(q.id))).slice(0, 8)
+    const fresh = shuffle(all.filter(q => !ids.has(q.id)), r).sort((a, b) => (p.att[a.id] ? 1 : 0) - (p.att[b.id] ? 1 : 0))
+    qs = shuffle(due.concat(fresh).slice(0, 20)); title = 'डेली 20'
+  }
+  if (!qs.length) return null
+  const mode = kind === 'practice' || kind === 'daily' || kind === 'revise' ? 'instant' : 'exam'
+  const now = Date.now()
+  return { kind, title, s: opts.s, c: opts.c, mode, qs: qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + Math.round(qs.length * 1.35 * 60000) : 0, armed: false }
+}

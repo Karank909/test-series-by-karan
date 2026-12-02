@@ -1,0 +1,24 @@
+import type { Q, RawUnit, Subject } from './types'
+import { CGGK } from './cggk'
+import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
+
+export const SUBJECTS: Subject[] = [
+  { id: 'cg', hi: 'छत्तीसगढ़ सामान्य ज्ञान', en: 'Chhattisgarh GK', icon: 'map', tone: 'green', chapters: [...CGGK, CG_STYLE] },
+  { id: 'gs', hi: 'सामान्य अध्ययन (भारत)', en: 'General Studies (India)', icon: 'globe', tone: 'teal', chapters: INDIA },
+  { id: 'maths', hi: 'गणित', en: 'Mathematics', icon: 'calc', tone: 'blue', chapters: MATHS },
+  { id: 'reason', hi: 'मानसिक योग्यता', en: 'Reasoning', icon: 'brain', tone: 'violet', chapters: REASONING },
+  { id: 'hindi', hi: 'सामान्य हिंदी', en: 'General Hindi', icon: 'lang', tone: 'orange', chapters: HINDI },
+  { id: 'eng', hi: 'सामान्य अंग्रेज़ी', en: 'General English', icon: 'font', tone: 'pink', chapters: ENGLISH },
+  { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: COMPUTER },
+]
+
+/** CGSSB-style full mock: share of questions per subject (adjust when the notification is out). */
+export const MOCK_MIX: Record<string, number> = { cg: 25, gs: 10, maths: 15, reason: 15, hindi: 10, eng: 10, comp: 15 }
+
+export const subject = (id: string) => SUBJECTS.find(s => s.id === id)
+export function chapter(id: string): { s: Subject; c: RawUnit } | undefined {
+  for (const s of SUBJECTS) { const c = s.chapters.find(x => `${s.id}.${x.id}` === id); if (c) return { s, c } }
+}
+export const BUILT_IN: Q[] = SUBJECTS.flatMap(s => s.chapters.flatMap(c => c.q.map((r, i) => ({
+  id: `${s.id}.${c.id}.${i}`, s: s.id, c: `${s.id}.${c.id}`, q: r[0], qe: r[1], o: r[2], a: r[3], x: r[4],
+}))))
