@@ -105,7 +105,7 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   const T = opts.test
   const mins = T ? T.mins : Math.max(1, Math.round(qs.length * (kind === 'mock' || kind === 'subject-test' ? (set.mockMinsPerQ ?? 1.35) : (set.chapterMinsPerQ ?? 1))))
   const marks = T ? T.marks : 1
-  const neg = T ? (T.negOn ? T.neg : 0) : (mode === 'exam' && set.mockNegOn ? (set.mockNeg ?? 0.25) : 0)
+  const neg = T ? (T.negOn ? T.neg : 0) : (mode === 'exam' && set.mockNegOn !== false ? (set.mockNeg ?? 0.25) : 0)
   return { kind, title, s: opts.s, c: opts.c, mode, qs: paper ? qs : qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
     visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T }
 }
@@ -118,9 +118,8 @@ export const testSize = (T: SeriesTest) => hasQuota(T)
 
 /** A ready-made Vyapam-pattern paper as a test (not stored; rank list per pattern). */
 export function patternTest(p: Pattern): SeriesTest {
-  const set = getCloud().content.settings ?? {}
   return { id: 'pattern:' + p.id, title: p.hi, note: p.note, sources: p.parts.map(x => x[0]), quota: Object.fromEntries(p.parts), count: p.parts.reduce((n, x) => n + x[1], 0),
-    mins: p.mins, marks: 1, negOn: !!set.mockNegOn, neg: set.mockNeg ?? 0.25, fixed: false, attempts: 0, published: true, showAns: true, created: '' }
+    mins: p.mins, marks: 1, negOn: true, neg: 0.25, fixed: false, attempts: 0, published: true, showAns: true, created: '' }
 }
 
 /** Save a finished test/practice into progress. Returns seconds spent. */

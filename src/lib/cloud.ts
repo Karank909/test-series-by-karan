@@ -189,8 +189,8 @@ export async function deleteAttempts(testId: string) {
 }
 
 // ---------------------------------------------------------------- PYQ papers (previous-year question papers)
-export interface PyqQ { q: string; o: string[]; a: number; x?: string }
-export interface Pyq { id: string; title: string; exam: string; year: number | null; note: string; pdf_path: string | null; qcount: number; mins: number; marks: number; neg_on: boolean; neg: number; published: boolean; created_at?: string; questions?: PyqQ[] }
+export interface PyqQ { q: string; o: string[]; a: number; x?: string; /** section (subject id) */ s?: string }
+export interface Pyq { questions_url?: string | null; id: string; title: string; exam: string; year: number | null; note: string; pdf_path: string | null; qcount: number; mins: number; marks: number; neg_on: boolean; neg: number; published: boolean; created_at?: string; questions?: PyqQ[] }
 const PYQ_COLS = 'id,title,exam,year,note,pdf_path,qcount,mins,marks,neg_on,neg,published,created_at'
 export async function pyqList(): Promise<Pyq[]> {
   const { data, error } = await sb.from('ts_pyq').select(PYQ_COLS).order('year', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false })
@@ -198,7 +198,13 @@ export async function pyqList(): Promise<Pyq[]> {
 }
 export async function pyqGet(id: string): Promise<Pyq> {
   const { data, error } = await sb.from('ts_pyq').select('*').eq('id', id).single()
-  if (error) throw error; return data as Pyq
+  if (error) throw error
+  const p = data as Pyq
+  // papers that ship with the site keep their questions in a JSON file until the admin edits them
+  if ((!p.questions || !p.questions.length) && p.questions_url) {
+    const r = await fetch(p.questions_url); if (r.ok) p.questions = await r.json()
+  }
+  return p
 }
 export async function pyqSave(p: Partial<Pyq> & { title: string }): Promise<Pyq> {
   const row = { ...p, qcount: p.questions ? p.questions.filter(q => q.a >= 0).length : p.qcount }
@@ -217,6 +223,7 @@ export async function pyqUploadPdf(id: string, file: File): Promise<string> {
   if (error) throw error; return path
 }
 export async function pyqPdfUrl(path: string): Promise<string> {
+  if (/^(https?:)?\//.test(path)) return path // paper file hosted with the site
   const { data, error } = await sb.storage.from('ts-pyq').createSignedUrl(path, 3600)
   if (error) throw error; return data.signedUrl
 }

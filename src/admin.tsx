@@ -120,7 +120,7 @@ function TestEditor({ T: T0, onSave, onCancel }: { T: SeriesTest; onSave: (T: Se
         <label style={{ gridColumn: '1 / -1' }}>Note for students (optional)<input className="inp" value={T.note ?? ''} placeholder="e.g. Rivers + waterfalls revision" onChange={e => up({ note: e.target.value })} /></label>
       </div>
       <label className="lf"><span>Start from a real Vyapam paper pattern (optional)</span>
-        <select className="inp" value="" onChange={e => { const P = PATTERNS.find(x => x.id === e.target.value); if (P) setT(prev => ({ ...prev, sources: P.parts.map(x => x[0]), quota: Object.fromEntries(P.parts), count: P.parts.reduce((n, x) => n + x[1], 0), mins: P.mins, marks: 1, title: prev.title || P.hi })) }}>
+        <select className="inp" value="" onChange={e => { const P = PATTERNS.find(x => x.id === e.target.value); if (P) setT(prev => ({ ...prev, sources: P.parts.map(x => x[0]), quota: Object.fromEntries(P.parts), count: P.parts.reduce((n, x) => n + x[1], 0), mins: P.mins, marks: 1, negOn: true, neg: 0.25, title: prev.title || P.hi })) }}>
           <option value="">— choose a pattern —</option>{PATTERNS.map(P => <option key={P.id} value={P.id}>{P.hi} ({P.note})</option>)}</select></label>
       <h3 className="h-sub"><Icon name="subjects" size={15} /> Questions from — tick whole subjects, or open a subject and tick only some topics</h3>
       <SourcePicker value={T.sources} onChange={v => up({ sources: v })} />
@@ -295,7 +295,7 @@ function SettingsAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) =>
   const { content } = useCloud()
   const save = useSave(flash, setErr)
   const st = content.settings ?? {}
-  const [S, setS] = useState({ mockMinsPerQ: st.mockMinsPerQ ?? 1.35, chapterMinsPerQ: st.chapterMinsPerQ ?? 1, mockNegOn: st.mockNegOn ?? false, mockNeg: st.mockNeg ?? 0.25 })
+  const [S, setS] = useState({ mockMinsPerQ: st.mockMinsPerQ ?? 1.35, chapterMinsPerQ: st.chapterMinsPerQ ?? 1, mockNegOn: st.mockNegOn ?? true, mockNeg: st.mockNeg ?? 0.25 })
   const [notice, setNotice] = useState(content.notice ?? '')
   const [examDate, setExamDate] = useState(content.examDate ?? '2027-01-10')
   const [examName, setExamName] = useState(content.examName ?? 'CGSSB संयुक्त भर्ती परीक्षा — सहायक ग्रेड-3, DEO, स्टेनो')

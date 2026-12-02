@@ -446,7 +446,7 @@ export function PyqPage({ start }: { start: Start }) {
     setBusy('t' + x.id)
     try {
       const full = await pyqGet(x.id)
-      const qs: Q[] = (full.questions ?? []).filter(y => y.a >= 0 && y.o.length === 4).map((y, i) => ({ id: `pyq.${x.id}.${i}`, s: 'pyq', c: 'pyq.' + x.id, q: y.q, qe: '', o: y.o, a: y.a, x: y.x ?? '' }))
+      const qs: Q[] = (full.questions ?? []).filter(y => y.a >= 0 && y.o.length === 4).map((y, i) => ({ id: `pyq.${x.id}.${i}`, s: y.s || 'pyq', c: 'pyq.' + x.id, q: y.q, qe: '', o: y.o, a: y.a, x: y.x ?? '' }))
       start('series', { test: pyqAsTest(full), qs })
     } catch (e) { alert((e as Error).message) }
     setBusy('')
