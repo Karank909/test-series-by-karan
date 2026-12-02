@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { login, useCloud } from './lib/cloud'
 import { LogoMark } from './components/Logo'
 import { Icon } from './components/ui'
+import { t } from './lib/i18n'
 
 export function Login({ corner }: { corner?: React.ReactNode }) {
   const err0 = useCloud().error
@@ -18,18 +19,18 @@ export function Login({ corner }: { corner?: React.ReactNode }) {
     <div className="login-wrap">
       {corner}
       <form className="login" onSubmit={submit}>
-        <div className="login-brand"><LogoMark size={56} /><div><b>Test Series by Karan</b><span>CGSSB (व्यापम) परीक्षा की तैयारी</span></div></div>
-        <h1>नमस्ते! लॉगिन करें</h1>
-        <p className="muted">Typing by Karan वाला ही यूज़रनेम और पासवर्ड यहाँ चलेगा। Use the same username and password as Typing by Karan.</p>
-        <div className="login-feats"><span><Icon name="read" size={11} />नोट्स</span><span><Icon name="story" size={11} />कहानी से समझें</span><span><Icon name="tests" size={11} />मॉक टेस्ट</span><span><Icon name="mistakes" size={11} />गलतियों की कॉपी</span></div>
-        <label className="lf"><span>Username</span>
+        <div className="login-brand"><LogoMark size={56} /><div><b>Test Series by Karan</b><span>{t('login.sub')}</span></div></div>
+        <h1>{t('login.h')}</h1>
+        <p className="muted">{t('login.p')}</p>
+        <div className="login-feats"><span><Icon name="read" size={11} />{t('login.f1')}</span><span><Icon name="story" size={11} />{t('login.f2')}</span><span><Icon name="tests" size={11} />{t('login.f3')}</span><span><Icon name="mistakes" size={11} />{t('login.f4')}</span></div>
+        <label className="lf"><span>{t('login.user')}</span>
           <span className="inp-ic"><Icon name="user" size={14} /><input className="inp" value={u} onChange={e => setU(e.target.value.toLowerCase().replace(/\s/g, ''))} autoComplete="username" autoCapitalize="off" autoFocus required placeholder="e.g. priya" /></span></label>
-        <label className="lf"><span>Password</span>
+        <label className="lf"><span>{t('login.pass')}</span>
           <div className="pw inp-ic"><Icon name="key" size={14} /><input className="inp" type={show ? 'text' : 'password'} value={p} onChange={e => setP(e.target.value)} autoComplete="current-password" required />
-            <button type="button" className="link" onClick={() => setShow(s => !s)}><Icon name={show ? 'eyeoff' : 'eye'} size={14} /><span className="sr">{show ? 'Hide' : 'Show'}</span></button></div></label>
+            <button type="button" className="link" onClick={() => setShow(s => !s)}><Icon name={show ? 'eyeoff' : 'eye'} size={14} /><span className="sr">{show ? t('hide') : t('show')}</span></button></div></label>
         {err && <p className="bad-txt"><Icon name="bad" size={14} /> {err}</p>}
-        <button className="btn primary lg" disabled={busy || !u || !p}><Icon name="login" size={15} />{busy ? 'लॉगिन हो रहा है…' : 'लॉगिन करें'}</button>
-        <p className="muted small">पासवर्ड भूल गए? Karan से नया पासवर्ड लें।</p>
+        <button className="btn primary lg" disabled={busy || !u || !p}><Icon name="login" size={15} />{busy ? t('login.busy') : t('login.btn')}</button>
+        <p className="muted small">{t('login.forgot')}</p>
       </form>
     </div>
   )
