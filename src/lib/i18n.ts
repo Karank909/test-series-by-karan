@@ -73,6 +73,22 @@ const D = {
   'col.q': ['प्रश्न', 'Question'], 'col.subj': ['विषय', 'Subject'], 'col.ans': ['सही उत्तर', 'Correct answer'], 'col.next': ['अगली बार', 'Next time'], 'col.test': ['टेस्ट', 'Test'], 'col.score': ['अंक', 'Score'], 'col.date': ['तारीख', 'Date'],
   'prog.sub': ['विषय-वार सटीकता — लाल वाले विषय पर ज़्यादा समय दें।', 'Accuracy by subject — spend more time on the red ones.'], 'prog.acc': ['विषय-वार सटीकता', 'Accuracy by subject'], 'prog.weak': ['कमज़ोर अध्याय', 'Weak chapters'],
   'prog.weakEmpty': ['कुछ प्रश्न हल करने के बाद यहाँ दिखेगा।', 'Shows up after you answer a few questions.'], 'prog.tests': ['सभी टेस्ट', 'All tests'], 'prog.none': ['अभी कोई टेस्ट नहीं दिया।', 'No tests yet.'],
+  // CBT exam screen
+  'cbt.candidate': ['परीक्षार्थी', 'Candidate'], 'cbt.timeLeft': ['शेष समय', 'Time left'], 'cbt.instrH': ['सामान्य निर्देश — कृपया ध्यान से पढ़ें', 'General instructions — please read carefully'],
+  'cbt.paper': ['प्रश्न पत्र', 'Paper'], 'cbt.questions': ['प्रश्न', 'Questions'], 'cbt.duration': ['समय', 'Duration'], 'cbt.sections': ['खंड', 'Sections'], 'cbt.section': ['खंड', 'Section'],
+  'cbt.marking': ['अंकन', 'Marking'], 'cbt.markingV': ['हर सही उत्तर पर 1 अंक; इस अभ्यास टेस्ट में नकारात्मक अंकन नहीं', '1 mark per correct answer; no negative marking in this practice test'],
+  'cbt.i1': ['घड़ी सर्वर के अनुसार चलेगी। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा।', 'The clock runs on its own. When time is up the test is submitted automatically.'],
+  'cbt.i2': ['प्रश्न पर जाने के लिए दाईं ओर प्रश्न संख्या पर क्लिक करें। ऊपर खंड (विषय) के टैब से दूसरे खंड में जाएँ।', 'Click a question number on the right to jump to it. Use the section tabs at the top to change subject.'],
+  'cbt.i3': ['उत्तर चुनकर "सेव करें और आगे बढ़ें" दबाएँ। "उत्तर हटाएँ" से चुना हुआ उत्तर हट जाता है।', 'Choose an option and press "Save & Next". "Clear Response" removes your choice.'],
+  'cbt.i4': ['जिस प्रश्न पर बाद में लौटना हो, उसे "समीक्षा हेतु चिह्नित करें" करें।', 'Use "Mark for Review & Next" for questions you want to come back to.'],
+  'cbt.i5': ['अंत में "टेस्ट जमा करें" दबाएँ — जमा करने से पहले हर खंड का सारांश दिखेगा।', 'Press "Submit test" at the end — you will see a summary of each section before submitting.'],
+  'cbt.legendH': ['प्रश्न पैलेट के रंग', 'Question palette colours'], 'cbt.amNote': ['"उत्तर दिया और चिह्नित" वाले प्रश्न मूल्यांकन में गिने जाएँगे।', 'Questions "answered & marked for review" are counted for evaluation.'],
+  'cbt.an': ['उत्तर दिया', 'Answered'], 'cbt.na': ['उत्तर नहीं दिया', 'Not answered'], 'cbt.nv': ['नहीं देखा', 'Not visited'], 'cbt.mr': ['समीक्षा हेतु चिह्नित', 'Marked for review'], 'cbt.am': ['उत्तर दिया व चिह्नित', 'Answered & marked'],
+  'cbt.agree': ['मैंने सभी निर्देश पढ़ और समझ लिए हैं।', 'I have read and understood all the instructions.'], 'cbt.back': ['वापस', 'Back'], 'cbt.begin': ['मैं तैयार हूँ — टेस्ट शुरू करें', 'I am ready — begin the test'],
+  'cbt.qno': ['प्रश्न क्रमांक {n}', 'Question No. {n}'], 'cbt.marks': ['अंक: +1 · नकारात्मक: 0', 'Marks: +1 · Negative: 0'],
+  'cbt.markNext': ['समीक्षा हेतु चिह्नित करें और आगे', 'Mark for Review & Next'], 'cbt.clear': ['उत्तर हटाएँ', 'Clear Response'], 'cbt.saveNext': ['सेव करें और आगे बढ़ें', 'Save & Next'],
+  'cbt.choose': ['प्रश्न चुनें', 'choose a question'], 'cbt.sumH': ['परीक्षा सारांश', 'Exam summary'], 'cbt.sumQ': ['क्या आप सचमुच टेस्ट जमा करना चाहते हैं? जमा करने के बाद उत्तर नहीं बदले जा सकेंगे।', 'Are you sure you want to submit? You cannot change answers afterwards.'],
+  'cbt.yes': ['हाँ, जमा करें', 'Yes, submit'], 'cbt.no': ['नहीं, वापस जाएँ', 'No, go back'],
 } as const
 export type TKey = keyof typeof D
 

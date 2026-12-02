@@ -42,7 +42,9 @@ export function record(qs: { q: Q; ok: boolean }[]) {
 }
 
 export type Kind = 'practice' | 'chapter-test' | 'subject-test' | 'mock' | 'daily' | 'revise'
-export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode: 'instant' | 'exam'; qs: Q[]; ans: number[]; i: number; shown: boolean; start: number; end: number; armed: boolean }
+export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode: 'instant' | 'exam'; qs: Q[]; ans: number[]; i: number; shown: boolean; start: number; end: number; armed: boolean
+  /** CBT state: visited + marked-for-review per question; started after the instructions screen */
+  visited: boolean[]; marked: boolean[]; started: boolean; mins: number }
 
 /** Options are shuffled every time so answer positions can't be memorised. */
 const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
@@ -72,5 +74,21 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   if (!qs.length) return null
   const mode = kind === 'practice' || kind === 'daily' || kind === 'revise' ? 'instant' : 'exam'
   const now = Date.now()
-  return { kind, title, s: opts.s, c: opts.c, mode, qs: qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + Math.round(qs.length * 1.35 * 60000) : 0, armed: false }
+  if (mode === 'exam') { const order = Object.keys(MOCK_MIX); qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) } // sections in a fixed order, like the real paper
+  const mins = Math.round(qs.length * 1.35)
+  return { kind, title, s: opts.s, c: opts.c, mode, qs: qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
+    visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins }
+}
+
+/** Save a finished test/practice into progress. Returns seconds spent. */
+export function saveAttempt(z: Quiz): number {
+  const exam = z.mode === 'exam'
+  if (exam) record(z.qs.map((q, k) => ({ q, ok: z.ans[k] === q.a, skip: z.ans[k] < 0 })).filter(x => !x.skip))
+  const score = z.qs.reduce((s, q, k) => s + (z.ans[k] === q.a ? 1 : 0), 0)
+  const answered = z.ans.filter(a => a >= 0).length
+  const secs = Math.round((Date.now() - z.start) / 1000)
+  if (answered) updateProgress(p => ({ ...p,
+    results: [...p.results, { kind: z.kind, s: z.s, c: z.c, score, total: exam ? z.qs.length : answered, date: new Date().toISOString(), secs }].slice(-300),
+    daily: z.kind === 'daily' ? { ...p.daily, [dayKey()]: score } : p.daily }))
+  return secs
 }

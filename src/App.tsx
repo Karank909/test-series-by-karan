@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Home, SubjectsPage, SubjectPage, ChapterPage, TestsPage, QuizPage, ResultPage, MistakesPage, ProgressPage, type Nav } from './pages'
 import { Admin } from './admin'
+import { ExamPage } from './exam'
 import { Login } from './login'
 import { initCloud, useCloud, logout } from './lib/cloud'
 import { buildQuiz, type Kind, type Quiz } from './lib/engine'
@@ -66,6 +67,7 @@ export default function App() {
   if (!me) return <Login corner={corner} />
 
   const top = route.split(':')[0]
+  if (top === 'quiz' && quiz?.mode === 'exam') return <ExamPage key={quiz.start} quiz={quiz} finish={finish} quit={() => { inTest.current = false; setQuiz(null); history.back() }} />
   const highlighted = top === 'subject' || top === 'chapter' ? 'subjects' : top === 'quiz' || top === 'result' ? 'tests' : top
   const tabs = TABS.filter(k => k !== 'admin' || admin)
   const arg = route.slice(top.length + 1)

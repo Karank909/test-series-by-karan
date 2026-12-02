@@ -17,6 +17,6 @@ export function useTheme(): [Theme, (t: Theme) => void] {
 }
 export function applyLook() {
   const st = document.documentElement.style
-  document.documentElement.dataset.accent = 'indigo'; document.documentElement.dataset.style = 'modern'
-  st.setProperty('--app-font', "'Inter', 'Mukta', system-ui, sans-serif")
+  document.documentElement.dataset.accent = 'indigo'; document.documentElement.dataset.style = 'exam'
+  st.setProperty('--app-font', "'Noto Sans', 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif")
 }
