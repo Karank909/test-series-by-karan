@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Home, SubjectsPage, SubjectPage, ChapterPage, TestsPage, QuizPage, ResultPage, MistakesPage, ProgressPage, type Nav } from './pages'
+import { Home, SubjectsPage, SubjectPage, ChapterPage, TestsPage, QuizPage, ResultPage, MistakesPage, ProgressPage, PyqPage, type Nav } from './pages'
 import { Admin } from './admin'
 import { ExamPage } from './exam'
 import { Login } from './login'
 import { initCloud, useCloud, logout, type SeriesTest } from './lib/cloud'
 import { buildQuiz, type Kind, type Quiz } from './lib/engine'
+import type { Q } from './data/types'
 import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
 import { applyTheme, applyLook, initialTheme, useTheme } from './theme'
@@ -18,9 +19,9 @@ import './app.css'
 applyTheme(initialTheme())
 applyLook()
 
-const TABS = ['home', 'subjects', 'tests', 'mistakes', 'progress', 'admin'] as const
-const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', admin: 'admin' }
-const SHORT: Record<string, TKey> = { subjects: 'nav.subjects.s', mistakes: 'nav.mistakes.s' }
+const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'admin'] as const
+const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', admin: 'admin' }
+const SHORT: Record<string, TKey> = { subjects: 'nav.subjects.s', mistakes: 'nav.mistakes.s', pyq: 'nav.pyq.s' }
 const readHash = () => decodeURIComponent(location.hash.replace('#', '')) || 'home'
 
 export interface Done { quiz: Quiz; secs: number }
@@ -52,7 +53,7 @@ export default function App() {
     return () => { removeEventListener('popstate', onPop); removeEventListener('beforeunload', onUnload) }
   }, [LEAVE])
 
-  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest } = {}) => {
+  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] } = {}) => {
     const q = buildQuiz(kind, opts)
     if (!q) { alert(t('noq')); return }
     setQuiz(q); setDone(null); go('quiz', true); inTest.current = q.mode === 'exam'
@@ -99,10 +100,11 @@ export default function App() {
           {top === 'tests' && <TestsPage start={start} />}
           {top === 'quiz' && (quiz ? <QuizPage key={quiz.start} quiz={quiz} finish={finish} /> : <TestsPage start={start} />)}
           {top === 'result' && (done ? <ResultPage done={done} go={go} start={start} /> : <TestsPage start={start} />)}
+          {top === 'pyq' && <PyqPage start={start} />}
           {top === 'mistakes' && <MistakesPage start={start} />}
           {top === 'progress' && <ProgressPage />}
           {top === 'admin' && (admin ? <Admin /> : <div className="empty">{t('adminOnly')}</div>)}
-          {!['home', 'subjects', 'subject', 'chapter', 'tests', 'quiz', 'result', 'mistakes', 'progress', 'admin'].includes(top) && <Home go={go} start={start} />}
+          {!['home', 'subjects', 'subject', 'chapter', 'tests', 'pyq', 'quiz', 'result', 'mistakes', 'progress', 'admin'].includes(top) && <Home go={go} start={start} />}
         </main>
         <footer>{t('footer')}</footer>
       </div>

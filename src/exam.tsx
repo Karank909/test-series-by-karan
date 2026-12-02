@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { subject } from './data'
+const secName = (id: string) => { const x = subject(id); return x ? nm(x) : id === 'pyq' ? 'प्रश्नपत्र' : id }
 import { useCloud } from './lib/cloud'
 import { saveAttempt, type Quiz } from './lib/engine'
 import { t, nm } from './lib/i18n'
@@ -72,7 +73,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
               <tr><th>{t('cbt.paper')}</th><td>{title}</td></tr>
               <tr><th>{t('cbt.questions')}</th><td>{n}</td></tr>
               <tr><th>{t('cbt.duration')}</th><td>{z.mins} {t('r.min')}</td></tr>
-              <tr><th>{t('cbt.sections')}</th><td>{sections.map(s => nm(subject(s)!)).join(', ')}</td></tr>
+              <tr><th>{t('cbt.sections')}</th><td>{sections.map(s => secName(s)).join(', ')}</td></tr>
               <tr><th>{t('cbt.marking')}</th><td>{z.neg ? t('cbt.markingQ', { m: z.marks, n: z.neg }) : t('cbt.markingV')}</td></tr>
             </tbody></table>
             <ol className="cbt-rules">{(['cbt.i1', 'cbt.i2', 'cbt.i3', 'cbt.i4', 'cbt.i5'] as const).map(k => <li key={k}>{t(k)}</li>)}</ol>
@@ -94,7 +95,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
     <div className="cbt">
       {header}
       <div className="cbt-tabs" role="tablist">{sections.map(s => <button key={s} role="tab" aria-selected={s === sec} className={s === sec ? 'on' : ''} onClick={() => goTo(z.qs.findIndex(x => x.s === s))}>
-        {nm(subject(s)!)}<span className="cbt-tab-n">{count('an', s) + count('am', s)}/{z.qs.filter(x => x.s === s).length}</span></button>)}</div>
+        {secName(s)}<span className="cbt-tab-n">{count('an', s) + count('am', s)}/{z.qs.filter(x => x.s === s).length}</span></button>)}</div>
       <div className="cbt-body">
         <section className="cbt-q">
           <div className="cbt-qhead"><b>{t('cbt.qno', { n: z.i + 1 })}</b><span>{t('cbt.marksQ', { m: z.marks, n: z.neg ? '−' + z.neg : 0 })}</span></div>
@@ -115,7 +116,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
         </section>
         <aside className="cbt-side">
           <ul className="cbt-legend">{LEGEND.map(([s, k]) => <li key={s}><span className={`qb ${s}`}>{count(s)}</span>{t(k)}</li>)}</ul>
-          <div className="cbt-pal-h">{nm(subject(sec)!)} — {t('cbt.choose')}</div>
+          <div className="cbt-pal-h">{secName(sec)} — {t('cbt.choose')}</div>
           <div className="cbt-pal">{z.qs.map((x, k) => x.s !== sec ? null : <button key={k} className={`qb ${status(z, k)} ${k === z.i ? 'cur' : ''}`} onClick={() => goTo(k)} aria-label={`${t('cbt.qno', { n: k + 1 })}`}>{k + 1}</button>)}</div>
           <button className="btn primary cbt-submit" onClick={() => setConfirm(true)}><Icon name="submit" size={14} /> {t('q.submit')}</button>
         </aside>
@@ -125,7 +126,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
         <div className="cbt-dialog">
           <h2>{t('cbt.sumH')}</h2>
           <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>{t('cbt.section')}</th><th>{t('cbt.questions')}</th><th>{t('cbt.an')}</th><th>{t('cbt.na')}</th><th>{t('cbt.mr')}</th><th>{t('cbt.nv')}</th></tr></thead><tbody>
-            {sections.map(s => <tr key={s}><td>{nm(subject(s)!)}</td><td>{z.qs.filter(x => x.s === s).length}</td><td>{count('an', s) + count('am', s)}</td><td>{count('na', s)}</td><td>{count('mr', s)}</td><td>{count('nv', s)}</td></tr>)}
+            {sections.map(s => <tr key={s}><td>{secName(s)}</td><td>{z.qs.filter(x => x.s === s).length}</td><td>{count('an', s) + count('am', s)}</td><td>{count('na', s)}</td><td>{count('mr', s)}</td><td>{count('nv', s)}</td></tr>)}
           </tbody></table></div>
           <p>{t('cbt.sumQ')}</p>
           <div className="row gap wrap"><button className="btn primary" onClick={submit}>{t('cbt.yes')}</button><button className="btn" onClick={() => setConfirm(false)}>{t('cbt.no')}</button></div>

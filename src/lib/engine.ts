@@ -58,7 +58,7 @@ export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode:
 /** Options are shuffled every time so answer positions can't be memorised. */
 const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
 
-export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest } = {}): Quiz | null {
+export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] } = {}): Quiz | null {
   const all = allQuestions(), p = getCloud().prog
   let qs: Q[] = [], title = ''
   if (kind === 'practice' || kind === 'chapter-test') {
@@ -80,6 +80,7 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
     const fresh = shuffle(all.filter(q => !ids.has(q.id)), r).sort((a, b) => (p.att[a.id] ? 1 : 0) - (p.att[b.id] ? 1 : 0))
     qs = shuffle(due.concat(fresh).slice(0, 20)); title = 'डेली 20'
   }
+  else if (kind === 'series' && opts.test && opts.qs) { qs = opts.qs; title = opts.test.title } // PYQ paper: keep the paper's own order
   else if (kind === 'series' && opts.test) {
     const T = opts.test, pool = poolFor(T.sources)
     qs = shuffle(pool, T.fixed ? seeded('test:' + T.id) : Math.random).slice(0, T.count)
@@ -88,20 +89,21 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   if (!qs.length) return null
   const mode = kind === 'practice' || kind === 'daily' || kind === 'revise' ? 'instant' : 'exam'
   const now = Date.now()
-  if (mode === 'exam') { const order = Object.keys(MOCK_MIX); qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) } // sections in a fixed order, like the real paper
+  const paper = !!opts.qs
+  if (mode === 'exam' && !paper) { const order = Object.keys(MOCK_MIX); qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) } // sections in a fixed order, like the real paper
   const set = getCloud().content.settings ?? {}
   const T = opts.test
   const mins = T ? T.mins : Math.max(1, Math.round(qs.length * (kind === 'mock' || kind === 'subject-test' ? (set.mockMinsPerQ ?? 1.35) : (set.chapterMinsPerQ ?? 1))))
   const marks = T ? T.marks : 1
   const neg = T ? (T.negOn ? T.neg : 0) : (mode === 'exam' && set.mockNegOn ? (set.mockNeg ?? 0.25) : 0)
-  return { kind, title, s: opts.s, c: opts.c, mode, qs: qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
+  return { kind, title, s: opts.s, c: opts.c, mode, qs: paper ? qs : qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
     visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T }
 }
 
 /** Save a finished test/practice into progress. Returns seconds spent. */
 export function saveAttempt(z: Quiz): number {
   const exam = z.mode === 'exam'
-  if (exam) record(z.qs.map((q, k) => ({ q, ok: z.ans[k] === q.a, skip: z.ans[k] < 0 })).filter(x => !x.skip))
+  if (exam && !z.test?.id.startsWith('pyq:')) record(z.qs.map((q, k) => ({ q, ok: z.ans[k] === q.a, skip: z.ans[k] < 0 })).filter(x => !x.skip))
   const score = z.qs.reduce((s, q, k) => s + (z.ans[k] === q.a ? 1 : 0), 0)
   const answered = z.ans.filter(a => a >= 0).length
   const secs = Math.round((Date.now() - z.start) / 1000)

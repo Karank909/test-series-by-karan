@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import type { Q, Topic } from './data/types'
-import { useCloud, getCloud, updateProgress, attemptsFor, type Progress, type SeriesTest, type AttemptRow } from './lib/cloud'
+import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
 import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, poolFor, testWindow, type Kind, type Quiz } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 import { t, nm, getLang } from './lib/i18n'
@@ -9,7 +9,7 @@ import { scene } from './components/scene'
 import type { Done } from './App'
 
 export type Nav = (route: string, force?: boolean) => void
-type Start = (k: Kind, o?: { s?: string; c?: string; n?: number; test?: SeriesTest }) => void
+export type Start = (k: Kind, o?: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] }) => void
 const L = 'ABCD'
 const pctOf = (a: number, b: number) => b ? Math.round(a * 100 / b) : 0
 const fmtD = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
@@ -429,4 +429,45 @@ export function ProgressPage() {
       </div>
     </div>
   )
+}
+
+// ================================================================ PYQ — previous year papers
+export function PyqPage({ start }: { start: Start }) {
+  const { prog: p, me } = useCloud()
+  const [list, setList] = useState<Pyq[] | null>(null), [err, setErr] = useState('')
+  const [exam, setExam] = useState(''), [q, setQ] = useState(''), [busy, setBusy] = useState(''), [rank, setRank] = useState<SeriesTest | null>(null)
+  useEffect(() => { pyqList().then(setList).catch(e => setErr(e.message)) }, [])
+  const exams = [...new Set((list ?? []).map(x => x.exam).filter(Boolean))].sort()
+  const shown = (list ?? []).filter(x => (x.published || me?.role === 'admin') && (!exam || x.exam === exam) && (!q || `${x.title} ${x.exam} ${x.year ?? ''}`.toLowerCase().includes(q.toLowerCase())))
+  const openPdf = async (x: Pyq) => { setBusy('pdf' + x.id); try { window.open(await pyqPdfUrl(x.pdf_path!), '_blank', 'noopener') } catch (e) { alert((e as Error).message) } setBusy('') }
+  const attempt = async (x: Pyq) => {
+    setBusy('t' + x.id)
+    try {
+      const full = await pyqGet(x.id)
+      const qs: Q[] = (full.questions ?? []).filter(y => y.a >= 0 && y.o.length === 4).map((y, i) => ({ id: `pyq.${x.id}.${i}`, s: 'pyq', c: 'pyq.' + x.id, q: y.q, qe: '', o: y.o, a: y.a, x: y.x ?? '' }))
+      start('series', { test: pyqAsTest(full), qs })
+    } catch (e) { alert((e as Error).message) }
+    setBusy('')
+  }
+  return <div className="page">
+    <PageHead title={t('pyq.h')} sub={t('pyq.sub')} icon="passage" />
+    <div className="panel"><div className="form-grid">
+      <label>{t('pyq.all')}<select className="inp" value={exam} onChange={e => setExam(e.target.value)}><option value="">{t('pyq.all')}</option>{exams.map(x => <option key={x}>{x}</option>)}</select></label>
+      <label>{t('pyq.search')}<input className="inp" value={q} onChange={e => setQ(e.target.value)} /></label>
+    </div></div>
+    {err ? <div className="empty">{err}</div> : !list ? <div className="empty">{t('loading')}</div> : !shown.length ? <div className="empty"><Icon name="info" /> {t('pyq.none')}</div> :
+      <div className="ser-list">{shown.map(x => { const T = pyqAsTest(x), mine = p.results.filter(r => r.testId === T.id), best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
+        return <div key={x.id} className="ser-card live">
+          <div className="ser-main"><b className="hi">{x.title}{!x.published && <span className="tag">draft</span>}</b>
+            <span className="muted small hi">{[x.exam, x.year, x.note].filter(Boolean).join(' · ')}</span>
+            <div className="ser-meta">{x.qcount > 0 && <><span><Icon name="tests" size={12} /> {t('ser.q', { n: x.qcount })}</span><span><Icon name="clock" size={12} /> {t('ser.min', { n: x.mins })}</span>
+              <span className={x.neg_on ? 'neg' : ''}><Icon name="target" size={12} /> {x.neg_on ? t('ser.neg', { n: +x.neg }) : t('ser.noneg')}</span></>}
+              {best != null && <span className="ok-txt">{t('ser.best', { n: best })}</span>}</div></div>
+          <div className="ser-acts">
+            {x.pdf_path && <button className="btn" disabled={busy === 'pdf' + x.id} onClick={() => openPdf(x)}><Icon name="passage" size={13} /> {t('pyq.pdf')}</button>}
+            {x.qcount > 0 && <button className="btn" onClick={() => setRank(T)}><Icon name="medal" size={13} /> {t('ser.rank')}</button>}
+            {x.qcount > 0 ? <button className="btn primary" disabled={busy === 't' + x.id} onClick={() => attempt(x)}><Icon name="play" size={13} /> {t('pyq.attempt')}</button> : <span className="muted small">{t('pyq.noq')}</span>}
+          </div></div> })}</div>}
+    {rank && <RankList test={rank} close={() => setRank(null)} />}
+  </div>
 }

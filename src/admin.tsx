@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SUBJECTS, subject, chapter } from './data'
 import type { Q } from './data/types'
+import { pyqList, pyqGet, pyqSave, pyqDelete, pyqUploadPdf, pyqPdfUrl, attemptsFor as attemptsOf, type Pyq, type PyqQ } from './lib/cloud'
+import { parseQuestions, parseKey } from './lib/parse'
 import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, attemptsFor, deleteAttempts, type StudentRow, type SeriesTest, type AttemptRow } from './lib/cloud'
 import { allQuestions, poolFor, testWindow } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
@@ -9,13 +11,13 @@ const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString('en-IN', { 
 const fmtDT = (d?: string) => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'
 const L = 'ABCD'
 type Flash = (m: string) => void
-type Tab = 'students' | 'series' | 'questions' | 'settings'
+type Tab = 'students' | 'series' | 'pyq' | 'questions' | 'settings'
 
 export function Admin() {
   const [msg, setMsg] = useState(''), [err, setErr] = useState('')
   const [tab, setTab] = useState<Tab>('series')
   const flash: Flash = m => { setMsg(m); setErr(''); setTimeout(() => setMsg(''), 6000) }
-  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['settings', 'Settings, notice & notes', 'rules']]
+  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['pyq', 'PYQ papers', 'passage'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['settings', 'Settings, notice & notes', 'rules']]
   return (
     <div className="page">
       <PageHead title="Admin panel" sub="Build test series, manage every question, set timing and negative marking, and follow your students." icon="admin" />
@@ -23,6 +25,7 @@ export function Admin() {
       {err && <div className="notice"><span className="badge-ic tone-red"><Icon name="bad" /></span><div><b>Error</b><p>{err}</p></div></div>}
       <div className="seg" style={{ alignSelf: 'flex-start', flexWrap: 'wrap' }}>{TABS.map(([k, l, ic]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}><Icon name={ic} size={14} />{l}</button>)}</div>
       {tab === 'series' && <SeriesAdmin flash={flash} setErr={setErr} />}
+      {tab === 'pyq' && <PyqAdmin flash={flash} setErr={setErr} />}
       {tab === 'questions' && <QuestionAdmin flash={flash} setErr={setErr} />}
       {tab === 'students' && <StudentsAdmin flash={flash} setErr={setErr} />}
       {tab === 'settings' && <SettingsAdmin flash={flash} setErr={setErr} />}
@@ -157,7 +160,7 @@ function QuestionAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) =>
   const { content } = useCloud()
   const save = useSave(flash, setErr)
   const [sid, setSid] = useState('cg'), [cid, setCid] = useState(''), [q, setQ] = useState(''), [showHidden, setShowHidden] = useState(false)
-  const [draft, setDraft] = useState<Draft | null>(null)
+  const [draft, setDraft] = useState<Draft | null>(null), [bulk, setBulk] = useState(false)
   const [page, setPage] = useState(0)
   const hidden = new Set(content.hidden ?? [])
   const all = allQuestions(true)
@@ -175,13 +178,14 @@ function QuestionAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) =>
   }
   return <>
     <Section title="Question bank" icon="list" sub={`${all.length - hidden.size} active questions (${(content.questions ?? []).length} added by you, ${Object.keys(content.edits ?? {}).length} edited, ${hidden.size} hidden). Edit or hide any question — tests and practice use your version.`}
-      right={<button className="btn primary" onClick={() => setDraft(newDraft())}><Icon name="add" size={14} /> Add question</button>}>
+      right={<div className="row gap wrap"><button className="btn" onClick={() => setBulk(!bulk)}><Icon name="import" size={14} /> Paste many</button><button className="btn primary" onClick={() => setDraft(newDraft())}><Icon name="add" size={14} /> Add question</button></div>}>
       <div className="panel"><div className="form-grid">
         <label>Subject<select className="inp" value={sid} onChange={e => { setSid(e.target.value); setCid(''); setPage(0) }}><option value="">All subjects</option>{SUBJECTS.map(x => <option key={x.id} value={x.id}>{x.hi} / {x.en}</option>)}</select></label>
         <label>Topic<select className="inp" value={cid} onChange={e => { setCid(e.target.value); setPage(0) }} disabled={!sid}><option value="">All topics</option>{s?.chapters.map(c => <option key={c.id} value={`${sid}.${c.id}`}>{c.hi}</option>)}</select></label>
         <label>Search<input className="inp" value={q} placeholder="Type a word from the question" onChange={e => { setQ(e.target.value); setPage(0) }} /></label>
         <label className="chk" style={{ alignSelf: 'end' }}><input type="checkbox" checked={showHidden} onChange={e => setShowHidden(e.target.checked)} /> Show hidden</label>
       </div><p className="muted small" style={{ margin: 0 }}>{list.length} questions match.</p></div>
+      {bulk && <BulkAdd defChapter={cid || `${sid || 'cg'}.${(s ?? SUBJECTS[0]).chapters[0].id}`} onAdd={async qs => { if (await save({ questions: [...(content.questions ?? []), ...qs] }, `${qs.length} questions added.`)) setBulk(false) }} onCancel={() => setBulk(false)} />}
       {draft && <QForm d={draft} onSave={submit} onCancel={() => setDraft(null)} />}
       <div className="qlist">{list.slice(page * PER, page * PER + PER).map(x => { const isHidden = hidden.has(x.id), edited = !!content.edits?.[x.id]
         return <div key={x.id} className={`qrow ${isHidden ? 'off' : ''}`}>
@@ -313,4 +317,123 @@ function SettingsAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) =>
         <button className="btn sm danger" onClick={() => { if (armed !== x.id) { setArmed(x.id); return } save({ notes: (content.notes ?? []).filter(y => y.id !== x.id) }, 'Topic deleted.'); setArmed('') }}>{armed === x.id ? 'Sure?' : 'Delete'}</button></div>)}</div>}
     </Section>
   </>
+}
+
+// ================================================================ PASTE PARSER UI (shared)
+const PASTE_HELP = `1. प्रश्न का पाठ…
+(A) विकल्प 1
+(B) विकल्प 2
+(C) विकल्प 3
+(D) विकल्प 4
+उत्तर: B
+व्याख्या: (वैकल्पिक)`
+function PasteBox({ onParsed, withKey = true }: { onParsed: (qs: PyqQ[], note: string) => void; withKey?: boolean }) {
+  const [text, setText] = useState(''), [key, setKey] = useState('')
+  const read = () => {
+    const { qs, skipped } = parseQuestions(text), k = parseKey(key)
+    const out = qs.map((q, i) => { const n = q.n ?? i + 1; return { q: q.q, o: q.o, a: k[n] ?? q.a, ...(q.x ? { x: q.x } : {}) } })
+    const noAns = out.filter(q => q.a < 0).length
+    onParsed(out, `Read ${out.length} questions${skipped ? `, ${skipped} blocks could not be read (check their options)` : ''}${noAns ? `, ${noAns} without an answer — set them below or paste the answer key` : ''}.`)
+  }
+  return <div className="panel">
+    <label className="lf"><span>Paste questions (from a PDF/Word/website). Numbered questions with (A)–(D), (a)–(d), (अ)–(द) or (क)–(घ) options all work.</span>
+      <textarea className="inp hi" rows={10} value={text} placeholder={PASTE_HELP} onChange={e => setText(e.target.value)} /></label>
+    {withKey && <label className="lf"><span>Answer key (optional) — e.g. <code>1-B 2-C 3-A</code> or one per line</span><textarea className="inp" rows={2} value={key} onChange={e => setKey(e.target.value)} /></label>}
+    <div className="row gap wrap"><button type="button" className="btn primary" disabled={!text.trim()} onClick={read}><Icon name="magic" size={14} /> Read questions</button></div>
+  </div>
+}
+function BulkAdd({ defChapter, onAdd, onCancel }: { defChapter: string; onAdd: (qs: Q[]) => void; onCancel: () => void }) {
+  const [c, setC] = useState(defChapter), [qs, setQs] = useState<PyqQ[]>([]), [note, setNote] = useState('')
+  const ok = qs.filter(q => q.a >= 0)
+  return <div className="panel qform">
+    <h3 className="h-sub"><Icon name="import" size={15} /> Paste many questions into one topic</h3>
+    <label className="lf"><span>Topic</span><select className="inp" value={c} onChange={e => setC(e.target.value)}>{SUBJECTS.map(s => <optgroup key={s.id} label={s.en}>{s.chapters.map(ch => <option key={ch.id} value={`${s.id}.${ch.id}`}>{ch.hi}</option>)}</optgroup>)}</select></label>
+    <PasteBox onParsed={(q, n) => { setQs(q); setNote(n) }} />
+    {note && <p className="muted small">{note}</p>}
+    {!!qs.length && <QAnswerList qs={qs} setQs={setQs} />}
+    <div className="row gap wrap"><button className="btn primary" disabled={!ok.length} onClick={() => { const sid = c.split('.')[0], base = Date.now(); onAdd(ok.map((q, i) => ({ id: `x${base}_${i}`, s: sid, c, q: q.q, qe: '', o: q.o, a: q.a, x: q.x ?? '' }))) }}><Icon name="check" size={14} /> Add {ok.length} questions</button>
+      <button className="btn" onClick={onCancel}>Cancel</button></div>
+  </div>
+}
+function QAnswerList({ qs, setQs }: { qs: PyqQ[]; setQs: (q: PyqQ[]) => void }) {
+  const [page, setPage] = useState(0), PER = 20, pages = Math.ceil(qs.length / PER)
+  const upd = (i: number, p: Partial<PyqQ>) => setQs(qs.map((q, j) => j === i ? { ...q, ...p } : q))
+  return <>
+    <div className="qlist">{qs.slice(page * PER, page * PER + PER).map((x, k) => { const i = page * PER + k
+      return <div key={i} className={`qrow ${x.a < 0 ? 'off' : ''}`}>
+        <div className="qrow-main"><b className="hi">{i + 1}. {x.q}</b>
+          <div className="qrow-opts hi">{x.o.map((o, j) => <span key={j} className={j === x.a ? 'right' : ''}>{L[j]}. {o}</span>)}</div>
+          {x.x && <span className="muted small hi">{x.x}</span>}</div>
+        <div className="row gap wrap"><select className="inp" value={x.a} onChange={e => upd(i, { a: +e.target.value })}><option value={-1}>Answer?</option>{[0, 1, 2, 3].map(j => <option key={j} value={j}>{L[j]}</option>)}</select>
+          <button className="btn sm danger" onClick={() => setQs(qs.filter((_, j) => j !== i))}><Icon name="trash" size={12} /></button></div>
+      </div> })}</div>
+    {pages > 1 && <div className="row gap wrap"><button className="btn sm" disabled={!page} onClick={() => setPage(page - 1)}>← Prev</button><span className="muted">Page {page + 1} of {pages}</span><button className="btn sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</button></div>}
+  </>
+}
+
+// ================================================================ PYQ PAPERS
+const EXAMS = ['CGSSB (व्यापम)', 'पटवारी', 'ग्रामीण कृषि विस्तार अधिकारी (RAEO)', 'ADEO', 'छात्रावास अधीक्षक', 'सहायक ग्रेड-3', 'शिक्षक / सहायक शिक्षक', 'आरक्षक (पुलिस)', 'CGPSC', 'अन्य']
+function PyqAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
+  const [list, setList] = useState<Pyq[] | null>(null), [edit, setEdit] = useState<Pyq | null>(null)
+  const load = () => pyqList().then(setList).catch(e => setErr(e.message))
+  useEffect(() => { load() }, [])
+  const blank = (): Pyq => ({ id: '', title: '', exam: EXAMS[0], year: new Date().getFullYear(), note: '', pdf_path: null, qcount: 0, mins: 120, marks: 1, neg_on: true, neg: 0.25, published: false, questions: [] })
+  const open = async (p: Pyq) => { try { setEdit(await pyqGet(p.id)) } catch (e) { setErr((e as Error).message) } }
+  if (edit) return <PyqEditor P={edit} flash={flash} setErr={setErr} close={() => { setEdit(null); load() }} />
+  return <Section title="Previous year papers (PYQ)" icon="passage" sub="Upload the paper PDF so students can read it, and paste its questions + answer key so they can attempt it as a timed test with rank list."
+    right={<button className="btn primary" onClick={() => setEdit(blank())}><Icon name="add" size={14} /> Add paper</button>}>
+    {!list ? <p className="muted">Loading…</p> : !list.length ? <div className="empty"><Icon name="info" /> No papers yet. Click “Add paper”.</div> :
+      <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>Paper</th><th>Exam</th><th>Year</th><th>PDF</th><th>Online test</th><th>Status</th><th></th></tr></thead><tbody>
+        {list.map(p => <tr key={p.id}><td data-l="Paper"><b className="hi">{p.title}</b></td><td data-l="Exam" className="hi">{p.exam}</td><td data-l="Year">{p.year ?? '—'}</td>
+          <td data-l="PDF">{p.pdf_path ? '✓' : '—'}</td><td data-l="Online test">{p.qcount ? `${p.qcount} Q · ${p.mins} min` : '—'}</td>
+          <td data-l="Status">{p.published ? <span className="tag ok">Published</span> : <span className="tag">Draft</span>}</td>
+          <td><div className="row gap wrap"><button className="btn sm" onClick={() => open(p)}><Icon name="edit" size={12} /> Edit</button>
+            <button className="btn sm" onClick={async () => { try { await pyqSave({ id: p.id, title: p.title, published: !p.published }); load() } catch (e) { setErr((e as Error).message) } }}>{p.published ? 'Unpublish' : 'Publish'}</button>
+            <button className="btn sm danger" onClick={async () => { if (!confirm(`Delete “${p.title}” and its PDF? This cannot be undone.`)) return; try { await pyqDelete(p); flash('Paper deleted.'); load() } catch (e) { setErr((e as Error).message) } }}><Icon name="trash" size={12} /></button></div></td></tr>)}
+      </tbody></table></div>}
+  </Section>
+}
+function PyqEditor({ P, flash, setErr, close }: { P: Pyq; flash: Flash; setErr: (e: string) => void; close: () => void }) {
+  const [p, setP] = useState<Pyq>(P), [qs, setQs] = useState<PyqQ[]>(P.questions ?? []), [note, setNote] = useState(''), [busy, setBusy] = useState(''), [mode, setMode] = useState<'replace' | 'append'>('replace')
+  const [taken, setTaken] = useState(0)
+  useEffect(() => { if (P.id) attemptsOf('pyq:' + P.id).then(r => setTaken(r.length)).catch(() => {}) }, [P.id])
+  const persist = async (extra: Partial<Pyq> = {}) => {
+    const { questions: _q, ...rest } = p; void _q
+    const saved = await pyqSave({ ...rest, ...extra, id: p.id || undefined, questions: qs })
+    setP({ ...saved, questions: qs }); return saved
+  }
+  const save = async () => { if (!p.title.trim()) { setErr('Give the paper a title.'); return } setBusy('save'); try { await persist(); flash('Paper saved.') } catch (e) { setErr((e as Error).message) } setBusy('') }
+  const upload = async (f: File | undefined) => {
+    if (!f) return; if (!p.title.trim()) { setErr('Type the paper title first, then choose the PDF.'); return }
+    setBusy('pdf'); try { const saved = p.id ? p : await persist(); const path = await pyqUploadPdf(saved.id, f); await pyqSave({ id: saved.id, title: saved.title, pdf_path: path }); setP(x => ({ ...x, id: saved.id, pdf_path: path })); flash('PDF uploaded.') } catch (e) { setErr((e as Error).message) } setBusy('')
+  }
+  const withAns = qs.filter(q => q.a >= 0).length
+  return <Section title={P.id ? 'Edit paper' : 'Add paper'} icon="passage" right={<button className="btn" onClick={close}><Icon name="back" size={14} /> Back to papers</button>}>
+    <div className="panel"><div className="form-grid">
+      <label>Title<input className="inp hi" value={p.title} placeholder="जैसे: पटवारी भर्ती परीक्षा 2023" onChange={e => setP({ ...p, title: e.target.value })} /></label>
+      <label>Exam<input className="inp hi" list="pyq-exams" value={p.exam} onChange={e => setP({ ...p, exam: e.target.value })} /><datalist id="pyq-exams">{EXAMS.map(x => <option key={x} value={x} />)}</datalist></label>
+      <label>Year<input className="inp" type="number" value={p.year ?? ''} onChange={e => setP({ ...p, year: e.target.value ? +e.target.value : null })} /></label>
+      <label>Note (shift, date…)<input className="inp hi" value={p.note} onChange={e => setP({ ...p, note: e.target.value })} /></label>
+      <label>Minutes<input className="inp" type="number" min={1} value={p.mins} onChange={e => setP({ ...p, mins: +e.target.value })} /></label>
+      <label>Marks per question<input className="inp" type="number" step={0.25} min={0.25} value={p.marks} onChange={e => setP({ ...p, marks: +e.target.value })} /></label>
+      <label className="chk" style={{ alignSelf: 'end' }}><input type="checkbox" checked={p.neg_on} onChange={e => setP({ ...p, neg_on: e.target.checked })} /> Negative marking</label>
+      {p.neg_on && <label>Minus per wrong<select className="inp" value={p.neg} onChange={e => setP({ ...p, neg: +e.target.value })}>{[0.25, 0.33, 0.5, 1].map(n => <option key={n} value={n}>−{n}</option>)}</select></label>}
+      <label className="chk" style={{ alignSelf: 'end' }}><input type="checkbox" checked={p.published} onChange={e => setP({ ...p, published: e.target.checked })} /> Published (students can see it)</label>
+    </div></div>
+    <div className="panel">
+      <h3 className="h-sub"><Icon name="upload" size={15} /> Question paper PDF</h3>
+      <div className="row gap wrap">{p.pdf_path ? <><span className="tag ok">PDF uploaded</span><button className="btn sm" onClick={async () => window.open(await pyqPdfUrl(p.pdf_path!), '_blank', 'noopener')}><Icon name="eye" size={12} /> View</button></> : <span className="muted">No PDF yet.</span>}
+        <label className="btn sm"><Icon name="upload" size={12} /> {busy === 'pdf' ? 'Uploading…' : p.pdf_path ? 'Replace PDF' : 'Choose PDF'}<input type="file" accept="application/pdf,image/*" hidden onChange={e => upload(e.target.files?.[0])} /></label></div>
+      <p className="muted small" style={{ margin: 0 }}>Up to 50 MB. Students open it inside the site.</p>
+    </div>
+    <div className="panel">
+      <h3 className="h-sub"><Icon name="tests" size={15} /> Online test — {qs.length} questions, {withAns} with answers</h3>
+      {taken > 0 && <p className="notice small">{taken} attempts already exist. Changing questions now makes old scores not comparable.</p>}
+      <div className="seg" style={{ alignSelf: 'flex-start' }}><button className={mode === 'replace' ? 'on' : ''} onClick={() => setMode('replace')}>Replace questions</button><button className={mode === 'append' ? 'on' : ''} onClick={() => setMode('append')}>Add to the end</button></div>
+    </div>
+    <PasteBox onParsed={(q, n) => { setQs(mode === 'append' ? [...qs, ...q] : q); setNote(n) }} />
+    {note && <p className="muted small">{note}</p>}
+    {!!qs.length && <QAnswerList qs={qs} setQs={setQs} />}
+    <div className="row gap wrap"><button className="btn primary" disabled={busy === 'save'} onClick={save}><Icon name="check" size={14} /> {busy === 'save' ? 'Saving…' : 'Save paper'}</button><button className="btn" onClick={close}>Close</button></div>
+  </Section>
 }

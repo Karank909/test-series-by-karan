@@ -185,3 +185,38 @@ export async function deleteAttempts(testId: string) {
   const { error } = await sb.from('ts_attempts').delete().eq('test_id', testId)
   if (error) throw new Error(friendlyError(error))
 }
+
+// ---------------------------------------------------------------- PYQ papers (previous-year question papers)
+export interface PyqQ { q: string; o: string[]; a: number; x?: string }
+export interface Pyq { id: string; title: string; exam: string; year: number | null; note: string; pdf_path: string | null; qcount: number; mins: number; marks: number; neg_on: boolean; neg: number; published: boolean; created_at?: string; questions?: PyqQ[] }
+const PYQ_COLS = 'id,title,exam,year,note,pdf_path,qcount,mins,marks,neg_on,neg,published,created_at'
+export async function pyqList(): Promise<Pyq[]> {
+  const { data, error } = await sb.from('ts_pyq').select(PYQ_COLS).order('year', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false })
+  if (error) throw error; return (data ?? []) as Pyq[]
+}
+export async function pyqGet(id: string): Promise<Pyq> {
+  const { data, error } = await sb.from('ts_pyq').select('*').eq('id', id).single()
+  if (error) throw error; return data as Pyq
+}
+export async function pyqSave(p: Partial<Pyq> & { title: string }): Promise<Pyq> {
+  const row = { ...p, qcount: p.questions ? p.questions.filter(q => q.a >= 0).length : p.qcount }
+  delete (row as Partial<Pyq>).created_at
+  const q = row.id ? sb.from('ts_pyq').update(row).eq('id', row.id) : sb.from('ts_pyq').insert(row)
+  const { data, error } = await q.select(PYQ_COLS).single()
+  if (error) throw error; return data as Pyq
+}
+export async function pyqDelete(p: Pyq) {
+  if (p.pdf_path) await sb.storage.from('ts-pyq').remove([p.pdf_path])
+  const { error } = await sb.from('ts_pyq').delete().eq('id', p.id); if (error) throw error
+}
+export async function pyqUploadPdf(id: string, file: File): Promise<string> {
+  const ext = (file.name.split('.').pop() || 'pdf').toLowerCase(), path = `${id}/${Date.now()}.${ext}`
+  const { error } = await sb.storage.from('ts-pyq').upload(path, file, { upsert: true, contentType: file.type || 'application/pdf' })
+  if (error) throw error; return path
+}
+export async function pyqPdfUrl(path: string): Promise<string> {
+  const { data, error } = await sb.storage.from('ts-pyq').createSignedUrl(path, 3600)
+  if (error) throw error; return data.signedUrl
+}
+/** A PYQ paper behaves like a series test (same timer, marking, rank list). */
+export const pyqAsTest = (p: Pyq): SeriesTest => ({ id: 'pyq:' + p.id, title: p.title, note: p.note, sources: [], count: p.qcount, mins: p.mins, marks: +p.marks, negOn: p.neg_on, neg: +p.neg, fixed: true, attempts: 0, published: p.published, showAns: true, created: p.created_at ?? '' })

@@ -13,7 +13,7 @@ export const useLang = () => useSyncExternalStore(cb => { ls.add(cb); return () 
 const D = {
   // shell
   'nav.home': ['होम', 'Home'], 'nav.subjects': ['विषय और नोट्स', 'Subjects & notes'], 'nav.subjects.s': ['विषय', 'Subjects'],
-  'nav.tests': ['टेस्ट', 'Tests'], 'nav.mistakes': ['मेरी गलतियाँ', 'My mistakes'], 'nav.mistakes.s': ['गलतियाँ', 'Mistakes'], 'nav.progress': ['प्रगति', 'Progress'], 'nav.admin': ['Admin', 'Admin'],
+  'nav.tests': ['टेस्ट', 'Tests'], 'nav.mistakes': ['मेरी गलतियाँ', 'My mistakes'], 'nav.mistakes.s': ['गलतियाँ', 'Mistakes'], 'nav.progress': ['प्रगति', 'Progress'], 'nav.pyq': ['पिछले वर्ष के प्रश्नपत्र', 'Previous papers'], 'nav.pyq.s': ['PYQ', 'PYQ'], 'nav.admin': ['Admin', 'Admin'],
   'logo.sub': ['CGSSB / व्यापम तैयारी', 'CGSSB / Vyapam prep'], 'loading': ['लोड हो रहा है…', 'Loading…'],
   'sync.saving': ['सेव हो रहा है…', 'Saving…'], 'sync.offline': ['ऑफ़लाइन — बाद में सेव होगा', 'Offline — will save later'], 'sync.saved': ['ऑनलाइन सेव', 'Saved online'],
   'day': ['दिन', 'Day'], 'night': ['रात', 'Night'], 'logout': ['लॉग आउट', 'Log out'], 'lang.switch': ['English', 'हिंदी'],
@@ -90,6 +90,9 @@ const D = {
   'cbt.choose': ['प्रश्न चुनें', 'choose a question'], 'cbt.sumH': ['परीक्षा सारांश', 'Exam summary'], 'cbt.sumQ': ['क्या आप सचमुच टेस्ट जमा करना चाहते हैं? जमा करने के बाद उत्तर नहीं बदले जा सकेंगे।', 'Are you sure you want to submit? You cannot change answers afterwards.'],
   'cbt.yes': ['हाँ, जमा करें', 'Yes, submit'], 'cbt.no': ['नहीं, वापस जाएँ', 'No, go back'],
   // test series
+  'pyq.h': ['पिछले वर्ष के प्रश्नपत्र (PYQ)', 'Previous year papers (PYQ)'], 'pyq.sub': ['असली परीक्षा के प्रश्नपत्र — PDF पढ़ें या उसी समय और अंकन के साथ टेस्ट दें।', 'Real exam papers — read the PDF or attempt it with the same time and marking.'],
+  'pyq.none': ['अभी कोई प्रश्नपत्र नहीं जोड़ा गया है।', 'No papers added yet.'], 'pyq.pdf': ['प्रश्नपत्र PDF', 'Paper PDF'], 'pyq.attempt': ['टेस्ट दें', 'Attempt'], 'pyq.noq': ['ऑनलाइन टेस्ट जल्द', 'Online test coming soon'],
+  'pyq.all': ['सभी परीक्षाएँ', 'All exams'], 'pyq.search': ['परीक्षा या वर्ष खोजें', 'Search exam or year'],
   'ser.h': ['Karan की टेस्ट सीरीज़', "Karan's test series"], 'ser.sub': ['Admin द्वारा बनाए गए टेस्ट — समय, अंकन और प्रश्न Admin तय करते हैं।', 'Tests made by the admin — timing, marking and questions set by the admin.'],
   'ser.none': ['अभी कोई टेस्ट प्रकाशित नहीं है।', 'No tests published yet.'], 'ser.q': ['{n} प्रश्न', '{n} questions'], 'ser.min': ['{n} मिनट', '{n} min'],
   'ser.neg': ['नकारात्मक अंकन −{n}', 'Negative −{n}'], 'ser.noneg': ['नकारात्मक अंकन नहीं', 'No negative marking'], 'ser.start': ['टेस्ट दें', 'Start test'], 'ser.rank': ['रैंक सूची', 'Rank list'],
