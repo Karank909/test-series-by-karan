@@ -14,6 +14,6 @@ for (const [name, txt] of Object.entries(files)) {
     const parts = m ? m[2].split('|').map(x => x.trim()) : []
     const a = +parts[5] - 1
     if (!m || parts.length < 6 || parts.slice(0, 5).some(x => !x) || !(a >= 0 && a <= 3)) { BANK_ERRORS.push(`${name}:${n + 1}`); return }
-    ;(EXTRA[m[1]] ??= []).push([parts[0], '', parts.slice(1, 5), a, parts[6] ?? ''])
+    ;(EXTRA[m[1]] ??= []).push([parts[0].replace(/\\n/g, '\n'), '', parts.slice(1, 5), a, (parts[6] ?? '').replace(/\\n/g, '\n')])
   })
 }

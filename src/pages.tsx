@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
+import { PATTERNS } from './data/patterns'
 import type { Q, Topic } from './data/types'
 import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
-import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, type Kind, type Quiz } from './lib/engine'
+import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, patternTest, type Kind, type Quiz } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 import { t, nm, getLang } from './lib/i18n'
 import { scene } from './components/scene'
@@ -247,6 +248,7 @@ export function TestsPage({ start }: { start: Start }) {
     <div className="page">
       <PageHead title={t('tests.h')} sub={t('tests.sub')} icon="tests" />
       <SeriesList start={start} />
+      <PatternList start={start} />
       <div className="tiles2">
         <button className="tile2 t-blue" onClick={() => start('mock', { n: 100 })}><span className="tile2-ic tone-grad"><Icon name="tests" size={22} /></span><span className="tile2-body"><b>{t('mock100')}</b><span>{t('mock100.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
         <button className="tile2 t-teal" onClick={() => start('mock', { n: 50 })}><span className="tile2-ic tone-teal"><Icon name="hourglass" size={22} /></span><span className="tile2-body"><b>{t('mock50')}</b><span>{t('mock50.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
@@ -470,4 +472,22 @@ export function PyqPage({ start }: { start: Start }) {
           </div></div> })}</div>}
     {rank && <RankList test={rank} close={() => setRank(null)} />}
   </div>
+}
+
+// ================================================================ VYAPAM-PATTERN PAPERS (built in)
+function PatternList({ start }: { start: Start }) {
+  const { prog: p } = useCloud()
+  const [rank, setRank] = useState<SeriesTest | null>(null)
+  return <Section title={t('pat.h')} icon="passage" sub={t('pat.sub')}>
+    <div className="ser-list">{PATTERNS.map(P => { const T = patternTest(P), mine = p.results.filter(r => r.testId === T.id), best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
+      return <div key={P.id} className="ser-card live">
+        <div className="ser-main"><b className="hi">{getLang() === 'en' ? P.en : P.hi}</b><span className="muted small hi">{P.note}</span>
+          <div className="ser-meta"><span><Icon name="tests" size={12} /> {t('ser.q', { n: testSize(T) })}</span><span><Icon name="clock" size={12} /> {t('ser.min', { n: T.mins })}</span>
+            <span className={T.negOn ? 'neg' : ''}><Icon name="target" size={12} /> {T.negOn ? t('ser.neg', { n: T.neg }) : t('ser.noneg')}</span>
+            {best != null && <span className="ok-txt">{t('ser.best', { n: best })}</span>}</div></div>
+        <div className="ser-acts"><button className="btn" onClick={() => setRank(T)}><Icon name="medal" size={13} /> {t('ser.rank')}</button>
+          <button className="btn primary" onClick={() => start('series', { test: T })}><Icon name="play" size={13} /> {t('ser.start')}</button></div>
+      </div> })}</div>
+    {rank && <RankList test={rank} close={() => setRank(null)} />}
+  </Section>
 }

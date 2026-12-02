@@ -1,4 +1,5 @@
 import { BUILT_IN, MOCK_MIX, SUBJECTS } from '../data'
+import type { Pattern } from '../data/patterns'
 import type { Q } from '../data/types'
 import { getCloud, updateProgress, saveAttemptRow, type Progress, type SeriesTest } from './cloud'
 
@@ -97,7 +98,9 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   const mode = kind === 'practice' || kind === 'daily' || kind === 'revise' ? 'instant' : 'exam'
   const now = Date.now()
   const paper = !!opts.qs
-  if (mode === 'exam' && !paper) { const order = Object.keys(MOCK_MIX); qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) } // sections in a fixed order, like the real paper
+  // sections in a fixed order, like the real paper (a test with per-subject counts keeps the admin's order)
+  const order = opts.test?.quota ? [...new Set(opts.test.sources.map(x => x.split('.')[0]))] : Object.keys(MOCK_MIX)
+  if (mode === 'exam' && !paper) qs = qs.slice().sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s)) // sections in a fixed order, like the real paper
   const set = getCloud().content.settings ?? {}
   const T = opts.test
   const mins = T ? T.mins : Math.max(1, Math.round(qs.length * (kind === 'mock' || kind === 'subject-test' ? (set.mockMinsPerQ ?? 1.35) : (set.chapterMinsPerQ ?? 1))))
@@ -112,6 +115,13 @@ export const hasQuota = (T: SeriesTest) => !!T.quota && T.sources.some(src => (T
 export const testSize = (T: SeriesTest) => hasQuota(T)
   ? T.sources.reduce((n, src) => n + Math.min(T.quota![src] ?? 0, poolFor([src]).length), 0)
   : Math.min(T.count, poolFor(T.sources).length)
+
+/** A ready-made Vyapam-pattern paper as a test (not stored; rank list per pattern). */
+export function patternTest(p: Pattern): SeriesTest {
+  const set = getCloud().content.settings ?? {}
+  return { id: 'pattern:' + p.id, title: p.hi, note: p.note, sources: p.parts.map(x => x[0]), quota: Object.fromEntries(p.parts), count: p.parts.reduce((n, x) => n + x[1], 0),
+    mins: p.mins, marks: 1, negOn: !!set.mockNegOn, neg: set.mockNeg ?? 0.25, fixed: false, attempts: 0, published: true, showAns: true, created: '' }
+}
 
 /** Save a finished test/practice into progress. Returns seconds spent. */
 export function saveAttempt(z: Quiz): number {

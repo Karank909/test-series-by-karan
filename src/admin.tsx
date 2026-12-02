@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SUBJECTS, subject, chapter } from './data'
 import type { Q } from './data/types'
+import { PATTERNS } from './data/patterns'
 import { pyqList, pyqGet, pyqSave, pyqDelete, pyqUploadPdf, pyqPdfUrl, attemptsFor as attemptsOf, type Pyq, type PyqQ } from './lib/cloud'
 import { parseQuestions, parseKey } from './lib/parse'
 import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, attemptsFor, deleteAttempts, type StudentRow, type SeriesTest, type AttemptRow } from './lib/cloud'
@@ -118,6 +119,9 @@ function TestEditor({ T: T0, onSave, onCancel }: { T: SeriesTest; onSave: (T: Se
         <label style={{ gridColumn: '1 / -1' }}>Test name<input className="inp" required value={T.title} placeholder="e.g. CG GK Mock Test 1" onChange={e => up({ title: e.target.value })} /></label>
         <label style={{ gridColumn: '1 / -1' }}>Note for students (optional)<input className="inp" value={T.note ?? ''} placeholder="e.g. Rivers + waterfalls revision" onChange={e => up({ note: e.target.value })} /></label>
       </div>
+      <label className="lf"><span>Start from a real Vyapam paper pattern (optional)</span>
+        <select className="inp" value="" onChange={e => { const P = PATTERNS.find(x => x.id === e.target.value); if (P) setT(prev => ({ ...prev, sources: P.parts.map(x => x[0]), quota: Object.fromEntries(P.parts), count: P.parts.reduce((n, x) => n + x[1], 0), mins: P.mins, marks: 1, title: prev.title || P.hi })) }}>
+          <option value="">— choose a pattern —</option>{PATTERNS.map(P => <option key={P.id} value={P.id}>{P.hi} ({P.note})</option>)}</select></label>
       <h3 className="h-sub"><Icon name="subjects" size={15} /> Questions from — tick whole subjects, or open a subject and tick only some topics</h3>
       <SourcePicker value={T.sources} onChange={v => up({ sources: v })} />
       {!!T.sources.length && <label className="toggle-row"><span className="tr-text"><b>Set how many questions from each subject / topic</b><span>Off = random mix from everything you ticked</span></span>

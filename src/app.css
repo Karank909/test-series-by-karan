@@ -188,3 +188,5 @@ html[data-theme='dark'] .cbt-tabs { background: #16213a; }
 .quota-row{display:grid;grid-template-columns:1fr auto 110px auto;gap:10px;align-items:center}
 .quota-row .inp{width:110px}
 @media (max-width:560px){.quota-row{grid-template-columns:1fr 90px}.quota-row .muted{display:none}}
+
+.cbt-qtext,.qtext,.qrow-main>b,.review>div:first-child{white-space:pre-line}
