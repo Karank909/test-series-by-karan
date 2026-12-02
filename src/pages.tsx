@@ -248,7 +248,6 @@ export function TestsPage({ start }: { start: Start }) {
     <div className="page">
       <PageHead title={t('tests.h')} sub={t('tests.sub')} icon="tests" />
       <SeriesList start={start} />
-      <PatternList start={start} />
       <div className="tiles2">
         <button className="tile2 t-blue" onClick={() => start('mock', { n: 100 })}><span className="tile2-ic tone-grad"><Icon name="tests" size={22} /></span><span className="tile2-body"><b>{t('mock100')}</b><span>{t('mock100.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
         <button className="tile2 t-teal" onClick={() => start('mock', { n: 50 })}><span className="tile2-ic tone-teal"><Icon name="hourglass" size={22} /></span><span className="tile2-body"><b>{t('mock50')}</b><span>{t('mock50.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
@@ -471,6 +470,7 @@ export function PyqPage({ start }: { start: Start }) {
             {x.qcount > 0 ? <button className="btn primary" disabled={busy === 't' + x.id} onClick={() => attempt(x)}><Icon name="play" size={13} /> {t('pyq.attempt')}</button> : <span className="muted small">{t('pyq.noq')}</span>}
           </div></div> })}</div>}
     {rank && <RankList test={rank} close={() => setRank(null)} />}
+    <PatternList start={start} />
   </div>
 }
 

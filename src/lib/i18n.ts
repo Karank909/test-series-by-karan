@@ -93,7 +93,7 @@ const D = {
   'pyq.h': ['पिछले वर्ष के प्रश्नपत्र (PYQ)', 'Previous year papers (PYQ)'], 'pyq.sub': ['असली परीक्षा के प्रश्नपत्र — PDF पढ़ें या उसी समय और अंकन के साथ टेस्ट दें।', 'Real exam papers — read the PDF or attempt it with the same time and marking.'],
   'pyq.none': ['अभी कोई प्रश्नपत्र नहीं जोड़ा गया है।', 'No papers added yet.'], 'pyq.pdf': ['प्रश्नपत्र PDF', 'Paper PDF'], 'pyq.attempt': ['टेस्ट दें', 'Attempt'], 'pyq.noq': ['ऑनलाइन टेस्ट जल्द', 'Online test coming soon'],
   'pyq.all': ['सभी परीक्षाएँ', 'All exams'], 'pyq.search': ['परीक्षा या वर्ष खोजें', 'Search exam or year'],
-  'pat.h': ['व्यापम पैटर्न पेपर', 'Vyapam-pattern papers'], 'pat.sub': ['असली व्यापम प्रश्नपत्रों जैसा क्रम और विषयवार प्रश्न संख्या — हर बार नए प्रश्न।', 'Same section order and question counts as real Vyapam papers — new questions every time.'],
+  'pat.h': ['इसी पैटर्न पर अभ्यास मॉक', 'Practice mocks in the same pattern'], 'pat.sub': ['ऊपर दिए असली प्रश्नपत्रों जैसा क्रम और विषयवार प्रश्न संख्या — हर बार नए प्रश्न।', 'Same section order and question counts as real Vyapam papers — new questions every time.'],
   'ser.h': ['Karan की टेस्ट सीरीज़', "Karan's test series"], 'ser.sub': ['Admin द्वारा बनाए गए टेस्ट — समय, अंकन और प्रश्न Admin तय करते हैं।', 'Tests made by the admin — timing, marking and questions set by the admin.'],
   'ser.none': ['अभी कोई टेस्ट प्रकाशित नहीं है।', 'No tests published yet.'], 'ser.q': ['{n} प्रश्न', '{n} questions'], 'ser.min': ['{n} मिनट', '{n} min'],
   'ser.neg': ['नकारात्मक अंकन −{n}', 'Negative −{n}'], 'ser.noneg': ['नकारात्मक अंकन नहीं', 'No negative marking'], 'ser.start': ['टेस्ट दें', 'Start test'], 'ser.rank': ['रैंक सूची', 'Rank list'],
