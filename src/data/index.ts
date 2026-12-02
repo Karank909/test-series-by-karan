@@ -1,6 +1,7 @@
-import type { Q, RawUnit, Subject } from './types'
+import type { Q, RawQ, RawUnit, Subject } from './types'
 import { CGGK } from './cggk'
 import { CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUSTRY, CG_POLITY, CG_PANCHAYAT, CG_TRIBES2, CG_FESTIVALS, CG_ANCIENT, CG_MEDIEVAL, CG_LIT, CG_MODERN, CG_PANCHAYAT2, CG_DANCE, CG_STATEHOOD } from './cg_more1'
+import { EXTRA, BANK_ERRORS } from './bank'
 import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
 
 export const SUBJECTS: Subject[] = [
@@ -12,6 +13,15 @@ export const SUBJECTS: Subject[] = [
   { id: 'eng', hi: 'सामान्य अंग्रेज़ी', en: 'General English', icon: 'font', tone: 'pink', chapters: ENGLISH },
   { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: COMPUTER },
 ]
+// add the text question banks (src/data/bank/*.txt) to their chapters; existing question ids stay the same
+for (const s of SUBJECTS) for (const c of s.chapters) {
+  const add = EXTRA[`${s.id}.${c.id}`]; if (!add) continue
+  const key = (r: RawQ) => (r[0] + '|' + r[2].slice().sort().join('|')).replace(/\s+/g, '')
+  const seen = new Set(c.q.map(key))
+  c.q = c.q.concat(add.filter(r => { const k = key(r); if (seen.has(k)) return false; seen.add(k); return true }))
+}
+export const BANK_UNKNOWN = Object.keys(EXTRA).filter(k => !SUBJECTS.some(s => s.chapters.some(c => `${s.id}.${c.id}` === k)))
+export { BANK_ERRORS }
 
 /** CGSSB-style full mock: share of questions per subject (adjust when the notification is out). */
 export const MOCK_MIX: Record<string, number> = { cg: 25, gs: 10, maths: 15, reason: 15, hindi: 10, eng: 10, comp: 15 }
