@@ -24,6 +24,8 @@ export interface SeriesTest {
   /** 0 = unlimited */
   attempts: number
   start?: string; end?: string; published: boolean; showAns: boolean; created: string
+  /** optional: how many questions to take from each source (keys = items of sources). When set, count = sum. */
+  quota?: Record<string, number>
 }
 export interface Settings { mockMinsPerQ?: number; mockNegOn?: boolean; mockNeg?: number; chapterMinsPerQ?: number }
 export interface Content { notice?: string; questions?: Q[]; notes?: { id: string; c: string; t: string; pts: string[] }[]; examDate?: string; examName?: string

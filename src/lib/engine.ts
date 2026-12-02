@@ -82,8 +82,15 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   }
   else if (kind === 'series' && opts.test && opts.qs) { qs = opts.qs; title = opts.test.title } // PYQ paper: keep the paper's own order
   else if (kind === 'series' && opts.test) {
-    const T = opts.test, pool = poolFor(T.sources)
-    qs = shuffle(pool, T.fixed ? seeded('test:' + T.id) : Math.random).slice(0, T.count)
+    const T = opts.test, r = T.fixed ? seeded('test:' + T.id) : Math.random
+    if (hasQuota(T)) { // fixed number from each chosen subject/topic
+      const used = new Set<string>()
+      for (const src of T.sources) {
+        const take = shuffle(poolFor([src]).filter(q => !used.has(q.id)), r).slice(0, T.quota![src] ?? 0)
+        take.forEach(q => used.add(q.id)); qs.push(...take)
+      }
+      qs = shuffle(qs, r)
+    } else qs = shuffle(poolFor(T.sources), r).slice(0, T.count)
     title = T.title
   }
   if (!qs.length) return null
@@ -99,6 +106,12 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   return { kind, title, s: opts.s, c: opts.c, mode, qs: paper ? qs : qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
     visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T }
 }
+
+export const hasQuota = (T: SeriesTest) => !!T.quota && T.sources.some(src => (T.quota![src] ?? 0) > 0)
+/** How many questions a series test will really have (limited by what is available). */
+export const testSize = (T: SeriesTest) => hasQuota(T)
+  ? T.sources.reduce((n, src) => n + Math.min(T.quota![src] ?? 0, poolFor([src]).length), 0)
+  : Math.min(T.count, poolFor(T.sources).length)
 
 /** Save a finished test/practice into progress. Returns seconds spent. */
 export function saveAttempt(z: Quiz): number {

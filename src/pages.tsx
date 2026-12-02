@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import type { Q, Topic } from './data/types'
 import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
-import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, poolFor, testWindow, type Kind, type Quiz } from './lib/engine'
+import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, type Kind, type Quiz } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 import { t, nm, getLang } from './lib/i18n'
 import { scene } from './components/scene'
@@ -206,7 +206,7 @@ function SeriesList({ start }: { start: Start }) {
         const w = testWindow(T), mine = p.results.filter(r => r.testId === T.id), used = mine.length
         const best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
         const left = !T.attempts || used < T.attempts
-        const avail = Math.min(T.count, poolFor(T.sources).length)
+        const avail = testSize(T)
         return <div key={T.id} className={`ser-card ${w}`}>
           <div className="ser-main"><b className="hi">{T.title}{!T.published && <span className="tag">draft</span>}</b>
             {T.note && <span className="muted small hi">{T.note}</span>}

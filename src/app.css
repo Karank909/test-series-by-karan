@@ -183,3 +183,8 @@ html[data-theme='dark'] .cbt-tabs { background: #16213a; }
 .qrow-main { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 4px; }
 .qrow-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); } .qrow-opts .right { color: var(--ok); font-weight: 700; }
 .qform { border-left: 5px solid #1f4aa8; }
+
+.quota-list{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line,#d8deea);border-radius:10px}
+.quota-row{display:grid;grid-template-columns:1fr auto 110px auto;gap:10px;align-items:center}
+.quota-row .inp{width:110px}
+@media (max-width:560px){.quota-row{grid-template-columns:1fr 90px}.quota-row .muted{display:none}}

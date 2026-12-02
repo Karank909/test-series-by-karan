@@ -4,7 +4,7 @@ import type { Q } from './data/types'
 import { pyqList, pyqGet, pyqSave, pyqDelete, pyqUploadPdf, pyqPdfUrl, attemptsFor as attemptsOf, type Pyq, type PyqQ } from './lib/cloud'
 import { parseQuestions, parseKey } from './lib/parse'
 import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, attemptsFor, deleteAttempts, type StudentRow, type SeriesTest, type AttemptRow } from './lib/cloud'
-import { allQuestions, poolFor, testWindow } from './lib/engine'
+import { allQuestions, poolFor, testWindow, testSize } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 
 const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'
@@ -84,8 +84,8 @@ function SeriesAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => v
         <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>Test</th><th>Questions from</th><th>Q / time</th><th>Marking</th><th>Window</th><th>Status</th><th></th></tr></thead><tbody>
           {tests.slice().reverse().map(T => { const w = testWindow(T), avail = poolFor(T.sources).length
             return <tr key={T.id}><td><b className="hi">{T.title}</b>{T.note && <div className="muted small hi">{T.note}</div>}</td>
-              <td className="hi small">{srcLabel(T.sources) || '—'}</td>
-              <td>{Math.min(T.count, avail)}{avail < T.count && <span className="tag bad">only {avail}</span>} · {T.mins} min</td>
+              <td className="hi small">{T.quota ? T.sources.map(src => `${srcLabel([src])} ×${T.quota![src] ?? 0}`).join(', ') : srcLabel(T.sources) || '—'}</td>
+              <td>{testSize(T)}{T.quota && <span className="tag">per subject</span>}{!T.quota && avail < T.count && <span className="tag bad">only {avail}</span>} · {T.mins} min</td>
               <td>+{T.marks}{T.negOn ? ` / −${T.neg}` : ' · no negative'}</td>
               <td className="small">{T.start || T.end ? `${fmtDT(T.start)} → ${fmtDT(T.end)}` : 'Always open'}</td>
               <td>{T.published ? <span className="tag">{w === 'live' ? 'Live' : w === 'upcoming' ? 'Upcoming' : 'Ended'}</span> : <span className="tag bad">Draft</span>}<div className="muted small">{T.fixed ? 'Same Q for all' : 'Random each time'} · {T.attempts ? `${T.attempts} attempt(s)` : 'unlimited'}</div></td>
@@ -104,8 +104,14 @@ function SeriesAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => v
 function TestEditor({ T: T0, onSave, onCancel }: { T: SeriesTest; onSave: (T: SeriesTest) => void; onCancel: () => void }) {
   const [T, setT] = useState<SeriesTest>(T0)
   const avail = useMemo(() => poolFor(T.sources).length, [T.sources])
-  const up = (p: Partial<SeriesTest>) => setT({ ...T, ...p })
-  const valid = T.title.trim() && T.sources.length && T.count > 0 && T.mins > 0
+  const perSrc = !!T.quota
+  const quotaSum = T.sources.reduce((n, s) => n + (T.quota?.[s] ?? 0), 0)
+  const up = (p: Partial<SeriesTest>) => setT(prev => {
+    const n = { ...prev, ...p }
+    if (n.quota) { const q: Record<string, number> = {}; for (const s of n.sources) q[s] = n.quota[s] ?? 10; n.quota = q; n.count = Object.values(q).reduce((a, b) => a + b, 0) }
+    return n
+  })
+  const valid = T.title.trim() && T.sources.length && (perSrc ? quotaSum > 0 : T.count > 0) && T.mins > 0
   return <Section title={T0.title ? `Edit test: ${T0.title}` : 'New test'} icon="edit">
     <form className="panel" onSubmit={e => { e.preventDefault(); if (valid) onSave({ ...T, title: T.title.trim() }) }}>
       <div className="form-grid">
@@ -114,9 +120,16 @@ function TestEditor({ T: T0, onSave, onCancel }: { T: SeriesTest; onSave: (T: Se
       </div>
       <h3 className="h-sub"><Icon name="subjects" size={15} /> Questions from — tick whole subjects, or open a subject and tick only some topics</h3>
       <SourcePicker value={T.sources} onChange={v => up({ sources: v })} />
-      <p className={avail < T.count ? 'bad-txt' : 'muted'}>{avail} questions available in your selection{avail < T.count ? ` — the test will have only ${avail}.` : '.'}</p>
+      {!!T.sources.length && <label className="toggle-row"><span className="tr-text"><b>Set how many questions from each subject / topic</b><span>Off = random mix from everything you ticked</span></span>
+        <input type="checkbox" className="switch" checked={perSrc} onChange={e => up({ quota: e.target.checked ? {} : undefined })} /></label>}
+      {perSrc && T.sources.length > 0 && <div className="quota-list">{T.sources.map(src => { const have = poolFor([src]).length, want = T.quota?.[src] ?? 0
+        return <label key={src} className="quota-row"><span className="hi">{srcLabel([src])}</span><span className="muted small">{have} available</span>
+          <input className="inp" type="number" min={0} max={have} value={want} onChange={e => up({ quota: { ...T.quota, [src]: Math.max(0, +e.target.value) } })} />
+          {want > have && <span className="bad-txt small">only {have}</span>}</label> })}
+        <p className="muted" style={{ margin: 0 }}>Total: <b>{testSize(T)}</b> questions{quotaSum > testSize(T) ? ` (you asked for ${quotaSum}, but some topics have fewer)` : ''}</p></div>}
+      {!perSrc && <p className={avail < T.count ? 'bad-txt' : 'muted'}>{avail} questions available in your selection{avail < T.count ? ` — the test will have only ${avail}.` : '.'}</p>}
       <div className="form-grid">
-        <label>Number of questions<input className="inp" type="number" min={1} max={500} value={T.count} onChange={e => up({ count: +e.target.value })} /></label>
+        {!perSrc && <label>Number of questions<input className="inp" type="number" min={1} max={500} value={T.count} onChange={e => up({ count: +e.target.value })} /></label>}
         <label>Time (minutes)<input className="inp" type="number" min={1} max={600} value={T.mins} onChange={e => up({ mins: +e.target.value })} /></label>
         <label>Marks per correct answer<input className="inp" type="number" min={0.25} step={0.25} value={T.marks} onChange={e => up({ marks: +e.target.value })} /></label>
         <label>Attempts allowed (0 = unlimited)<input className="inp" type="number" min={0} max={20} value={T.attempts} onChange={e => up({ attempts: +e.target.value })} /></label>
@@ -145,7 +158,7 @@ function TestResults({ T, close, flash, setErr }: { T: SeriesTest; close: () => 
   const avg = rows?.length ? (rows.reduce((a, r) => a + +r.marks, 0) / rows.length).toFixed(1) : '—'
   return <div className="cbt-modal" role="dialog" aria-modal="true"><div className="cbt-dialog" style={{ width: 'min(900px,100%)' }}>
     <h2>Results — <span className="hi">{T.title}</span></h2>
-    <p className="muted">{rows ? `${rows.length} attempt(s) · average ${avg} / ${T.count * T.marks}` : 'Loading…'}</p>
+    <p className="muted">{rows ? `${rows.length} attempt(s) · average ${avg} / ${testSize(T) * T.marks}` : 'Loading…'}</p>
     {rows && !!rows.length && <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>#</th><th>Student</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Time</th><th>Date</th></tr></thead><tbody>
       {rows.map((r, i) => <tr key={r.id}><td>{i + 1}</td><td>{r.name}</td><td><b>{+r.marks}</b> / {+r.max_marks}</td><td>{r.correct}</td><td>{r.wrong}</td><td>{r.skipped}</td><td>{Math.floor(r.secs / 60)} min</td><td>{fmtDT(r.created_at)}</td></tr>)}
     </tbody></table></div>}
