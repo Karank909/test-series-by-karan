@@ -12,6 +12,7 @@ export const useLang = () => useSyncExternalStore(cb => { ls.add(cb); return () 
 
 const D = {
   // shell
+  'grp.study': ['पढ़ाई', 'Study'], 'grp.tests': ['परीक्षा', 'Exams'], 'grp.track': ['ट्रैक', 'Track'], 'grp.admin': ['प्रबंधन', 'Manage'],
   'nav.home': ['होम', 'Home'], 'nav.subjects': ['विषय और नोट्स', 'Subjects & notes'], 'nav.subjects.s': ['विषय', 'Subjects'],
   'nav.tests': ['टेस्ट', 'Tests'], 'nav.mistakes': ['मेरी गलतियाँ', 'My mistakes'], 'nav.mistakes.s': ['गलतियाँ', 'Mistakes'], 'nav.progress': ['प्रगति', 'Progress'], 'nav.pyq': ['पिछले वर्ष के प्रश्नपत्र', 'Previous papers'], 'nav.pyq.s': ['PYQ', 'PYQ'], 'nav.admin': ['Admin', 'Admin'],
   'logo.sub': ['टेस्ट सीरीज़ · CGSSB / व्यापम', 'Test Series · CGSSB / Vyapam'], 'loading': ['लोड हो रहा है…', 'Loading…'],

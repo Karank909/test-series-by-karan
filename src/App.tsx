@@ -21,6 +21,7 @@ applyLook()
 
 const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'admin'] as const
 const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', admin: 'admin' }
+const GROUP_START: Record<string, TKey> = { home: 'grp.study', tests: 'grp.tests', mistakes: 'grp.track', admin: 'grp.admin' }
 const SHORT: Record<string, TKey> = { subjects: 'nav.subjects.s', mistakes: 'nav.mistakes.s', pyq: 'nav.pyq.s' }
 const readHash = () => decodeURIComponent(location.hash.replace('#', '')) || 'home'
 
@@ -79,10 +80,11 @@ export default function App() {
         <button className="logo" onClick={() => go('home')} aria-label="Karan Typing & Computer Institute — Test Series home">
           <LogoMark size={42} /><div><Wordmark /><span className="logo-sub">{t('logo.sub')}</span></div>
         </button>
-        <nav aria-label="Main">{tabs.map(k => { const n = t(`nav.${k}` as TKey); return (
-          <button key={k} className={highlighted === k ? 'on' : ''} aria-current={highlighted === k ? 'page' : undefined} title={n} onClick={() => go(k)}>
+        <nav aria-label="Main">{tabs.map(k => { const n = t(`nav.${k}` as TKey); return (<span key={k} style={{ display: 'contents' }}>
+          {GROUP_START[k] && <div className="nav-label">{t(GROUP_START[k])}</div>}
+          <button className={highlighted === k ? 'on' : ''} aria-current={highlighted === k ? 'page' : undefined} title={n} onClick={() => go(k)}>
             <Icon name={ICON[k]} size={18} /><span className="lbl-long">{n}</span><span className="lbl-short">{SHORT[k] ? t(SHORT[k]) : n}</span>
-          </button>) })}</nav>
+          </button></span>) })}</nav>
         <div className="side-foot">
           <div className="who"><span className="av">{me.full_name.trim()[0]?.toUpperCase()}</span><div><b>{me.full_name}</b>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')} · {admin ? 'Admin' : me.batch || 'Student'}</span></div></div>
