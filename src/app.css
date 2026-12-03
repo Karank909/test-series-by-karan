@@ -194,3 +194,13 @@ html[data-theme='dark'] .cbt-tabs { background: #16213a; }
 .dev-list{display:flex;flex-direction:column;gap:10px}
 .dev-card{display:flex;flex-direction:column;gap:8px}
 .dev-card.warn{border-color:#f0b4a8;box-shadow:inset 3px 0 0 #d9534f}
+
+/* settings: question text size (study pages and the CBT exam) */
+html[data-qsize='lg'] .qtext, html[data-qsize='lg'] .cbt-qtext, .qsize-sample.qs-lg { font-size: 22px; }
+html[data-qsize='lg'] .opt, html[data-qsize='lg'] .cbt-opt { font-size: 18px; }
+html[data-qsize='xl'] .qtext, html[data-qsize='xl'] .cbt-qtext, .qsize-sample.qs-xl { font-size: 25px; }
+html[data-qsize='xl'] .opt, html[data-qsize='xl'] .cbt-opt { font-size: 20px; }
+.qsize-sample { font-size: 18px; margin-top: 8px; }
+.kv { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); } .kv span { min-width: 110px; color: var(--muted); }
+/* phone: language switch lives in Settings, so the top bar keeps Night + Log out readable */
+@media (max-width: 900px) { .side-foot .lang-btn { display: none; } }

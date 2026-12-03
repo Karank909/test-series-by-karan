@@ -15,9 +15,41 @@ export function useTheme(): [Theme, (t: Theme) => void] {
   useEffect(() => { const on = () => setT(document.documentElement.dataset.theme as Theme); window.addEventListener('tsbk-theme', on); return () => window.removeEventListener('tsbk-theme', on) }, [])
   return [t, applyTheme]
 }
-export function applyLook() {
-  const st = document.documentElement.style
-  // same look as the institute's typing website: Modern style, indigo accent, Inter (Hindi falls back to Noto Sans Devanagari)
-  document.documentElement.dataset.accent = 'indigo'; document.documentElement.dataset.style = 'modern'
-  st.setProperty('--app-font', "'Inter', 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif")
+export const ACCENTS: [string, string, string, string][] = [
+  ['indigo', 'Indigo', '#4f63ff', '#8b5cf6'], ['ocean', 'Ocean', '#0284c7', '#14b8a6'], ['sunset', 'Sunset', '#f97316', '#ec4899'],
+  ['forest', 'Forest', '#16a34a', '#0d9488'], ['royal', 'Royal', '#7c3aed', '#c026d3'],
+]
+/** [key, Hindi name, English name, Hindi line, English line] */
+export const STYLES: [string, string, string, string, string][] = [
+  ['modern', 'मॉडर्न', 'Modern', 'साफ़ सफ़ेद कार्ड, हल्की छाया', 'Clean white cards with soft shadows'],
+  ['neu', 'न्यूमॉर्फिज़्म', 'Neumorphism', 'उभरी और दबी हुई मुलायम सतहें, एक शांत रंग', 'Soft raised and pressed surfaces, one calm colour'],
+  ['exam', 'क्लासिक परीक्षा', 'Classic exam', 'नेवी और सफ़ेद, सीधे कोने — परीक्षा सॉफ्टवेयर जैसा', 'Navy and white, square corners — like exam software'],
+  ['contrast', 'हाई कॉन्ट्रास्ट', 'High contrast', 'काला-सफ़ेद, मोटे अक्षर — कमज़ोर नज़र या तेज़ रोशनी के लिए', 'Black and white, bold text — for weak eyesight or bright rooms'],
+]
+const DEV = ", 'Noto Sans Devanagari', 'Mukta', system-ui, sans-serif"
+/** [key, label, CSS font stack] — Hindi text falls back to a Devanagari font */
+export const APP_FONTS: [string, string, string][] = [
+  ['inter', 'Inter', "'Inter'" + DEV], ['poppins', 'Poppins', "'Poppins'" + DEV], ['nunito', 'Nunito', "'Nunito'" + DEV],
+  ['mukta', 'Mukta', "'Mukta', 'Noto Sans Devanagari', sans-serif"], ['noto', 'Noto Sans', "'Noto Sans', 'Noto Sans Devanagari', sans-serif"],
+  ['hind', 'Hind', "'Hind', 'Noto Sans Devanagari', sans-serif"],
+]
+/** question text size: [key, Hindi, English] */
+export const QSIZES: [string, string, string][] = [['md', 'सामान्य', 'Normal'], ['lg', 'बड़ा', 'Large'], ['xl', 'बहुत बड़ा', 'Extra large']]
+export type Look = { accent: string; style: string; font: string; qsize: string }
+const LOOK_KEY = 'tsbk-look'
+/** Same look system as the institute's typing website. Saved on this device — each student can choose their own. */
+export function applyLook(look?: Partial<Look>): Look {
+  let cur: Look = { accent: 'indigo', style: 'modern', font: 'inter', qsize: 'md' }
+  try { cur = { ...cur, ...JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}') } } catch { /* ignore */ }
+  const next = { ...cur, ...(look ?? {}) }
+  if (!STYLES.some(x => x[0] === next.style)) next.style = 'modern'
+  if (!ACCENTS.some(x => x[0] === next.accent)) next.accent = 'indigo'
+  if (!APP_FONTS.some(x => x[0] === next.font)) next.font = 'inter'
+  if (!QSIZES.some(x => x[0] === next.qsize)) next.qsize = 'md'
+  const el = document.documentElement
+  el.dataset.accent = next.accent; el.dataset.style = next.style; el.dataset.qsize = next.qsize
+  el.style.setProperty('--app-font', (APP_FONTS.find(x => x[0] === next.font) ?? APP_FONTS[0])[2])
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify(next)) } catch { /* ignore */ }
+  window.dispatchEvent(new Event('tsbk-theme'))
+  return next
 }

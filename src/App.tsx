@@ -8,6 +8,7 @@ import { buildQuiz, type Kind, type Quiz } from './lib/engine'
 import type { Q } from './data/types'
 import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
+import { SettingsPage } from './settings'
 import { applyTheme, applyLook, initialTheme, useTheme } from './theme'
 import { t, useLang, setLang, type TKey } from './lib/i18n'
 import './extra.css'
@@ -19,9 +20,9 @@ import './app.css'
 applyTheme(initialTheme())
 applyLook()
 
-const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'admin'] as const
-const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', admin: 'admin' }
-const GROUP_START: Record<string, TKey> = { home: 'grp.study', tests: 'grp.tests', mistakes: 'grp.track', admin: 'grp.admin' }
+const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'settings', 'admin'] as const
+const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', settings: 'settings', admin: 'admin' }
+const GROUP_START: Record<string, TKey> = { home: 'grp.study', tests: 'grp.tests', mistakes: 'grp.track', settings: 'grp.account' }
 const SHORT: Record<string, TKey> = { subjects: 'nav.subjects.s', mistakes: 'nav.mistakes.s', pyq: 'nav.pyq.s' }
 const readHash = () => decodeURIComponent(location.hash.replace('#', '')) || 'home'
 
@@ -105,8 +106,9 @@ export default function App() {
           {top === 'pyq' && <PyqPage start={start} />}
           {top === 'mistakes' && <MistakesPage start={start} />}
           {top === 'progress' && <ProgressPage />}
+          {top === 'settings' && <SettingsPage />}
           {top === 'admin' && (admin ? <Admin /> : <div className="empty">{t('adminOnly')}</div>)}
-          {!['home', 'subjects', 'subject', 'chapter', 'tests', 'pyq', 'quiz', 'result', 'mistakes', 'progress', 'admin'].includes(top) && <Home go={go} start={start} />}
+          {!['home', 'subjects', 'subject', 'chapter', 'tests', 'pyq', 'quiz', 'result', 'mistakes', 'progress', 'settings', 'admin'].includes(top) && <Home go={go} start={start} />}
         </main>
         <footer>{t('footer')}</footer>
       </div>
