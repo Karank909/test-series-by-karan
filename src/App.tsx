@@ -60,7 +60,7 @@ export default function App() {
   }
   const finish = (d: Done) => { inTest.current = false; setQuiz(null); setDone(d); go('result', true) }
 
-  useEffect(() => { document.title = 'Test Series by Karan' }, [route])
+  useEffect(() => { document.title = 'Test Series · Karan Typing & Computer Institute' }, [route])
 
   const langBtn = (cls: string) => <button className={cls} onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} title="हिंदी / English"><Icon name="lang" size={14} />{t('lang.switch')}</button>
   const corner = <div className="corner-btns">{langBtn('theme-btn')}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button></div>
@@ -76,7 +76,7 @@ export default function App() {
   return (
     <div className="shell">
       <aside className="side">
-        <button className="logo" onClick={() => go('home')} aria-label="Test Series by Karan home">
+        <button className="logo" onClick={() => go('home')} aria-label="Karan Typing & Computer Institute — Test Series home">
           <LogoMark size={42} /><div><Wordmark /><span className="logo-sub">{t('logo.sub')}</span></div>
         </button>
         <nav aria-label="Main">{tabs.map(k => { const n = t(`nav.${k}` as TKey); return (

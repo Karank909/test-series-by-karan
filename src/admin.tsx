@@ -295,7 +295,7 @@ function DevicesAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => 
     </div>
     <Section title="One device per student" icon="key">
       <div className="panel">
-        <label className="toggle-row"><span className="tr-text"><b>Allow only one device per student</b><span>When a student logs in on a new phone or computer, the old one is logged out within a minute (it shows a message). Only this website — Typing by Karan logins are not touched. Admins are never limited.</span></span><input type="checkbox" className="switch" checked={one} onChange={e => setOne(e.target.checked)} /></label>
+        <label className="toggle-row"><span className="tr-text"><b>Allow only one device per student</b><span>When a student logs in on a new phone or computer, the old one is logged out within a minute (it shows a message). Only this website — typing-website logins are not touched. Admins are never limited.</span></span><input type="checkbox" className="switch" checked={one} onChange={e => setOne(e.target.checked)} /></label>
       </div>
     </Section>
     <Section title="Logged-in devices" icon="laptop" right={<div className="row gap"><label className="row gap small"><input type="checkbox" checked={onlyMulti} onChange={e => setOnlyMulti(e.target.checked)} /> Only 2+ devices</label><button className="btn sm" onClick={load}><Icon name="sync" size={12} /> Refresh</button></div>}>
@@ -335,11 +335,11 @@ function CreateStudent({ onDone }: { onDone: (m: string) => void }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState('')
   const sub = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr('')
-    try { await adminCreate(f); onDone(`Account created — username: ${f.username}, password: ${f.password}. Works on Typing by Karan too.`); setF({ full_name: '', username: '', password: '', batch: '', phone: '' }) }
+    try { await adminCreate(f); onDone(`Account created — username: ${f.username}, password: ${f.password}. Works on the typing website too.`); setF({ full_name: '', username: '', password: '', batch: '', phone: '' }) }
     catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
   const field = (k: keyof typeof f, label: string, extra: Record<string, unknown> = {}) => <label>{label}<input className="inp" value={f[k]} onChange={e => setF({ ...f, [k]: k === 'username' ? e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, '') : e.target.value })} {...extra} /></label>
-  return <Section title="Create a student account" icon="adduser" sub="The same username and password also work on Typing by Karan.">
+  return <Section title="Create a student account" icon="adduser" sub="The same username and password also work on the typing website.">
     <form className="panel" onSubmit={sub}>
       <div className="form-grid">{field('full_name', 'Full name', { required: true })}{field('username', 'Username', { required: true, autoCapitalize: 'off' })}{field('password', 'Password (6+)', { required: true, minLength: 6 })}{field('batch', 'Batch (optional)')}{field('phone', 'Phone (optional)', { inputMode: 'tel' })}</div>
       {err && <p className="bad-txt">{err}</p>}

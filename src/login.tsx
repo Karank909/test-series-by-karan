@@ -19,7 +19,7 @@ export function Login({ corner }: { corner?: React.ReactNode }) {
     <div className="login-wrap">
       {corner}
       <form className="login" onSubmit={submit}>
-        <div className="login-brand"><LogoMark size={56} /><div><b>Test Series by Karan</b><span>{t('login.sub')}</span></div></div>
+        <div className="login-brand"><LogoMark size={56} /><div><b>Karan Typing &amp; Computer Institute</b><span>{t('login.sub')}</span></div></div>
         <h1>{t('login.h')}</h1>
         <p className="muted">{t('login.p')}</p>
         <div className="login-feats"><span><Icon name="read" size={11} />{t('login.f1')}</span><span><Icon name="story" size={11} />{t('login.f2')}</span><span><Icon name="tests" size={11} />{t('login.f3')}</span><span><Icon name="mistakes" size={11} />{t('login.f4')}</span></div>

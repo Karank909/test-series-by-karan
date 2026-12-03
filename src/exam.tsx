@@ -57,7 +57,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
   const left = z.end - now
 
   const header = <header className="cbt-top">
-    <div className="cbt-brand"><LogoMark size={34} /><div><b>Test Series by Karan</b><span>{title}</span></div></div>
+    <div className="cbt-brand"><LogoMark size={34} /><div><b>Karan Typing &amp; Computer Institute</b><span>{title}</span></div></div>
     <div className="cbt-cand"><span className="cbt-av">{me?.full_name.trim()[0]?.toUpperCase()}</span><div><span>{t('cbt.candidate')}</span><b>{me?.full_name}</b></div></div>
     {z.started && <div className={`cbt-time ${left < 5 * 60000 ? 'warn' : ''}`}><span>{t('cbt.timeLeft')}</span><b>{hms(left)}</b></div>}
   </header>
