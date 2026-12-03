@@ -3,16 +3,16 @@ import { CGGK } from './cggk'
 import { CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUSTRY, CG_POLITY, CG_PANCHAYAT, CG_TRIBES2, CG_FESTIVALS, CG_ANCIENT, CG_MEDIEVAL, CG_LIT, CG_MODERN, CG_PANCHAYAT2, CG_DANCE, CG_STATEHOOD } from './cg_more1'
 import { EXTRA, BANK_ERRORS } from './bank'
 import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
-import { MATHS2, REASONING2, ENGLISH2, HINDI2, MORE_TOPICS } from './subjects3'
+import { MATHS2, REASONING2, ENGLISH2, HINDI2, COMPUTER2, CG_BHASHA, MORE_TOPICS } from './subjects3'
 
 export const SUBJECTS: Subject[] = [
-  { id: 'cg', hi: 'छत्तीसगढ़ सामान्य ज्ञान', en: 'Chhattisgarh GK', icon: 'map', tone: 'green', chapters: [...CGGK, CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUSTRY, CG_POLITY, CG_PANCHAYAT, CG_TRIBES2, CG_FESTIVALS, CG_ANCIENT, CG_MEDIEVAL, CG_LIT, CG_MODERN, CG_PANCHAYAT2, CG_DANCE, CG_STATEHOOD, CG_STYLE] },
+  { id: 'cg', hi: 'छत्तीसगढ़ सामान्य ज्ञान', en: 'Chhattisgarh GK', icon: 'map', tone: 'green', chapters: [...CGGK, CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUSTRY, CG_POLITY, CG_PANCHAYAT, CG_TRIBES2, CG_FESTIVALS, CG_ANCIENT, CG_MEDIEVAL, CG_LIT, CG_MODERN, CG_PANCHAYAT2, CG_DANCE, CG_STATEHOOD, CG_BHASHA, CG_STYLE] },
   { id: 'gs', hi: 'सामान्य अध्ययन (भारत)', en: 'General Studies (India)', icon: 'globe', tone: 'teal', chapters: INDIA },
   { id: 'maths', hi: 'गणित', en: 'Mathematics', icon: 'calc', tone: 'blue', chapters: [...MATHS, ...MATHS2] },
   { id: 'reason', hi: 'मानसिक योग्यता', en: 'Reasoning', icon: 'brain', tone: 'violet', chapters: [...REASONING, ...REASONING2] },
   { id: 'hindi', hi: 'सामान्य हिंदी', en: 'General Hindi', icon: 'lang', tone: 'orange', chapters: [...HINDI, ...HINDI2] },
   { id: 'eng', hi: 'सामान्य अंग्रेज़ी', en: 'General English', icon: 'font', tone: 'pink', chapters: [...ENGLISH, ...ENGLISH2] },
-  { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: COMPUTER },
+  { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: [...COMPUTER, ...COMPUTER2] },
 ]
 for (const s of SUBJECTS) for (const c of s.chapters) { const m = MORE_TOPICS[`${s.id}.${c.id}`]; if (m) c.topics = c.topics.concat(m) }
 // add the text question banks (src/data/bank/*.txt) to their chapters; existing question ids stay the same

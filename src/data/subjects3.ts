@@ -347,6 +347,77 @@ export const HINDI2: RawUnit[] = [
   ], q: [] },
 ]
 
+export const COMPUTER2: RawUnit[] = [
+  { id: 'history', hi: 'कंप्यूटर का इतिहास और पीढ़ियाँ', en: 'History & generations', topics: [
+    T('पीढ़ियाँ', 'Generations', [
+      ['पहली (1940–56) वैक्यूम ट्यूब — ENIAC, UNIVAC; दूसरी (1956–63) ट्रांजिस्टर; तीसरी (1964–71) IC; चौथी (1971 से) माइक्रोप्रोसेसर/VLSI; पाँचवीं — AI।', 'Vacuum tube → transistor → IC → microprocessor → AI.'],
+      ['चार्ल्स बैबेज — कंप्यूटर के जनक (Analytical Engine); एडा लवलेस — पहली प्रोग्रामर।', 'Charles Babbage — father of the computer; Ada Lovelace — first programmer.'],
+      ['पहला माइक्रोप्रोसेसर Intel 4004 (1971)। भारत का पहला सुपर कंप्यूटर परम 8000 (1991, C-DAC)।', 'Intel 4004 (1971); PARAM 8000 (1991, C-DAC).']]),
+    T('प्रकार', 'Types', [
+      ['कार्य के आधार पर: एनालॉग, डिजिटल, हाइब्रिड।', 'By working: analog, digital, hybrid.'],
+      ['आकार के आधार पर: माइक्रो (PC), मिनी, मेनफ्रेम, सुपर कंप्यूटर (सबसे तेज़)।', 'By size: micro, mini, mainframe, super.']]),
+  ], q: [] },
+  { id: 'hardware', hi: 'हार्डवेयर: CPU, इनपुट-आउटपुट', en: 'Hardware: CPU & I/O', topics: [
+    T('CPU', 'CPU', [
+      ['CPU = ALU (गणना, तुलना) + CU (नियंत्रण) + रजिस्टर। गति GHz में।', 'CPU = ALU + control unit + registers; speed in GHz.'],
+      ['मदरबोर्ड पर बस: डेटा बस, एड्रेस बस, कंट्रोल बस। SMPS बिजली को DC में बदलता है; UPS बैकअप देता है।', 'Buses carry data, address and control signals; SMPS converts power; UPS gives backup.']]),
+    T('इनपुट/आउटपुट', 'Input/output', [
+      ['इनपुट: कीबोर्ड, माउस, स्कैनर, माइक, वेबकैम, जॉयस्टिक, बारकोड रीडर, OMR, OCR, MICR (बैंक चेक)।', 'Input devices.'],
+      ['आउटपुट: मॉनिटर, प्रिंटर, प्लॉटर, स्पीकर, प्रोजेक्टर। दोनों: टच स्क्रीन, मॉडेम।', 'Output devices; touch screen does both.'],
+      ['इम्पैक्ट प्रिंटर: डॉट-मैट्रिक्स, डेज़ी व्हील; नॉन-इम्पैक्ट: लेज़र, इंकजेट, थर्मल। गुणवत्ता DPI में।', 'Impact vs non-impact printers; quality in DPI.']]),
+  ], q: [] },
+  { id: 'numsys', hi: 'संख्या पद्धति और डेटा इकाइयाँ', en: 'Number systems & data units', topics: [
+    T('पद्धतियाँ', 'Systems', [
+      ['बाइनरी (आधार 2: 0,1), ऑक्टल (आधार 8: 0–7), दशमलव (आधार 10), हेक्साडेसिमल (आधार 16: 0–9, A–F; A=10 … F=15)।', 'Binary 2, octal 8, decimal 10, hexadecimal 16.'],
+      ['दशमलव → बाइनरी: 2 से बार-बार भाग दें, शेषफल नीचे से ऊपर पढ़ें।', 'Decimal → binary: divide by 2, read remainders bottom-up.'],
+      ['बाइनरी → दशमलव: स्थानीय मान 1, 2, 4, 8, 16 … जोड़ें। 3-3 अंकों के समूह से ऑक्टल, 4-4 से हेक्सा।', 'Binary → decimal: add place values; group 3 bits for octal, 4 for hex.']]),
+    T('इकाइयाँ', 'Units', [
+      ['4 बिट = 1 निबल; 8 बिट = 1 बाइट; 1024 बाइट = 1 KB; 1024 KB = 1 MB; 1024 MB = 1 GB; 1024 GB = 1 TB; फिर PB, EB, ZB, YB।', 'Bit, nibble, byte, KB, MB, GB, TB, PB…'],
+      ['ASCII 7-बिट (128 अक्षर); Unicode — दुनिया की सभी लिपियाँ (हिंदी भी)।', 'ASCII 7-bit; Unicode covers all scripts.']]),
+  ], q: [] },
+  { id: 'software', hi: 'सॉफ्टवेयर, भाषाएँ और डेटाबेस', en: 'Software, languages & DBMS', topics: [
+    T('सॉफ्टवेयर', 'Software', [
+      ['सिस्टम सॉफ्टवेयर (OS, ड्राइवर, यूटिलिटी) और एप्लिकेशन सॉफ्टवेयर (Word, Tally, Photoshop)।', 'System vs application software.'],
+      ['कंपाइलर — पूरा प्रोग्राम एक साथ; इंटरप्रेटर — पंक्ति-दर-पंक्ति; असेंबलर — असेंबली से मशीन भाषा।', 'Compiler, interpreter, assembler.'],
+      ['C — डेनिस रिची; Java — जेम्स गॉस्लिंग; Python — गुइडो वैन रॉसम; C++ — ब्यार्ने स्ट्राउस्ट्रप; Linux — लिनस टॉरवाल्ड्स।', 'Language creators.']]),
+    T('DBMS', 'Database', [
+      ['तालिका: पंक्ति = रिकॉर्ड (tuple), स्तंभ = फ़ील्ड (attribute)। प्राइमरी की — हर रिकॉर्ड की अलग पहचान; फॉरेन की — दूसरी तालिका से संबंध।', 'Rows, columns, primary and foreign keys.'],
+      ['उदाहरण: MySQL, Oracle, MS Access; भाषा — SQL।', 'Examples: MySQL, Oracle, MS Access; SQL.']]),
+  ], q: [] },
+  { id: 'network', hi: 'नेटवर्क और इंटरनेट तकनीक', en: 'Networking', topics: [
+    T('नेटवर्क', 'Networks', [
+      ['PAN (ब्लूटूथ) < LAN (भवन) < MAN (शहर) < WAN (देश/दुनिया; इंटरनेट सबसे बड़ा)।', 'PAN < LAN < MAN < WAN.'],
+      ['टोपोलॉजी: बस (एक केबल), स्टार (केंद्रीय हब/स्विच), रिंग, मेश (सब आपस में), ट्री।', 'Topologies: bus, star, ring, mesh, tree.'],
+      ['उपकरण: मॉडेम (एनालॉग↔डिजिटल), राउटर (रास्ता चुनता है), स्विच/हब, रिपीटर (सिग्नल बढ़ाता है), गेटवे।', 'Devices: modem, router, switch, repeater, gateway.']]),
+    T('प्रोटोकॉल', 'Protocols', [
+      ['HTTP/HTTPS — वेब; FTP — फ़ाइल; SMTP — मेल भेजना; POP3/IMAP — मेल प्राप्त करना; DNS — नाम से IP; DHCP — IP अपने आप देना।', 'Common protocols.'],
+      ['IPv4 = 32 बिट, IPv6 = 128 बिट। WWW — टिम बर्नर्स-ली (1989); इंटरनेट के जनक — विंट सर्फ।', 'IPv4 32-bit, IPv6 128-bit; WWW by Tim Berners-Lee.']]),
+  ], q: [] },
+  { id: 'abbr', hi: 'कंप्यूटर संक्षिप्त रूप (फ़ुल फ़ॉर्म)', en: 'Abbreviations', topics: [
+    T('याद करने का तरीका', 'How to learn', [
+      ['समूह में याद करें: मेमोरी (RAM, ROM, PROM, EPROM), नेटवर्क (LAN, MAN, WAN, PAN), प्रोटोकॉल (HTTP, FTP, SMTP, POP), फ़ाइल (PDF, JPEG, GIF, PNG)।', 'Learn in groups: memory, network, protocols, file formats.'],
+      ['बैंकिंग: UPI, NEFT, RTGS, IMPS, KYC, ATM, PIN, OTP — परीक्षा में अक्सर।', 'Banking abbreviations are frequently asked.']]),
+  ], q: [] },
+]
+
+export const CG_BHASHA: RawUnit = {
+  id: 'cgbhasha', hi: 'छत्तीसगढ़ी भाषा और व्याकरण', en: 'Chhattisgarhi language', sc: 'village', topics: [
+    T('भाषा का परिचय', 'About the language', [
+      ['छत्तीसगढ़ी पूर्वी हिंदी वर्ग की भाषा है (अवधी, बघेली के साथ), अर्धमागधी अपभ्रंश से विकसित।', 'Eastern Hindi group, from Ardhamagadhi Apabhramsha.'],
+      ['पहला व्याकरण — हीरालाल काव्योपाध्याय (1885); इसका अंग्रेज़ी अनुवाद 1890 में प्रकाशित हुआ।', 'First grammar by Hiralal Kavyopadhyay (1885).'],
+      ['विधानसभा ने 28 नवंबर 2007 को राजभाषा (संशोधन) विधेयक पारित किया; इसलिए 28 नवंबर — छत्तीसगढ़ी राजभाषा दिवस।', 'Official-language bill passed 28 Nov 2007; Rajbhasha Diwas on 28 Nov.'],
+      ['उपबोलियाँ: सरगुजिया (सरगुजा), हल्बी (बस्तर), खल्टाही, बैगानी, सदरी आदि।', 'Dialects: Surgujia, Halbi, Khaltahi, Baigani, Sadri…']]),
+    T('व्याकरण', 'Grammar', [
+      ['संज्ञा के 5 और सर्वनाम के 6 भेद (हिंदी की तरह)। सर्वनाम: मैं/मँय, हमन, तैं, तुमन, ओमन, कोन, काबर, जउन, कुछु, कोन्हों।', 'Five kinds of noun, six of pronoun.'],
+      ['बहुवचन मुख्यतः "मन" जोड़कर (टुरा-मन); "सब्बो/जम्मो" (सभी), "पंचन" (लोग), "च" (ही: छेरी-च-छेरी)।', 'Plural mostly with "मन".'],
+      ['लिंग 3: पुल्लिंग, स्त्रीलिंग, उभयलिंग। टुरा–टुरी (ई), धोबी–धोबनिन (निन), पंडित–पंडिताइन (आइन), जेठ–जेठानी (आनी)।', 'Three genders; feminine endings ई, निन, आइन, आनी.'],
+      ['काल: जाथँव (जाता हूँ), जावत हे (जा रहा है), जावत रहेन (जा रहे थे), जाहूँ (जाऊँगा)।', 'Tense forms with examples.']]),
+    T('शब्द, हाना, जनउला', 'Words, proverbs, riddles', [
+      ['दिशाएँ: उत्ती = पूर्व, बुड़ती = पश्चिम, भंडार = उत्तर, रक्सहू = दक्षिण।', 'Directions.'],
+      ['हाना = लोकोक्ति; जनउला = पहेली। उदाहरण: "नवा बइला के चिक्कन सींग" — नई चीज़ का आकर्षण थोड़े दिन।', 'Hana = proverb; janaula = riddle.']]),
+  ], q: [],
+}
+
 /** Extra note topics for chapters that already exist (key = subject.chapter). */
 export const MORE_TOPICS: Record<string, Topic[]> = {
   'eng.vocab': [T('Learning tips', 'याद करने के तरीके', [
