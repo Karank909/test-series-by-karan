@@ -1,0 +1,542 @@
+# English vocabulary lists — our own word lists
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ABANDON". | agreement | leave | cheat | calamity | 2 | abandon = leave
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ABUNDANT". | plentiful | dark | comfort | noticeable | 1 | abundant = plentiful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ACCURATE". | correct | enough | forgive | start | 1 | accurate = correct
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ADMIRE". | kind | repair | tiredness | respect | 4 | admire = respect
+eng.vocab :: Choose the word nearest in meaning (synonym) to "AFFLUENT". | eager | wealthy | proud | thrifty | 2 | affluent = wealthy
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ALTER". | change | beginner | disappear | join | 1 | alter = change
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ANCIENT". | forbid | shy | old | stubborn | 3 | ancient = old
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ANXIOUS". | worried | error | brave | stubborn | 1 | anxious = worried
+eng.vocab :: Choose the word nearest in meaning (synonym) to "APPARENT". | clear | surrender | modest | happiness | 1 | apparent = clear
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ASCEND". | happy | fight | brave | climb | 4 | ascend = climb
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ASSIST". | help | weak | dark | sorrow | 1 | assist = help
+eng.vocab :: Choose the word nearest in meaning (synonym) to "AUDACIOUS". | outdated | bold | unwilling | danger | 2 | audacious = bold
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BEAUTIFUL". | lovely | worried | sluggish | peaceful | 1 | beautiful = lovely
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BEGIN". | unimportant | shake | start | error | 3 | begin = start
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BENEVOLENT". | worried | thrifty | kind | trick | 3 | benevolent = kind
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BRAVE". | thin | hide | courageous | distant | 3 | brave = courageous
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BRIEF". | join | short | stiff | sorrow | 2 | brief = short
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CALM". | hate | fast | peaceful | threatening | 3 | calm = peaceful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CANDID". | strong | strict | frank | fake | 3 | candid = frank
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CAUTIOUS". | careful | empty | repair | clear | 1 | cautious = careful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CEASE". | stop | calm | everlasting | liberal | 1 | cease = stop
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CHERISH". | disappear | eager | anger | treasure | 4 | cherish = treasure
+eng.vocab :: Choose the word nearest in meaning (synonym) to "COMMENCE". | misfortune | comfort | follow | begin | 4 | commence = begin
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CONCEAL". | kind | thin | hide | obtain | 3 | conceal = hide
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CONSENT". | hardworking | faithful | agreement | exact | 3 | consent = agreement
+eng.vocab :: Choose the word nearest in meaning (synonym) to "COURTEOUS". | happiness | unfriendly | polite | hardworking | 3 | courteous = polite
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CUNNING". | outdated | clever | bright | join | 2 | cunning = clever
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CURB". | brave | control | remove | noticeable | 2 | curb = control
+eng.vocab :: Choose the word nearest in meaning (synonym) to "DEARTH". | disappear | quiet | shortage | treasure | 3 | dearth = shortage
+eng.vocab :: Choose the word nearest in meaning (synonym) to "DECEIVE". | cheat | respect | fair | prohibit | 1 | deceive = cheat
+eng.vocab :: Choose the word nearest in meaning (synonym) to "DILIGENT". | hardworking | short | respect | follow | 1 | diligent = hardworking
+eng.vocab :: Choose the word nearest in meaning (synonym) to "DISASTER". | calamity | strong | disappear | shy | 1 | disaster = calamity
+eng.vocab :: Choose the word nearest in meaning (synonym) to "EMINENT". | famous | stubborn | worried | careful | 1 | eminent = famous
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ENORMOUS". | rich | huge | slow | hinder | 2 | enormous = huge
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ENEMY". | reduce | foe | leave | clear | 2 | enemy = foe
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ETERNAL". | confuse | everlasting | fair | calamity | 2 | eternal = everlasting
+eng.vocab :: Choose the word nearest in meaning (synonym) to "EXHAUSTED". | fake | tired | bold | sluggish | 2 | exhausted = tired
+eng.vocab :: Choose the word nearest in meaning (synonym) to "FEEBLE". | weak | danger | wise | clear | 1 | feeble = weak
+eng.vocab :: Choose the word nearest in meaning (synonym) to "FRAGILE". | error | delicate | boring | prohibit | 2 | fragile = delicate
+eng.vocab :: Choose the word nearest in meaning (synonym) to "FRUGAL". | thrifty | short | clear | thin | 1 | frugal = thrifty
+eng.vocab :: Choose the word nearest in meaning (synonym) to "GENEROUS". | liberal | thin | forbid | courageous | 1 | generous = liberal
+eng.vocab :: Choose the word nearest in meaning (synonym) to "GENUINE". | short | shake | danger | real | 4 | genuine = real
+eng.vocab :: Choose the word nearest in meaning (synonym) to "GLAD". | huge | rich | anger | happy | 4 | glad = happy
+eng.vocab :: Choose the word nearest in meaning (synonym) to "GRIEF". | noticeable | unwilling | sorrow | rare | 3 | grief = sorrow
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HAMPER". | hide | repair | change | hinder | 4 | hamper = hinder
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HAUGHTY". | follow | proud | worried | correct | 2 | haughty = proud
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HAZARD". | begin | danger | watchful | respect | 2 | hazard = danger
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HOSTILE". | unfriendly | thrifty | delicate | reduce | 1 | hostile = unfriendly
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HUMBLE". | stubborn | worried | danger | modest | 4 | humble = modest
+eng.vocab :: Choose the word nearest in meaning (synonym) to "IMMENSE". | happy | vast | prohibit | eager | 2 | immense = vast
+eng.vocab :: Choose the word nearest in meaning (synonym) to "IMPARTIAL". | distant | cheat | courageous | fair | 4 | impartial = fair
+eng.vocab :: Choose the word nearest in meaning (synonym) to "INQUIRE". | ask | lessen | forbid | tiredness | 1 | inquire = ask
+eng.vocab :: Choose the word nearest in meaning (synonym) to "INTELLIGENT". | happy | threatening | clever | climb | 3 | intelligent = clever
+eng.vocab :: Choose the word nearest in meaning (synonym) to "JUBILANT". | joyful | unfriendly | huge | disappear | 1 | jubilant = joyful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "KEEN". | modest | eager | vast | control | 2 | keen = eager
+eng.vocab :: Choose the word nearest in meaning (synonym) to "LETHARGIC". | sluggish | remove | think | old | 1 | lethargic = sluggish
+eng.vocab :: Choose the word nearest in meaning (synonym) to "LOYAL". | faithful | climb | follow | wealthy | 1 | loyal = faithful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "LUCID". | remove | clear | faithful | odd | 2 | lucid = clear
+eng.vocab :: Choose the word nearest in meaning (synonym) to "MEAGRE". | real | tired | faithful | scanty | 4 | meagre = scanty
+eng.vocab :: Choose the word nearest in meaning (synonym) to "MEND". | hate | repair | wise | hide | 2 | mend = repair
+eng.vocab :: Choose the word nearest in meaning (synonym) to "MITIGATE". | error | lessen | enthusiasm | short | 2 | mitigate = lessen
+eng.vocab :: Choose the word nearest in meaning (synonym) to "OBEY". | remove | follow | obtain | proud | 2 | obey = follow
+eng.vocab :: Choose the word nearest in meaning (synonym) to "OBSTINATE". | stubborn | calm | strong | huge | 1 | obstinate = stubborn
+eng.vocab :: Choose the word nearest in meaning (synonym) to "OMINOUS". | trick | misfortune | beginner | threatening | 4 | ominous = threatening
+eng.vocab :: Choose the word nearest in meaning (synonym) to "OPULENT". | boring | delicate | rich | thrifty | 3 | opulent = rich
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PERIL". | exact | eager | danger | stiff | 3 | peril = danger
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PLACID". | hardworking | shake | calm | change | 3 | placid = calm
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PRECISE". | unwilling | anger | exact | change | 3 | precise = exact
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PROHIBIT". | forbid | treasure | comfort | dark | 1 | prohibit = forbid
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PRUDENT". | disappear | mistake | wise | outdated | 3 | prudent = wise
+eng.vocab :: Choose the word nearest in meaning (synonym) to "QUARREL". | quiet | fight | repair | frank | 2 | quarrel = fight
+eng.vocab :: Choose the word nearest in meaning (synonym) to "RAPID". | correct | fast | sorrow | remove | 2 | rapid = fast
+eng.vocab :: Choose the word nearest in meaning (synonym) to "REBUKE". | odd | evil | scold | calm | 3 | rebuke = scold
+eng.vocab :: Choose the word nearest in meaning (synonym) to "RELUCTANT". | famous | unwilling | forgive | hinder | 2 | reluctant = unwilling
+eng.vocab :: Choose the word nearest in meaning (synonym) to "REMOTE". | distant | everlasting | start | mistake | 1 | remote = distant
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ROBUST". | beginner | strong | control | follow | 2 | robust = strong
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SCARCE". | outdated | old | rare | boring | 3 | scarce = rare
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SERENE". | scanty | surrender | calm | friendly | 3 | serene = calm
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SHREWD". | outdated | clever | thin | foe | 2 | shrewd = clever
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SLENDER". | thin | obtain | surrender | outdated | 1 | slender = thin
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SLUGGISH". | slow | real | leave | proud | 1 | sluggish = slow
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SOOTHE". | trick | tired | comfort | clever | 3 | soothe = comfort
+eng.vocab :: Choose the word nearest in meaning (synonym) to "STERN". | bold | strict | huge | lessen | 2 | stern = strict
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SUFFICIENT". | slow | danger | enough | short | 3 | sufficient = enough
+eng.vocab :: Choose the word nearest in meaning (synonym) to "TEDIOUS". | bright | calm | fight | boring | 4 | tedious = boring
+eng.vocab :: Choose the word nearest in meaning (synonym) to "TIMID". | vast | shy | prohibit | mistake | 2 | timid = shy
+eng.vocab :: Choose the word nearest in meaning (synonym) to "TRANQUIL". | clear | hardworking | fight | quiet | 4 | tranquil = quiet
+eng.vocab :: Choose the word nearest in meaning (synonym) to "TRIVIAL". | unimportant | scanty | repair | plentiful | 1 | trivial = unimportant
+eng.vocab :: Choose the word nearest in meaning (synonym) to "VACANT". | empty | think | kind | fair | 1 | vacant = empty
+eng.vocab :: Choose the word nearest in meaning (synonym) to "VALIANT". | fair | clever | brave | fake | 3 | valiant = brave
+eng.vocab :: Choose the word nearest in meaning (synonym) to "VANISH". | change | threatening | noticeable | disappear | 4 | vanish = disappear
+eng.vocab :: Choose the word nearest in meaning (synonym) to "VIGILANT". | empty | huge | obtain | watchful | 4 | vigilant = watchful
+eng.vocab :: Choose the word nearest in meaning (synonym) to "VIVID". | evil | correct | bright | lessen | 3 | vivid = bright
+eng.vocab :: Choose the word nearest in meaning (synonym) to "WICKED". | evil | misfortune | friendly | surrender | 1 | wicked = evil
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ZEAL". | prohibit | enthusiasm | old | surrender | 2 | zeal = enthusiasm
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ABHOR". | famous | error | hate | repair | 3 | abhor = hate
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ACQUIRE". | obtain | famous | cheat | forbid | 1 | acquire = obtain
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ADVERSITY". | misfortune | respect | strict | bright | 1 | adversity = misfortune
+eng.vocab :: Choose the word nearest in meaning (synonym) to "AMPLE". | obtain | vast | strong | enough | 4 | ample = enough
+eng.vocab :: Choose the word nearest in meaning (synonym) to "AMIABLE". | friendly | dark | obtain | mistake | 1 | amiable = friendly
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BAFFLE". | dull | confuse | tired | sorrow | 2 | baffle = confuse
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BAN". | rare | dull | prohibit | thin | 3 | ban = prohibit
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BLUNDER". | mistake | trick | bold | happiness | 1 | blunder = mistake
+eng.vocab :: Choose the word nearest in meaning (synonym) to "BLISS". | forgive | fake | happiness | surrender | 3 | bliss = happiness
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CONSPICUOUS". | noticeable | famous | obtain | thrifty | 1 | conspicuous = noticeable
+eng.vocab :: Choose the word nearest in meaning (synonym) to "CONTEMPT". | disappear | forbid | scorn | fair | 3 | contempt = scorn
+eng.vocab :: Choose the word nearest in meaning (synonym) to "DIMINISH". | reduce | faithful | bold | strong | 1 | diminish = reduce
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ERADICATE". | sorrow | confuse | forbid | remove | 4 | eradicate = remove
+eng.vocab :: Choose the word nearest in meaning (synonym) to "EXPEDITE". | eager | hasten | calm | modest | 2 | expedite = hasten
+eng.vocab :: Choose the word nearest in meaning (synonym) to "FALLACY". | unfriendly | begin | noticeable | error | 4 | fallacy = error
+eng.vocab :: Choose the word nearest in meaning (synonym) to "FATIGUE". | fake | liberal | huge | tiredness | 4 | fatigue = tiredness
+eng.vocab :: Choose the word nearest in meaning (synonym) to "GLOOMY". | cheat | dark | hardworking | liberal | 2 | gloomy = dark
+eng.vocab :: Choose the word nearest in meaning (synonym) to "HOAX". | correct | trick | fight | clear | 2 | hoax = trick
+eng.vocab :: Choose the word nearest in meaning (synonym) to "ILLUSTRIOUS". | begin | famous | shy | peaceful | 2 | illustrious = famous
+eng.vocab :: Choose the word nearest in meaning (synonym) to "JEOPARDY". | quiet | trick | start | danger | 4 | jeopardy = danger
+eng.vocab :: Choose the word nearest in meaning (synonym) to "LAMENT". | fight | plentiful | huge | mourn | 4 | lament = mourn
+eng.vocab :: Choose the word nearest in meaning (synonym) to "NOVICE". | beginner | wise | strong | polite | 1 | novice = beginner
+eng.vocab :: Choose the word nearest in meaning (synonym) to "OBSOLETE". | outdated | calm | stiff | mourn | 1 | obsolete = outdated
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PARDON". | respect | fair | mistake | forgive | 4 | pardon = forgive
+eng.vocab :: Choose the word nearest in meaning (synonym) to "PONDER". | shy | hate | think | thrifty | 3 | ponder = think
+eng.vocab :: Choose the word nearest in meaning (synonym) to "QUAINT". | weak | shake | odd | forgive | 3 | quaint = odd
+eng.vocab :: Choose the word nearest in meaning (synonym) to "RIGID". | wealthy | sorrow | stiff | hasten | 3 | rigid = stiff
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SOMBRE". | shy | comfort | dull | remove | 3 | sombre = dull
+eng.vocab :: Choose the word nearest in meaning (synonym) to "SPURIOUS". | happiness | fake | shy | clever | 2 | spurious = fake
+eng.vocab :: Choose the word nearest in meaning (synonym) to "TREMBLE". | shake | shortage | tired | quiet | 1 | tremble = shake
+eng.vocab :: Choose the word nearest in meaning (synonym) to "UNITE". | join | clever | respect | leave | 1 | unite = join
+eng.vocab :: Choose the word nearest in meaning (synonym) to "WRATH". | dull | distant | anger | ask | 3 | wrath = anger
+eng.vocab :: Choose the word nearest in meaning (synonym) to "YIELD". | stubborn | confuse | surrender | hardworking | 3 | yield = surrender
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ACCEPT". | minimum | gain | artificial | reject | 4 | accept ↔ reject
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ACTIVE". | liquid | modern | passive | rare | 3 | active ↔ passive
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ADMIT". | expert | slavery | deny | thin | 3 | admit ↔ deny
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ADVANCE". | opaque | exclude | retreat | exit | 3 | advance ↔ retreat
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ANCIENT". | import | modern | pessimist | kind | 2 | ancient ↔ modern
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ARRIVAL". | deep | blame | modern | departure | 4 | arrival ↔ departure
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ARTIFICIAL". | natural | vice | defend | discomfort | 1 | artificial ↔ natural
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ASCEND". | disobey | reject | descend | smooth | 3 | ascend ↔ descend
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ATTACK". | loss | liquid | defend | slavery | 3 | attack ↔ defend
+eng.vocab :: Choose the word opposite in meaning (antonym) to "BARREN". | demerit | pessimist | exclude | fertile | 4 | barren ↔ fertile
+eng.vocab :: Choose the word opposite in meaning (antonym) to "BITTER". | pessimist | sweet | defend | order | 2 | bitter ↔ sweet
+eng.vocab :: Choose the word opposite in meaning (antonym) to "BOLD". | notorious | solar | innocent | timid | 4 | bold ↔ timid
+eng.vocab :: Choose the word opposite in meaning (antonym) to "BRAVE". | fertile | absence | notorious | cowardly | 4 | brave ↔ cowardly
+eng.vocab :: Choose the word opposite in meaning (antonym) to "BROAD". | narrow | pessimist | industrious | borrow | 1 | broad ↔ narrow
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CHEAP". | costly | passive | demerit | bright | 1 | cheap ↔ costly
+eng.vocab :: Choose the word opposite in meaning (antonym) to "COMFORT". | order | discomfort | industrious | blame | 2 | comfort ↔ discomfort
+eng.vocab :: Choose the word opposite in meaning (antonym) to "COMMON". | descend | rare | discomfort | order | 2 | common ↔ rare
+eng.vocab :: Choose the word opposite in meaning (antonym) to "COMPULSORY". | minor | optional | illiterate | interior | 2 | compulsory ↔ optional
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CONCEAL". | abundance | disobey | reveal | surplus | 3 | conceal ↔ reveal
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CONSTRUCT". | discourage | departure | destroy | natural | 3 | construct ↔ destroy
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CREATE". | notorious | destroy | illiterate | permanent | 2 | create ↔ destroy
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CRUEL". | kind | pessimist | permanent | defend | 1 | cruel ↔ kind
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DEEP". | defend | shallow | flexible | rare | 2 | deep ↔ shallow
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DEFEAT". | exit | victory | defend | disobey | 2 | defeat ↔ victory
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DENSE". | bright | late | sparse | compulsory | 3 | dense ↔ sparse
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DULL". | bright | discourage | strong | pessimist | 1 | dull ↔ bright
+eng.vocab :: Choose the word opposite in meaning (antonym) to "EARLY". | failure | harmless | loss | late | 4 | early ↔ late
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ECONOMICAL". | modern | age | defend | wasteful | 4 | economical ↔ wasteful
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ENCOURAGE". | sweet | passive | immortal | discourage | 4 | encourage ↔ discourage
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ENTRANCE". | exit | sweet | smooth | ignorance | 1 | entrance ↔ exit
+eng.vocab :: Choose the word opposite in meaning (antonym) to "EXPAND". | reject | defeat | contract | flexible | 3 | expand ↔ contract
+eng.vocab :: Choose the word opposite in meaning (antonym) to "EXPORT". | import | liquid | age | exit | 1 | export ↔ import
+eng.vocab :: Choose the word opposite in meaning (antonym) to "EXTERNAL". | occupied | internal | reject | defend | 2 | external ↔ internal
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FAMOUS". | strong | friendly | notorious | inferior | 3 | famous ↔ notorious
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FEEBLE". | interior | exit | strong | disorder | 3 | feeble ↔ strong
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FOOLISH". | contract | mean | wise | deep | 3 | foolish ↔ wise
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FORGET". | slow | remember | victory | shallow | 2 | forget ↔ remember
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FREEDOM". | solar | industrious | fertile | slavery | 4 | freedom ↔ slavery
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FREQUENT". | opaque | solar | rare | despair | 3 | frequent ↔ rare
+eng.vocab :: Choose the word opposite in meaning (antonym) to "GENEROUS". | permanent | exclude | mean | liquid | 3 | generous ↔ mean
+eng.vocab :: Choose the word opposite in meaning (antonym) to "GENTLE". | late | expert | exit | rough | 4 | gentle ↔ rough
+eng.vocab :: Choose the word opposite in meaning (antonym) to "GUILTY". | cowardly | thin | exclude | innocent | 4 | guilty ↔ innocent
+eng.vocab :: Choose the word opposite in meaning (antonym) to "HARMFUL". | harmless | deep | absence | abundance | 1 | harmful ↔ harmless
+eng.vocab :: Choose the word opposite in meaning (antonym) to "HOPE". | cowardly | proud | absence | despair | 4 | hope ↔ despair
+eng.vocab :: Choose the word opposite in meaning (antonym) to "HUMBLE". | narrow | sweet | flexible | proud | 4 | humble ↔ proud
+eng.vocab :: Choose the word opposite in meaning (antonym) to "INCREASE". | decrease | defend | reject | absence | 1 | increase ↔ decrease
+eng.vocab :: Choose the word opposite in meaning (antonym) to "INFERIOR". | sturdy | kind | superior | surplus | 3 | inferior ↔ superior
+eng.vocab :: Choose the word opposite in meaning (antonym) to "JOIN". | remember | separate | slow | comedy | 2 | join ↔ separate
+eng.vocab :: Choose the word opposite in meaning (antonym) to "KNOWLEDGE". | ignorance | slow | defend | retreat | 1 | knowledge ↔ ignorance
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LAZY". | departure | industrious | nadir | artificial | 2 | lazy ↔ industrious
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LEND". | import | industrious | reward | borrow | 4 | lend ↔ borrow
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LIBERTY". | costly | pessimist | harmless | bondage | 4 | liberty ↔ bondage
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LOSS". | gain | deep | order | rude | 1 | loss ↔ gain
+eng.vocab :: Choose the word opposite in meaning (antonym) to "MAJOR". | folly | minor | absence | wise | 2 | major ↔ minor
+eng.vocab :: Choose the word opposite in meaning (antonym) to "MAXIMUM". | bright | abundance | minimum | reject | 3 | maximum ↔ minimum
+eng.vocab :: Choose the word opposite in meaning (antonym) to "MERIT". | narrow | reveal | demerit | solar | 3 | merit ↔ demerit
+eng.vocab :: Choose the word opposite in meaning (antonym) to "MORTAL". | poverty | minimise | immortal | illiterate | 3 | mortal ↔ immortal
+eng.vocab :: Choose the word opposite in meaning (antonym) to "NATURAL". | opaque | lenient | artificial | reject | 3 | natural ↔ artificial
+eng.vocab :: Choose the word opposite in meaning (antonym) to "OPTIMIST". | innocent | pessimist | occupied | lenient | 2 | optimist ↔ pessimist
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ORDER". | public | victory | contract | disorder | 4 | order ↔ disorder
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PRAISE". | blame | wasteful | age | narrow | 1 | praise ↔ blame
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PRESENCE". | absence | surplus | discourage | fake | 1 | presence ↔ absence
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PRIVATE". | industrious | minimum | public | timid | 3 | private ↔ public
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PROFIT". | loss | proud | reveal | friendly | 1 | profit ↔ loss
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PROGRESS". | regress | discourage | disobey | wise | 1 | progress ↔ regress
+eng.vocab :: Choose the word opposite in meaning (antonym) to "PUNISHMENT". | innocent | minimise | reward | flexible | 3 | punishment ↔ reward
+eng.vocab :: Choose the word opposite in meaning (antonym) to "RAPID". | victory | opaque | slow | bondage | 3 | rapid ↔ slow
+eng.vocab :: Choose the word opposite in meaning (antonym) to "RIGID". | reject | late | flexible | slavery | 3 | rigid ↔ flexible
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ROUGH". | separation | discourage | smooth | wise | 3 | rough ↔ smooth
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SCARCITY". | reward | bondage | abundance | disobey | 3 | scarcity ↔ abundance
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SHALLOW". | deep | sturdy | foreign | artificial | 1 | shallow ↔ deep
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SOLID". | blame | demerit | liquid | proud | 3 | solid ↔ liquid
+eng.vocab :: Choose the word opposite in meaning (antonym) to "STRICT". | discomfort | separation | lenient | slow | 3 | strict ↔ lenient
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SUCCESS". | thin | friendly | failure | internal | 3 | success ↔ failure
+eng.vocab :: Choose the word opposite in meaning (antonym) to "TEMPORARY". | permanent | reveal | kind | defend | 1 | temporary ↔ permanent
+eng.vocab :: Choose the word opposite in meaning (antonym) to "THICK". | timid | sparse | shallow | thin | 4 | thick ↔ thin
+eng.vocab :: Choose the word opposite in meaning (antonym) to "TRAGEDY". | passive | poverty | smooth | comedy | 4 | tragedy ↔ comedy
+eng.vocab :: Choose the word opposite in meaning (antonym) to "TRANSPARENT". | internal | nadir | artificial | opaque | 4 | transparent ↔ opaque
+eng.vocab :: Choose the word opposite in meaning (antonym) to "TRIUMPH". | defeat | expert | departure | discourage | 1 | triumph ↔ defeat
+eng.vocab :: Choose the word opposite in meaning (antonym) to "UNION". | minimise | separation | victory | discomfort | 2 | union ↔ separation
+eng.vocab :: Choose the word opposite in meaning (antonym) to "VACANT". | deny | destroy | discourage | occupied | 4 | vacant ↔ occupied
+eng.vocab :: Choose the word opposite in meaning (antonym) to "VICTORY". | rude | internal | defeat | disobey | 3 | victory ↔ defeat
+eng.vocab :: Choose the word opposite in meaning (antonym) to "VIRTUE". | pessimist | vice | strong | timid | 2 | virtue ↔ vice
+eng.vocab :: Choose the word opposite in meaning (antonym) to "VOLUNTARY". | compulsory | narrow | inferior | absence | 1 | voluntary ↔ compulsory
+eng.vocab :: Choose the word opposite in meaning (antonym) to "WEALTH". | wasteful | friendly | poverty | inferior | 3 | wealth ↔ poverty
+eng.vocab :: Choose the word opposite in meaning (antonym) to "WISDOM". | discourage | folly | friendly | compulsory | 2 | wisdom ↔ folly
+eng.vocab :: Choose the word opposite in meaning (antonym) to "YOUTH". | separate | minimum | age | discomfort | 3 | youth ↔ age
+eng.vocab :: Choose the word opposite in meaning (antonym) to "ZENITH". | sturdy | notorious | disorder | nadir | 4 | zenith ↔ nadir
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LUNAR". | kind | solar | ignorance | disobey | 2 | lunar ↔ solar
+eng.vocab :: Choose the word opposite in meaning (antonym) to "CHAOS". | reveal | order | kind | reject | 2 | chaos ↔ order
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DEFICIT". | departure | strong | disorder | surplus | 4 | deficit ↔ surplus
+eng.vocab :: Choose the word opposite in meaning (antonym) to "DOMESTIC". | expert | proud | fertile | foreign | 4 | domestic ↔ foreign
+eng.vocab :: Choose the word opposite in meaning (antonym) to "EXTERIOR". | borrow | reveal | public | interior | 4 | exterior ↔ interior
+eng.vocab :: Choose the word opposite in meaning (antonym) to "FRAGILE". | victory | illiterate | harmless | sturdy | 4 | fragile ↔ sturdy
+eng.vocab :: Choose the word opposite in meaning (antonym) to "GENUINE". | surplus | fake | discourage | remember | 2 | genuine ↔ fake
+eng.vocab :: Choose the word opposite in meaning (antonym) to "HOSTILE". | natural | friendly | late | descend | 2 | hostile ↔ friendly
+eng.vocab :: Choose the word opposite in meaning (antonym) to "INCLUDE". | exclude | sturdy | thin | strong | 1 | include ↔ exclude
+eng.vocab :: Choose the word opposite in meaning (antonym) to "LITERATE". | notorious | illiterate | blame | order | 2 | literate ↔ illiterate
+eng.vocab :: Choose the word opposite in meaning (antonym) to "MAXIMISE". | poverty | inferior | minimise | opaque | 3 | maximise ↔ minimise
+eng.vocab :: Choose the word opposite in meaning (antonym) to "NOVICE". | separate | expert | deep | costly | 2 | novice ↔ expert
+eng.vocab :: Choose the word opposite in meaning (antonym) to "OBEY". | modern | foreign | disobey | inferior | 3 | obey ↔ disobey
+eng.vocab :: Choose the word opposite in meaning (antonym) to "POLITE". | rude | ignorance | interior | liquid | 1 | polite ↔ rude
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SOBER". | drunk | separation | borrow | smooth | 1 | sober ↔ drunk
+eng.vocab :: Choose the word opposite in meaning (antonym) to "SUPERIOR". | comedy | immortal | inferior | wise | 3 | superior ↔ inferior
+eng.vocab :: Which pair of words are SYNONYMS? | optimist – pessimist | lunar – solar | audacious – bold | merit – demerit | 3 | audacious and bold mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | eradicate – remove | thick – thin | mortal – immortal | shallow – deep | 1 | eradicate and remove mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | private – public | remote – distant | wealth – poverty | economical – wasteful | 2 | remote and distant mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | arrival – departure | zenith – nadir | cherish – treasure | conceal – reveal | 3 | cherish and treasure mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | famous – notorious | progress – regress | wealth – poverty | admire – respect | 4 | admire and respect mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | hostile – friendly | obey – disobey | obsolete – outdated | economical – wasteful | 3 | obsolete and outdated mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | pardon – forgive | broad – narrow | bold – timid | create – destroy | 1 | pardon and forgive mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | expand – contract | loyal – faithful | punishment – reward | loss – gain | 2 | loyal and faithful mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | create – destroy | knowledge – ignorance | calm – peaceful | deep – shallow | 3 | calm and peaceful mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | generous – mean | intelligent – clever | strict – lenient | increase – decrease | 2 | intelligent and clever mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | genuine – fake | presence – absence | rapid – slow | courteous – polite | 4 | courteous and polite mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | scarcity – abundance | quarrel – fight | tragedy – comedy | humble – proud | 2 | quarrel and fight mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | zenith – nadir | virtue – vice | domestic – foreign | ominous – threatening | 4 | ominous and threatening mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | yield – surrender | arrival – departure | temporary – permanent | deficit – surplus | 1 | yield and surrender mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | robust – strong | lunar – solar | common – rare | merit – demerit | 1 | robust and strong mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | novice – beginner | vacant – occupied | rigid – flexible | foolish – wise | 1 | novice and beginner mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | genuine – fake | rigid – stiff | compulsory – optional | external – internal | 2 | rigid and stiff mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | solid – liquid | shrewd – clever | rough – smooth | vacant – occupied | 2 | shrewd and clever mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | sober – drunk | frugal – thrifty | chaos – order | wealth – poverty | 2 | frugal and thrifty mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | superior – inferior | lazy – industrious | punishment – reward | humble – modest | 4 | humble and modest mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | harmful – harmless | thick – thin | youth – age | bliss – happiness | 4 | bliss and happiness mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | ancient – modern | dense – sparse | rapid – fast | hope – despair | 3 | rapid and fast mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | solid – liquid | profit – loss | diminish – reduce | progress – regress | 3 | diminish and reduce mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | defeat – victory | attack – defend | mortal – immortal | candid – frank | 4 | candid and frank mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | punishment – reward | thick – thin | encourage – discourage | opulent – rich | 4 | opulent and rich mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | prohibit – forbid | comfort – discomfort | major – minor | bold – timid | 1 | prohibit and forbid mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | arrival – departure | glad – happy | early – late | genuine – fake | 2 | glad and happy mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | soothe – comfort | increase – decrease | transparent – opaque | chaos – order | 1 | soothe and comfort mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | lucid – clear | common – rare | solid – liquid | construct – destroy | 1 | lucid and clear mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | ancient – modern | vivid – bright | gentle – rough | solid – liquid | 2 | vivid and bright mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | expand – contract | create – destroy | acquire – obtain | active – passive | 3 | acquire and obtain mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | wealth – poverty | dense – sparse | major – minor | zeal – enthusiasm | 4 | zeal and enthusiasm mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | admit – deny | triumph – defeat | disaster – calamity | bold – timid | 3 | disaster and calamity mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | zenith – nadir | increase – decrease | grief – sorrow | harmful – harmless | 3 | grief and sorrow mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | impartial – fair | attack – defend | forget – remember | accept – reject | 1 | impartial and fair mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | conspicuous – noticeable | bold – timid | construct – destroy | progress – regress | 1 | conspicuous and noticeable mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | tedious – boring | forget – remember | admit – deny | dense – sparse | 1 | tedious and boring mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | artificial – natural | sober – drunk | frequent – rare | brief – short | 4 | brief and short mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | literate – illiterate | union – separation | hostile – unfriendly | rigid – flexible | 3 | hostile and unfriendly mean the same; the others are opposites.
+eng.vocab :: Which pair of words are SYNONYMS? | famous – notorious | frequent – rare | strict – lenient | generous – liberal | 4 | generous and liberal mean the same; the others are opposites.
+eng.oneword :: One word for: "A person who does not believe in God" | den | catalogue | atheist | panacea | 3 | A person who does not believe in God → atheist
+eng.oneword :: One word for: "A person who believes in God" | library | cartographer | antonym | theist | 4 | A person who believes in God → theist
+eng.oneword :: One word for: "One who knows everything" | omniscient | illiterate | teetotaller | orphanage | 1 | One who knows everything → omniscient
+eng.oneword :: One word for: "One who is present everywhere" | entomology | omnipresent | democracy | extempore | 2 | One who is present everywhere → omnipresent
+eng.oneword :: One word for: "One who is all-powerful" | omnivore | aquarium | omnipotent | seismology | 3 | One who is all-powerful → omnipotent
+eng.oneword :: One word for: "A person who eats only vegetables" | biannual | democracy | apiary | vegetarian | 4 | A person who eats only vegetables → vegetarian
+eng.oneword :: One word for: "An animal that eats both plants and flesh" | anarchist | aviary | omnivore | catalogue | 3 | An animal that eats both plants and flesh → omnivore
+eng.oneword :: One word for: "A person who loves his country" | decade | patriot | telescope | den | 2 | A person who loves his country → patriot
+eng.oneword :: One word for: "A person who hates mankind" | ornithology | mint | antonym | misanthrope | 4 | A person who hates mankind → misanthrope
+eng.oneword :: One word for: "One who loves mankind" | omnipresent | aquarium | philanthropist | patricide | 3 | One who loves mankind → philanthropist
+eng.oneword :: One word for: "A person who can speak many languages" | polyglot | universal | biography | pessimist | 1 | A person who can speak many languages → polyglot
+eng.oneword :: One word for: "A person who walks in sleep" | unbreakable | immigrant | somnambulist | thermometer | 3 | A person who walks in sleep → somnambulist
+eng.oneword :: One word for: "A life history written by oneself" | stable | autobiography | omnipresent | volunteer | 2 | A life history written by oneself → autobiography
+eng.oneword :: One word for: "A life history written by someone else" | extempore | biography | optimist | incredible | 2 | A life history written by someone else → biography
+eng.oneword :: One word for: "A place where birds are kept" | aviary | bureaucracy | hangar | eyewitness | 1 | A place where birds are kept → aviary
+eng.oneword :: One word for: "A place where bees are kept" | paediatrician | hangar | homicide | apiary | 4 | A place where bees are kept → apiary
+eng.oneword :: One word for: "A place where fish are kept" | stable | apiary | island | aquarium | 4 | A place where fish are kept → aquarium
+eng.oneword :: One word for: "A place where dead bodies are kept" | wardrobe | cardiologist | mortuary | barometer | 3 | A place where dead bodies are kept → mortuary
+eng.oneword :: One word for: "A place where coins are made" | synonym | catalogue | mint | suicide | 3 | A place where coins are made → mint
+eng.oneword :: One word for: "A place where clothes are kept" | sceptic | universal | hydrophobia | wardrobe | 4 | A place where clothes are kept → wardrobe
+eng.oneword :: One word for: "A place where orphans live" | orphanage | pessimist | teetotaller | unbreakable | 1 | A place where orphans live → orphanage
+eng.oneword :: One word for: "A place where books are kept for reading" | library | decade | anarchist | regicide | 1 | A place where books are kept for reading → library
+eng.oneword :: One word for: "A list of books" | catalogue | hangar | antonym | philatelist | 1 | A list of books → catalogue
+eng.oneword :: One word for: "Words written on a tomb" | barometer | entomology | cartographer | epitaph | 4 | Words written on a tomb → epitaph
+eng.oneword :: One word for: "A speech made without preparation" | extempore | parasite | catalogue | cardiologist | 1 | A speech made without preparation → extempore
+eng.oneword :: One word for: "A government by the people" | amphibians | confectioner | democracy | antiseptic | 3 | A government by the people → democracy
+eng.oneword :: One word for: "Rule by a single person with total power" | aviary | ornithology | autocracy | mortuary | 3 | Rule by a single person with total power → autocracy
+eng.oneword :: One word for: "Government by a few" | mint | anarchist | oligarchy | biennial | 3 | Government by a few → oligarchy
+eng.oneword :: One word for: "A government run by officials" | parasite | biannual | voluntary | bureaucracy | 4 | A government run by officials → bureaucracy
+eng.oneword :: One word for: "One who is new to a job" | cartographer | somnambulist | novice | millennium | 3 | One who is new to a job → novice
+eng.oneword :: One word for: "A person who is easily deceived" | gullible | volunteer | patricide | antiseptic | 1 | A person who is easily deceived → gullible
+eng.oneword :: One word for: "That which cannot be read" | illegible | stable | eyewitness | patricide | 1 | That which cannot be read → illegible
+eng.oneword :: One word for: "That which cannot be cured" | panacea | inevitable | millennium | incurable | 4 | That which cannot be cured → incurable
+eng.oneword :: One word for: "That which cannot be seen" | suicide | insolvent | invisible | anarchist | 3 | That which cannot be seen → invisible
+eng.oneword :: One word for: "That which cannot be avoided" | inevitable | democracy | homicide | confectioner | 1 | That which cannot be avoided → inevitable
+eng.oneword :: One word for: "That which cannot be corrected" | incorrigible | theist | florist | omnivore | 1 | That which cannot be corrected → incorrigible
+eng.oneword :: One word for: "That which cannot be described" | indescribable | catalogue | sojourn | omnipresent | 1 | That which cannot be described → indescribable
+eng.oneword :: One word for: "That which cannot be believed" | optimist | incredible | confectioner | archaeology | 2 | That which cannot be believed → incredible
+eng.oneword :: One word for: "That which cannot be broken" | unbreakable | mint | matricide | entomology | 1 | That which cannot be broken → unbreakable
+eng.oneword :: One word for: "One who is unable to pay debts" | autobiography | barometer | hangar | insolvent | 4 | One who is unable to pay debts → insolvent
+eng.oneword :: One word for: "A person who leaves his own country to live in another" | emigrant | island | acrophobia | hangar | 1 | A person who leaves his own country to live in another → emigrant
+eng.oneword :: One word for: "A person who comes into a country to live" | anarchist | immigrant | biannual | apiary | 2 | A person who comes into a country to live → immigrant
+eng.oneword :: One word for: "One who looks at the bright side" | philatelist | optimist | orphanage | telescope | 2 | One who looks at the bright side → optimist
+eng.oneword :: One word for: "One who looks at the dark side" | century | kennel | pessimist | astronomer | 3 | One who looks at the dark side → pessimist
+eng.oneword :: One word for: "A person who does not take alcohol" | misanthrope | suicide | stable | teetotaller | 4 | A person who does not take alcohol → teetotaller
+eng.oneword :: One word for: "A person who is fond of good food" | omnivore | sceptic | volunteer | gourmet | 4 | A person who is fond of good food → gourmet
+eng.oneword :: One word for: "A doctor who treats children" | incurable | paediatrician | antonym | oligarchy | 2 | A doctor who treats children → paediatrician
+eng.oneword :: One word for: "A doctor who treats skin diseases" | island | omnipresent | philanthropist | dermatologist | 4 | A doctor who treats skin diseases → dermatologist
+eng.oneword :: One word for: "A doctor who treats eye diseases" | decade | ophthalmologist | century | orphanage | 2 | A doctor who treats eye diseases → ophthalmologist
+eng.oneword :: One word for: "A doctor who treats heart diseases" | epitaph | biennial | philatelist | cardiologist | 4 | A doctor who treats heart diseases → cardiologist
+eng.oneword :: One word for: "The study of birds" | millennium | teetotaller | indescribable | ornithology | 4 | The study of birds → ornithology
+eng.oneword :: One word for: "The study of insects" | indescribable | hangar | homicide | entomology | 4 | The study of insects → entomology
+eng.oneword :: One word for: "The study of earthquakes" | antiseptic | seismology | unbreakable | biennial | 2 | The study of earthquakes → seismology
+eng.oneword :: One word for: "The study of ancient things" | epitaph | aquarium | ophthalmologist | archaeology | 4 | The study of ancient things → archaeology
+eng.oneword :: One word for: "The study of the human mind" | century | seismology | psychology | hypocrite | 3 | The study of the human mind → psychology
+eng.oneword :: One word for: "Killing of a king" | florist | amphibians | regicide | hangar | 3 | Killing of a king → regicide
+eng.oneword :: One word for: "Killing of one's father" | illegible | patricide | entomology | oligarchy | 2 | Killing of one's father → patricide
+eng.oneword :: One word for: "Killing of one's mother" | parasite | thermometer | apiary | matricide | 4 | Killing of one's mother → matricide
+eng.oneword :: One word for: "Killing of a human being" | suicide | voluntary | homicide | wardrobe | 3 | Killing of a human being → homicide
+eng.oneword :: One word for: "Killing of oneself" | invisible | suicide | cardiologist | millennium | 2 | Killing of oneself → suicide
+eng.oneword :: One word for: "A group of ships" | cardiologist | wardrobe | fleet | synonym | 3 | A group of ships → fleet
+eng.oneword :: One word for: "A number of stars grouped together" | constellation | acrophobia | emigrant | incurable | 1 | A number of stars grouped together → constellation
+eng.oneword :: One word for: "Fear of water" | illegible | hydrophobia | cardiologist | theist | 2 | Fear of water → hydrophobia
+eng.oneword :: One word for: "Fear of heights" | gourmet | hangar | omnipresent | acrophobia | 4 | Fear of heights → acrophobia
+eng.oneword :: One word for: "A person who collects stamps" | polyglot | psychology | biennial | philatelist | 4 | A person who collects stamps → philatelist
+eng.oneword :: One word for: "A person who collects coins" | den | entomology | numismatist | acrophobia | 3 | A person who collects coins → numismatist
+eng.oneword :: One word for: "One who cannot read or write" | catalogue | apiary | illiterate | omnipresent | 3 | One who cannot read or write → illiterate
+eng.oneword :: One word for: "One who is out to destroy government" | apiary | annual | anarchist | panacea | 3 | One who is out to destroy government → anarchist
+eng.oneword :: One word for: "Medicine that kills germs" | century | numismatist | antiseptic | theist | 3 | Medicine that kills germs → antiseptic
+eng.oneword :: One word for: "A cure for all diseases" | invisible | panacea | inevitable | synonym | 2 | A cure for all diseases → panacea
+eng.oneword :: One word for: "A word that means the same as another" | eyewitness | archaeology | regicide | synonym | 4 | A word that means the same as another → synonym
+eng.oneword :: One word for: "A word opposite in meaning" | volunteer | acrophobia | antonym | atheist | 3 | A word opposite in meaning → antonym
+eng.oneword :: One word for: "A person who is always doubting" | parasite | sceptic | volunteer | voluntary | 2 | A person who is always doubting → sceptic
+eng.oneword :: One word for: "Something that happens every year" | indescribable | omniscient | annual | anarchist | 3 | Something that happens every year → annual
+eng.oneword :: One word for: "Something that happens every two years" | regicide | omniscient | biennial | polyglot | 3 | Something that happens every two years → biennial
+eng.oneword :: One word for: "Something that happens twice a year" | illiterate | biennial | unbreakable | biannual | 4 | Something that happens twice a year → biannual
+eng.oneword :: One word for: "A period of ten years" | invisible | decade | extempore | vegetarian | 2 | A period of ten years → decade
+eng.oneword :: One word for: "A period of hundred years" | century | regicide | oligarchy | entomology | 1 | A period of hundred years → century
+eng.oneword :: One word for: "A period of thousand years" | millennium | ophthalmologist | patriot | mortuary | 1 | A period of thousand years → millennium
+eng.oneword :: One word for: "A person who pretends to be what he is not" | hypocrite | vegetarian | ophthalmologist | seismology | 1 | A person who pretends to be what he is not → hypocrite
+eng.oneword :: One word for: "A handwriting that cannot be read" | optimist | constellation | illegible | homicide | 3 | A handwriting that cannot be read → illegible
+eng.oneword :: One word for: "One who is present at an event and sees it" | eyewitness | astronomer | sceptic | incurable | 1 | One who is present at an event and sees it → eyewitness
+eng.oneword :: One word for: "A person who works for no money" | panacea | telescope | volunteer | voluntary | 3 | A person who works for no money → volunteer
+eng.oneword :: One word for: "One who lives on others" | immigrant | parasite | catalogue | wardrobe | 2 | One who lives on others → parasite
+eng.oneword :: One word for: "Animals that live both on land and in water" | amphibians | mint | incorrigible | nest | 1 | Animals that live both on land and in water → amphibians
+eng.oneword :: One word for: "A building where aeroplanes are kept" | island | pessimist | biography | hangar | 4 | A building where aeroplanes are kept → hangar
+eng.oneword :: One word for: "A house for dogs" | regicide | barometer | mint | kennel | 4 | A house for dogs → kennel
+eng.oneword :: One word for: "A house for horses" | panacea | suicide | immigrant | stable | 4 | A house for horses → stable
+eng.oneword :: One word for: "A house for a lion" | confectioner | den | dermatologist | unbreakable | 2 | A house for a lion → den
+eng.oneword :: One word for: "A house for a bird" | philanthropist | indescribable | wardrobe | nest | 4 | A house for a bird → nest
+eng.oneword :: One word for: "A short stay at a place" | sojourn | mint | autobiography | archaeology | 1 | A short stay at a place → sojourn
+eng.oneword :: One word for: "One who sells flowers" | insolvent | thermometer | kennel | florist | 4 | One who sells flowers → florist
+eng.oneword :: One word for: "One who makes and sells sweets" | nest | aviary | telescope | confectioner | 4 | One who makes and sells sweets → confectioner
+eng.oneword :: One word for: "A person who draws maps" | paediatrician | emigrant | florist | cartographer | 4 | A person who draws maps → cartographer
+eng.oneword :: One word for: "A person who studies stars and planets" | astronomer | philanthropist | universal | century | 1 | A person who studies stars and planets → astronomer
+eng.oneword :: One word for: "An instrument for viewing distant objects" | telescope | matricide | constellation | amphibians | 1 | An instrument for viewing distant objects → telescope
+eng.oneword :: One word for: "An instrument to measure temperature" | illegible | thermometer | cardiologist | mortuary | 2 | An instrument to measure temperature → thermometer
+eng.oneword :: One word for: "An instrument to measure atmospheric pressure" | antonym | annual | barometer | suicide | 3 | An instrument to measure atmospheric pressure → barometer
+eng.oneword :: One word for: "A small piece of land surrounded by water" | autocracy | optimist | amphibians | island | 4 | A small piece of land surrounded by water → island
+eng.oneword :: One word for: "Belonging to all parts of the world" | universal | misanthrope | stable | confectioner | 1 | Belonging to all parts of the world → universal
+eng.oneword :: One word for: "Done by one's own free will" | illiterate | omniscient | voluntary | amphibians | 3 | Done by one's own free will → voluntary
+eng.idioms :: Meaning of the idiom "a piece of cake": | very fast | a sudden shock | completely confused | very easy | 4 | "a piece of cake" means very easy.
+eng.idioms :: Meaning of the idiom "a bolt from the blue": | hostility | make peace | get into trouble | a sudden shock | 4 | "a bolt from the blue" means a sudden shock.
+eng.idioms :: Meaning of the idiom "at the eleventh hour": | a very dear person | very easy | at the last moment | make peace | 3 | "at the eleventh hour" means at the last moment.
+eng.idioms :: Meaning of the idiom "bite the dust": | a very important day | be defeated | completely | achieve two aims at once | 2 | "bite the dust" means be defeated.
+eng.idioms :: Meaning of the idiom "break the ice": | completely confused | start a conversation | a costly but useless thing | reveal a secret | 2 | "break the ice" means start a conversation.
+eng.idioms :: Meaning of the idiom "burn the midnight oil": | make peace | work or study late at night | tolerate | face criticism or punishment | 2 | "burn the midnight oil" means work or study late at night.
+eng.idioms :: Meaning of the idiom "by leaps and bounds": | very fast | make a poor impression | uncomfortable in a new place | face criticism or punishment | 1 | "by leaps and bounds" means very fast.
+eng.idioms :: Meaning of the idiom "call a spade a spade": | agree completely | at the last moment | hope for the best | speak frankly | 4 | "call a spade a spade" means speak frankly.
+eng.idioms :: Meaning of the idiom "cry over spilt milk": | achieve two aims at once | regret what cannot be undone | false sorrow | a very dear person | 2 | "cry over spilt milk" means regret what cannot be undone.
+eng.idioms :: Meaning of the idiom "cut a sorry figure": | uncomfortable in a new place | false sorrow | make a poor impression | manage with limited money | 3 | "cut a sorry figure" means make a poor impression.
+eng.idioms :: Meaning of the idiom "hit the nail on the head": | achieve two aims at once | say exactly the right thing | hope for the best | agree completely | 2 | "hit the nail on the head" means say exactly the right thing.
+eng.idioms :: Meaning of the idiom "in black and white": | hope for the best | in writing | with just enough to live | speak frankly | 2 | "in black and white" means in writing.
+eng.idioms :: Meaning of the idiom "keep one's fingers crossed": | hope for the best | by any means | run away | stop something at an early stage | 1 | "keep one's fingers crossed" means hope for the best.
+eng.idioms :: Meaning of the idiom "let the cat out of the bag": | reveal a secret | work or study late at night | eventually | be defeated | 1 | "let the cat out of the bag" means reveal a secret.
+eng.idioms :: Meaning of the idiom "null and void": | regret what cannot be undone | having no legal force | with just enough to live | face criticism or punishment | 2 | "null and void" means having no legal force.
+eng.idioms :: Meaning of the idiom "once in a blue moon": | hope for the best | a useless search | make peace | very rarely | 4 | "once in a blue moon" means very rarely.
+eng.idioms :: Meaning of the idiom "a red-letter day": | slightly ill | a sudden shock | at the last moment | a very important day | 4 | "a red-letter day" means a very important day.
+eng.idioms :: Meaning of the idiom "a white elephant": | make peace | a useless search | a costly but useless thing | work or study late at night | 3 | "a white elephant" means a costly but useless thing.
+eng.idioms :: Meaning of the idiom "beat about the bush": | extremely happy | avoid the main point | nervousness before an event | reveal a secret | 2 | "beat about the bush" means avoid the main point.
+eng.idioms :: Meaning of the idiom "bury the hatchet": | by any means | a very dear person | make peace | a sudden shock | 3 | "bury the hatchet" means make peace.
+eng.idioms :: Meaning of the idiom "cold feet": | nervousness before an event | make a poor impression | of the required standard | eventually | 1 | "cold feet" means nervousness before an event.
+eng.idioms :: Meaning of the idiom "face the music": | work or study late at night | hope for the best | listen carefully | face criticism or punishment | 4 | "face the music" means face criticism or punishment.
+eng.idioms :: Meaning of the idiom "from hand to mouth": | with just enough to live | face criticism or punishment | at the last moment | tolerate | 1 | "from hand to mouth" means with just enough to live.
+eng.idioms :: Meaning of the idiom "get into hot water": | listen carefully | get into trouble | eventually | very fast | 2 | "get into hot water" means get into trouble.
+eng.idioms :: Meaning of the idiom "hand in glove": | very close (in wrongdoing) | start a conversation | a sudden shock | having no legal force | 1 | "hand in glove" means very close (in wrongdoing).
+eng.idioms :: Meaning of the idiom "in the long run": | a very important day | eventually | a sudden shock | start a conversation | 2 | "in the long run" means eventually.
+eng.idioms :: Meaning of the idiom "kill two birds with one stone": | manage with limited money | achieve two aims at once | a very dear person | listen carefully | 2 | "kill two birds with one stone" means achieve two aims at once.
+eng.idioms :: Meaning of the idiom "lend an ear": | slightly ill | face criticism or punishment | make a poor impression | listen carefully | 4 | "lend an ear" means listen carefully.
+eng.idioms :: Meaning of the idiom "make both ends meet": | manage with limited money | make a poor impression | speak frankly | of the required standard | 1 | "make both ends meet" means manage with limited money.
+eng.idioms :: Meaning of the idiom "nip in the bud": | a selfish motive | stop something at an early stage | reveal secret information | very rarely | 2 | "nip in the bud" means stop something at an early stage.
+eng.idioms :: Meaning of the idiom "on cloud nine": | regret what cannot be undone | run away | be defeated | extremely happy | 4 | "on cloud nine" means extremely happy.
+eng.idioms :: Meaning of the idiom "put up with": | completely | hostility | false sorrow | tolerate | 4 | "put up with" means tolerate.
+eng.idioms :: Meaning of the idiom "see eye to eye": | a scholar | make a poor impression | agree completely | hostility | 3 | "see eye to eye" means agree completely.
+eng.idioms :: Meaning of the idiom "spill the beans": | a costly but useless thing | a sudden shock | reveal secret information | run away | 3 | "spill the beans" means reveal secret information.
+eng.idioms :: Meaning of the idiom "take to one's heels": | run away | praise oneself | listen carefully | achieve two aims at once | 1 | "take to one's heels" means run away.
+eng.idioms :: Meaning of the idiom "the apple of one's eye": | face criticism or punishment | a very dear person | completely | of the required standard | 2 | "the apple of one's eye" means a very dear person.
+eng.idioms :: Meaning of the idiom "throw cold water on": | hostility | discourage | reveal secret information | work or study late at night | 2 | "throw cold water on" means discourage.
+eng.idioms :: Meaning of the idiom "to the backbone": | achieve two aims at once | agree completely | completely | regret what cannot be undone | 3 | "to the backbone" means completely.
+eng.idioms :: Meaning of the idiom "turn a deaf ear": | in writing | a useless search | ignore | completely | 3 | "turn a deaf ear" means ignore.
+eng.idioms :: Meaning of the idiom "under the weather": | slightly ill | completely | with just enough to live | a costly but useless thing | 1 | "under the weather" means slightly ill.
+eng.idioms :: Meaning of the idiom "up to the mark": | in writing | by any means | extremely happy | of the required standard | 4 | "up to the mark" means of the required standard.
+eng.idioms :: Meaning of the idiom "wild goose chase": | a useless search | discourage | completely | reveal a secret | 1 | "wild goose chase" means a useless search.
+eng.idioms :: Meaning of the idiom "a man of letters": | stop something at an early stage | avoid the main point | a scholar | work or study late at night | 3 | "a man of letters" means a scholar.
+eng.idioms :: Meaning of the idiom "an axe to grind": | hostility | a selfish motive | work or study late at night | a sudden shock | 2 | "an axe to grind" means a selfish motive.
+eng.idioms :: Meaning of the idiom "blow one's own trumpet": | praise oneself | manage with limited money | discourage | a scholar | 1 | "blow one's own trumpet" means praise oneself.
+eng.idioms :: Meaning of the idiom "a fish out of water": | be defeated | avoid the main point | uncomfortable in a new place | stop something at an early stage | 3 | "a fish out of water" means uncomfortable in a new place.
+eng.idioms :: Meaning of the idiom "at one's wit's end": | very close (in wrongdoing) | completely confused | make a poor impression | extremely happy | 2 | "at one's wit's end" means completely confused.
+eng.idioms :: Meaning of the idiom "bad blood": | be defeated | ignore | tolerate | hostility | 4 | "bad blood" means hostility.
+eng.idioms :: Meaning of the idiom "by hook or by crook": | work or study late at night | be defeated | completely | by any means | 4 | "by hook or by crook" means by any means.
+eng.idioms :: Meaning of the idiom "crocodile tears": | praise oneself | ignore | false sorrow | completely confused | 3 | "crocodile tears" means false sorrow.
+eng.spelling :: Choose the correctly spelt word. | accummodation | accimmodation | accomodation | accommodation | 4 | Correct spelling: accommodation
+eng.spelling :: Choose the INCORRECTLY spelt word. | disappear | commitment | accommodattion | rhythm | 3 | accommodattion should be "accommodation".
+eng.spelling :: Choose the correctly spelt word. | achievament | achievemment | achievement | achievument | 3 | Correct spelling: achievement
+eng.spelling :: Choose the INCORRECTLY spelt word. | achievemint | tomorrow | occurrence | apparent | 1 | achievemint should be "achievement".
+eng.spelling :: Choose the correctly spelt word. | acquaantance | acquaintance | acqaaintance | acquaintancce | 2 | Correct spelling: acquaintance
+eng.spelling :: Choose the INCORRECTLY spelt word. | occasion | privilege | acquaintince | pronunciation | 3 | acquaintince should be "acquaintance".
+eng.spelling :: Choose the correctly spelt word. | aggressive | aggressove | aggresseve | aggressuve | 1 | Correct spelling: aggressive
+eng.spelling :: Choose the INCORRECTLY spelt word. | independent | aggressave | parliament | weird | 2 | aggressave should be "aggressive".
+eng.spelling :: Choose the correctly spelt word. | apparint | apparent | appirent | apparennt | 2 | Correct spelling: apparent
+eng.spelling :: Choose the INCORRECTLY spelt word. | apparrent | maintenance | receive | pronunciation | 1 | apparrent should be "apparent".
+eng.spelling :: Choose the correctly spelt word. | begonning | beginnung | beginning | beginnang | 3 | Correct spelling: beginning
+eng.spelling :: Choose the INCORRECTLY spelt word. | parliament | rhythm | miniature | beginnong | 4 | beginnong should be "beginning".
+eng.spelling :: Choose the correctly spelt word. | bellieve | believe | bilieve | beleeve | 2 | Correct spelling: believe
+eng.spelling :: Choose the INCORRECTLY spelt word. | commitment | intelligence | conscience | beloeve | 4 | beloeve should be "believe".
+eng.spelling :: Choose the correctly spelt word. | bureaucracy | bureaucrocy | burreaucracy | buriaucracy | 1 | Correct spelling: bureaucracy
+eng.spelling :: Choose the INCORRECTLY spelt word. | parliament | perseverance | bireaucracy | immediately | 3 | bireaucracy should be "bureaucracy".
+eng.spelling :: Choose the correctly spelt word. | calendar | calenndar | calendor | calindar | 1 | Correct spelling: calendar
+eng.spelling :: Choose the INCORRECTLY spelt word. | intelligence | weird | cilendar | threshold | 3 | cilendar should be "calendar".
+eng.spelling :: Choose the correctly spelt word. | commetment | commatment | commitmment | commitment | 4 | Correct spelling: commitment
+eng.spelling :: Choose the INCORRECTLY spelt word. | maintenance | intelligence | existence | commitmont | 4 | commitmont should be "commitment".
+eng.spelling :: Choose the correctly spelt word. | commitee | committoe | cimmittee | committee | 4 | Correct spelling: committee
+eng.spelling :: Choose the INCORRECTLY spelt word. | commottee | vacuum | guarantee | hierarchy | 1 | commottee should be "committee".
+eng.spelling :: Choose the correctly spelt word. | conscaence | consceince | cunscience | conscience | 4 | Correct spelling: conscience
+eng.spelling :: Choose the INCORRECTLY spelt word. | parliament | commitment | canscience | apparent | 3 | canscience should be "conscience".
+eng.spelling :: Choose the correctly spelt word. | conscuous | conscious | canscious | conscaous | 2 | Correct spelling: conscious
+eng.spelling :: Choose the INCORRECTLY spelt word. | dilemma | consceous | intelligence | committee | 2 | consceous should be "conscious".
+eng.spelling :: Choose the correctly spelt word. | definittely | dafinitely | defonitely | definitely | 4 | Correct spelling: definitely
+eng.spelling :: Choose the INCORRECTLY spelt word. | familiar | occurrence | bureaucracy | defanitely | 4 | defanitely should be "definitely".
+eng.spelling :: Choose the correctly spelt word. | dilamma | dillemma | dilemma | dilimma | 3 | Correct spelling: dilemma
+eng.spelling :: Choose the INCORRECTLY spelt word. | dulemma | separate | rhythm | independent | 1 | dulemma should be "dilemma".
+eng.spelling :: Choose the correctly spelt word. | disappeir | disappear | disoppear | disappoar | 2 | Correct spelling: disappear
+eng.spelling :: Choose the INCORRECTLY spelt word. | believe | disippear | beginning | miniature | 2 | disippear should be "disappear".
+eng.spelling :: Choose the correctly spelt word. | emborrass | embarrass | embarras | emberrass | 2 | Correct spelling: embarrass
+eng.spelling :: Choose the INCORRECTLY spelt word. | emborrass | familiar | exaggerate | accommodation | 1 | emborrass should be "embarrass".
+eng.spelling :: Choose the correctly spelt word. | enveronment | environment | environmint | envirenment | 2 | Correct spelling: environment
+eng.spelling :: Choose the INCORRECTLY spelt word. | embarrass | disappear | envaronment | existence | 3 | envaronment should be "environment".
+eng.spelling :: Choose the correctly spelt word. | exaggarate | exoggerate | exaggerate | exaggirate | 3 | Correct spelling: exaggerate
+eng.spelling :: Choose the INCORRECTLY spelt word. | exaggerote | harass | occurrence | maintenance | 1 | exaggerote should be "exaggerate".
+eng.spelling :: Choose the correctly spelt word. | existance | exastence | existence | exustence | 3 | Correct spelling: existence
+eng.spelling :: Choose the INCORRECTLY spelt word. | occurrence | immediately | exastence | pronunciation | 3 | exastence should be "existence".
+eng.spelling :: Choose the correctly spelt word. | familaar | familoar | familiar | familiir | 3 | Correct spelling: familiar
+eng.spelling :: Choose the INCORRECTLY spelt word. | harass | accommodation | familiir | government | 3 | familiir should be "familiar".
+eng.spelling :: Choose the correctly spelt word. | fluoruscent | fluorescent | floorescent | fluorescont | 2 | Correct spelling: fluorescent
+eng.spelling :: Choose the INCORRECTLY spelt word. | questionnaire | bureaucracy | fluorescant | definitely | 3 | fluorescant should be "fluorescent".
+eng.spelling :: Choose the correctly spelt word. | foriegn | foreign | fareign | foreagn | 2 | Correct spelling: foreign
+eng.spelling :: Choose the INCORRECTLY spelt word. | possession | fureign | liaison | occasion | 2 | fureign should be "foreign".
+eng.spelling :: Choose the correctly spelt word. | gavernment | governmint | government | govarnment | 3 | Correct spelling: government
+eng.spelling :: Choose the INCORRECTLY spelt word. | believe | gevernment | pronunciation | necessary | 2 | gevernment should be "government".
+eng.spelling :: Choose the correctly spelt word. | grammur | grrammar | grommar | grammar | 4 | Correct spelling: grammar
+eng.spelling :: Choose the INCORRECTLY spelt word. | commitment | threshold | gramar | withhold | 3 | gramar should be "grammar".
+eng.spelling :: Choose the correctly spelt word. | guarantee | guarontee | guarantue | goarantee | 1 | Correct spelling: guarantee
+eng.spelling :: Choose the INCORRECTLY spelt word. | separate | accommodation | knowledge | guorantee | 4 | guorantee should be "guarantee".
+eng.spelling :: Choose the correctly spelt word. | harass | hurass | haras | harrass | 1 | Correct spelling: harass
+eng.spelling :: Choose the INCORRECTLY spelt word. | successful | haress | noticeable | calendar | 2 | haress should be "harass".
+eng.spelling :: Choose the correctly spelt word. | immudiately | immedoately | immedietely | immediately | 4 | Correct spelling: immediately
+eng.spelling :: Choose the INCORRECTLY spelt word. | noticeable | immediattely | bureaucracy | privilege | 2 | immediattely should be "immediately".
+eng.spelling :: Choose the correctly spelt word. | independent | independont | indepandent | indepindent | 1 | Correct spelling: independent
+eng.spelling :: Choose the INCORRECTLY spelt word. | independint | foreign | pronunciation | weird | 1 | independint should be "independent".
+eng.spelling :: Choose the correctly spelt word. | inttelligence | intolligence | intulligence | intelligence | 4 | Correct spelling: intelligence
+eng.spelling :: Choose the INCORRECTLY spelt word. | intelligunce | believe | immediately | occasion | 1 | intelligunce should be "intelligence".
+eng.spelling :: Choose the correctly spelt word. | knnowledge | knowledge | knewledge | knawledge | 2 | Correct spelling: knowledge
+eng.spelling :: Choose the INCORRECTLY spelt word. | knawledge | apparent | achievement | millennium | 1 | knawledge should be "knowledge".
+eng.spelling :: Choose the correctly spelt word. | liiison | liaison | liauson | luaison | 2 | Correct spelling: liaison
+eng.spelling :: Choose the INCORRECTLY spelt word. | lieison | harass | bureaucracy | separate | 1 | lieison should be "liaison".
+eng.spelling :: Choose the correctly spelt word. | maintenance | maintunance | maintenunce | maintanance | 1 | Correct spelling: maintenance
+eng.spelling :: Choose the INCORRECTLY spelt word. | independent | occurrence | maintenince | tyranny | 3 | maintenince should be "maintenance".
+eng.spelling :: Choose the correctly spelt word. | millunnium | millenneum | millennoum | millennium | 4 | Correct spelling: millennium
+eng.spelling :: Choose the INCORRECTLY spelt word. | millenniem | bureaucracy | harass | guarantee | 1 | millenniem should be "millennium".
+eng.spelling :: Choose the correctly spelt word. | moniature | minaature | miniature | minieture | 3 | Correct spelling: miniature
+eng.spelling :: Choose the INCORRECTLY spelt word. | parliament | exaggerate | apparent | moniature | 4 | moniature should be "miniature".
+eng.spelling :: Choose the correctly spelt word. | mischievous | mischeivous | meschievous | misschievous | 1 | Correct spelling: mischievous
+eng.spelling :: Choose the INCORRECTLY spelt word. | millennium | mischievius | definitely | existence | 2 | mischievius should be "mischievous".
+eng.spelling :: Choose the correctly spelt word. | necesary | necissary | necessary | nacessary | 3 | Correct spelling: necessary
+eng.spelling :: Choose the INCORRECTLY spelt word. | commitment | maintenance | necissary | knowledge | 3 | necissary should be "necessary".
+eng.spelling :: Choose the correctly spelt word. | niticeable | noticeuble | naticeable | noticeable | 4 | Correct spelling: noticeable
+eng.spelling :: Choose the INCORRECTLY spelt word. | privilege | noticceable | knowledge | millennium | 2 | noticceable should be "noticeable".
+eng.spelling :: Choose the correctly spelt word. | occasion | occusion | occasian | occision | 1 | Correct spelling: occasion
+eng.spelling :: Choose the INCORRECTLY spelt word. | guarantee | noticeable | occasiin | bureaucracy | 3 | occasiin should be "occasion".
+eng.spelling :: Choose the correctly spelt word. | ocurrence | occurence | occurrence | occerrence | 3 | Correct spelling: occurrence
+eng.spelling :: Choose the INCORRECTLY spelt word. | noticeable | committee | occurronce | dilemma | 3 | occurronce should be "occurrence".
+eng.spelling :: Choose the correctly spelt word. | parliament | porliament | parlliament | parlioment | 1 | Correct spelling: parliament
+eng.spelling :: Choose the INCORRECTLY spelt word. | threshold | pronunciation | harass | parloament | 4 | parloament should be "parliament".
+eng.spelling :: Choose the correctly spelt word. | purseverance | perseverance | persoverance | parseverance | 2 | Correct spelling: perseverance
+eng.spelling :: Choose the INCORRECTLY spelt word. | liaison | persevirance | commitment | weird | 2 | persevirance should be "perseverance".
+eng.spelling :: Choose the correctly spelt word. | possession | possesion | possossion | posession | 1 | Correct spelling: possession
+eng.spelling :: Choose the INCORRECTLY spelt word. | liaison | possessiun | calendar | conscious | 2 | possessiun should be "possession".
+eng.spelling :: Choose the correctly spelt word. | privolege | privilege | pravilege | priviluge | 2 | Correct spelling: privilege
+eng.spelling :: Choose the INCORRECTLY spelt word. | privilige | questionnaire | tyranny | foreign | 1 | privilige should be "privilege".
+eng.spelling :: Choose the correctly spelt word. | pronunciation | pronnunciation | prronunciation | pronanciation | 1 | Correct spelling: pronunciation
+eng.spelling :: Choose the INCORRECTLY spelt word. | familiar | apparent | environment | pronunceation | 4 | pronunceation should be "pronunciation".
+eng.spelling :: Choose the correctly spelt word. | questiennaire | questionaire | questionnoire | questionnaire | 4 | Correct spelling: questionnaire
+eng.spelling :: Choose the INCORRECTLY spelt word. | quustionnaire | millennium | guarantee | aggressive | 1 | quustionnaire should be "questionnaire".
+eng.spelling :: Choose the correctly spelt word. | roceive | receive | receove | ruceive | 2 | Correct spelling: receive
+eng.spelling :: Choose the INCORRECTLY spelt word. | surprise | recuive | aggressive | apparent | 2 | recuive should be "receive".
+eng.spelling :: Choose the correctly spelt word. | reccommend | recommend | recimmend | recommennd | 2 | Correct spelling: recommend
+eng.spelling :: Choose the INCORRECTLY spelt word. | pronunciation | calendar | liaison | recommand | 4 | recommand should be "recommend".
+eng.spelling :: Choose the correctly spelt word. | separate | separete | separatte | separute | 1 | Correct spelling: separate
+eng.spelling :: Choose the INCORRECTLY spelt word. | pronunciation | surprise | separete | knowledge | 3 | separete should be "separate".
+eng.spelling :: Choose the correctly spelt word. | successfel | succussful | successful | soccessful | 3 | Correct spelling: successful
+eng.spelling :: Choose the INCORRECTLY spelt word. | intelligence | occasion | achievement | succissful | 4 | succissful should be "successful".
+eng.spelling :: Choose the correctly spelt word. | sarprise | surprise | serprise | surprose | 2 | Correct spelling: surprise
+eng.spelling :: Choose the INCORRECTLY spelt word. | believe | embarrass | surprisse | hierarchy | 3 | surprisse should be "surprise".
+eng.spelling :: Choose the correctly spelt word. | threshald | throshold | threshold | thresheld | 3 | Correct spelling: threshold
+eng.spelling :: Choose the INCORRECTLY spelt word. | throshold | tyranny | privilege | foreign | 1 | throshold should be "threshold".
+eng.spelling :: Choose the correctly spelt word. | tomarrow | tomerrow | tomorrow | timorrow | 3 | Correct spelling: tomorrow
+eng.spelling :: Choose the INCORRECTLY spelt word. | grammar | tomurrow | exaggerate | bureaucracy | 2 | tomurrow should be "tomorrow".
+eng.spelling :: Choose the correctly spelt word. | tyrunny | tyrany | tyrinny | tyranny | 4 | Correct spelling: tyranny
+eng.spelling :: Choose the INCORRECTLY spelt word. | millennium | noticeable | foreign | tyronny | 4 | tyronny should be "tyranny".
+eng.spelling :: Choose the correctly spelt word. | vacaum | vacum | vacuum | vaccuum | 3 | Correct spelling: vacuum
+eng.spelling :: Choose the INCORRECTLY spelt word. | vaccuum | necessary | accommodation | familiar | 1 | vaccuum should be "vacuum".
+eng.spelling :: Choose the correctly spelt word. | wiird | woird | weurd | weird | 4 | Correct spelling: weird
+eng.spelling :: Choose the INCORRECTLY spelt word. | conscious | accommodation | wiird | intelligence | 3 | wiird should be "weird".
+eng.spelling :: Choose the correctly spelt word. | witthhold | withhuld | withhold | withhild | 3 | Correct spelling: withhold
+eng.spelling :: Choose the INCORRECTLY spelt word. | immediately | withheld | committee | necessary | 2 | withheld should be "withhold".
+eng.spelling :: Choose the correctly spelt word. | entreprenaur | entreprenear | entreprenneur | entrepreneur | 4 | Correct spelling: entrepreneur
+eng.spelling :: Choose the INCORRECTLY spelt word. | tomorrow | miniature | entreprineur | receive | 3 | entreprineur should be "entrepreneur".
+eng.spelling :: Choose the correctly spelt word. | hierorchy | hiararchy | hierarchy | heirarchy | 3 | Correct spelling: hierarchy
+eng.spelling :: Choose the INCORRECTLY spelt word. | perseverance | huerarchy | occurrence | recommend | 2 | huerarchy should be "hierarchy".

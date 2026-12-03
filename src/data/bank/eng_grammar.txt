@@ -1,0 +1,265 @@
+# English grammar — written in our own words (CGSSB style)
+eng.noun :: Choose the collective noun: "A ____ of cattle was grazing in the field." | flock | herd | swarm | pack | 2 | Cattle come in a herd; sheep/birds in a flock, bees in a swarm, wolves in a pack.
+eng.noun :: Which word is an abstract noun? | Honesty | Honest | Honestly | Honour-bound | 1 | Honesty names a quality, so it is abstract.
+eng.noun :: The plural of "child" is — | childs | childes | children | childrens | 3 | Child → children (irregular plural).
+eng.noun :: The plural of "sheep" is — | sheeps | sheep | sheepes | sheepen | 2 | Sheep has the same form in singular and plural.
+eng.noun :: Choose the correct plural: "mother-in-law" | mother-in-laws | mothers-in-law | mothers-in-laws | mother-ins-law | 2 | In compound nouns the main word takes the plural: mothers-in-law.
+eng.noun :: Which noun is uncountable? | Chair | Furniture | Table | Bed | 2 | Furniture is uncountable; we say "a piece of furniture".
+eng.noun :: Find the error: "He gave me many informations about the exam." | He gave me | many informations | about | the exam | 2 | Information is uncountable: "much information".
+eng.noun :: Find the error: "The sceneries of Bastar are very beautiful." | The sceneries | of Bastar | are very | beautiful | 1 | Scenery is uncountable: "The scenery of Bastar is very beautiful."
+eng.noun :: The feminine of "lion" is — | lioness | lionet | she-lion | lionie | 1 | Lion → lioness.
+eng.noun :: The feminine of "nephew" is — | nephewess | niece | cousin | aunt | 2 | Nephew → niece.
+eng.noun :: The masculine of "duck" is — | drake | gander | cock | stag | 1 | Duck → drake; goose → gander.
+eng.noun :: "Raipur" is a — | common noun | proper noun | collective noun | material noun | 2 | Names of particular places are proper nouns.
+eng.noun :: "Gold" in "Gold is costly" is a — | collective noun | abstract noun | material noun | proper noun | 3 | Gold is a substance, so a material noun.
+eng.noun :: Choose the correct sentence. | The police has arrested the thief. | The police have arrested the thief. | The polices have arrested the thief. | The police is arrested the thief. | 2 | "Police" always takes a plural verb.
+eng.noun :: Choose the correct sentence. | Mathematics are my favourite subject. | Mathematics is my favourite subject. | Mathematic is my favourite subject. | Mathematics were my favourite subject. | 2 | Subject names ending in -ics take a singular verb.
+eng.noun :: Plural of "datum" is — | datums | data | datas | date | 2 | Datum → data (Latin plural).
+eng.noun :: Plural of "crisis" is — | crisises | crises | crisis | crisi | 2 | -is → -es: crisis → crises.
+eng.noun :: Plural of "ox" is — | oxes | oxen | oxs | oxi | 2 | Ox → oxen.
+eng.noun :: Choose the correct possessive: "The ____ room is on the first floor." (room of the girls) | girl's | girls' | girls's | girls | 2 | Plural ending in -s takes only an apostrophe: girls'.
+eng.noun :: Choose the correct option: "I bought a ____ ." | pair of shoe | pair of shoes | pairs of shoe | pair shoes | 2 | A pair of shoes.
+eng.noun :: Find the error: "She has bought two dozens eggs." | She has | bought | two dozens | eggs | 3 | After a number, dozen stays singular: two dozen eggs.
+eng.noun :: Which is a countable noun? | Water | Advice | Pencil | Luggage | 3 | Pencil can be counted; the others are uncountable.
+eng.noun :: "Childhood" is a — | common noun | abstract noun | collective noun | proper noun | 2 | Childhood names a state, so it is abstract.
+eng.noun :: Gerund is used as a noun. Pick the gerund: "Swimming is good exercise." | Swimming | is | good | exercise | 1 | Swimming (verb + ing) acts as the subject noun.
+eng.pronoun :: Fill in: "Neither of the boys has done ____ homework." | their | his | them | theirs | 2 | Neither is singular, so "his".
+eng.pronoun :: Fill in: "Each of the girls ____ a prize." | get | gets | are getting | have got | 2 | Each is singular → gets.
+eng.pronoun :: Choose the correct option: "It is ____ who called you." | me | I | myself | mine | 2 | After "It is" in formal English use the subject form: It is I.
+eng.pronoun :: Fill in: "Between you and ____, he is not honest." | I | me | myself | mine | 2 | After a preposition use the object form: between you and me.
+eng.pronoun :: Fill in: "He is taller than ____." | me | I | myself | mine | 2 | Comparison "than I (am)" uses the subject form.
+eng.pronoun :: Choose the reflexive pronoun: "She hurt ____ while cooking." | her | herself | hers | she | 2 | The action returns to the subject: herself.
+eng.pronoun :: Fill in: "This is the man ____ helped me." | whom | who | which | whose | 2 | Subject of "helped" → who.
+eng.pronoun :: Fill in: "This is the boy ____ father is a doctor." | who | whom | whose | which | 3 | Possession → whose.
+eng.pronoun :: Fill in: "The book ____ you gave me is useful." | who | whom | which | whose | 3 | For things use which (or that).
+eng.pronoun :: Fill in: "To ____ did you give the money?" | who | whom | whose | which | 2 | After a preposition → whom.
+eng.pronoun :: Choose the correct order: | You, he and I are friends. | I, you and he are friends. | He, you and I are friends. | I, he and you are friends. | 1 | For good things the order is 2nd, 3rd, 1st person (2-3-1).
+eng.pronoun :: Choose the correct option for admitting a fault: | You, he and I are to blame. | I, you and he are to blame. | He, I and you are to blame. | You, I and he are to blame. | 2 | When accepting blame, the first person comes first (1-2-3).
+eng.pronoun :: Fill in: "One should keep ____ promise." | his | one's | their | your | 2 | "One" is followed by one's.
+eng.pronoun :: Fill in: "Everybody must bring ____ own lunch." | their | his | our | your | 2 | Formal grammar: everybody is singular → his (or his or her).
+eng.pronoun :: Find the error: "Each of the students have a book." | Each of | the students | have | a book | 3 | Each is singular → has.
+eng.pronoun :: Find the error: "Let you and I go to the market." | Let | you and I | go to | the market | 2 | After "let" use the object form: you and me.
+eng.pronoun :: Fill in: "The two brothers love ____." | one another | each other | themselves | themself | 2 | Each other is used for two; one another for more than two.
+eng.pronoun :: "Who" in "Who is at the door?" is a — | relative pronoun | interrogative pronoun | demonstrative pronoun | reflexive pronoun | 2 | It asks a question.
+eng.pronoun :: "These" in "These are my books." is a — | demonstrative pronoun | possessive pronoun | relative pronoun | personal pronoun | 1 | It points out things.
+eng.pronoun :: Fill in: "The book is ____." | my | mine | me | myself | 2 | Possessive pronoun standing alone → mine.
+eng.pronoun :: Choose the correct sentence. | Whom do you think is the best player? | Who do you think is the best player? | Whose do you think is the best player? | Which do you think is the best player? | 2 | Who is the subject of "is".
+eng.pronoun :: Fill in: "It was ____ who broke the glass." | him | he | his | himself | 2 | It was he (subject form).
+eng.pronoun :: Fill in: "None of the mangoes ____ ripe." | is | are | was being | has been | 2 | With a plural countable noun "none of" usually takes a plural verb.
+eng.adjective :: Choose the correct form: "He is the ____ boy in the class." | tall | taller | tallest | most tall | 3 | Comparing more than two → superlative.
+eng.adjective :: Choose the correct form: "Raipur is ____ than Bhilai." | big | bigger | biggest | more big | 2 | Two places compared → comparative.
+eng.adjective :: Choose the correct option: "She is ____ than her sister." | more beautiful | beautifuller | most beautiful | beautifullest | 1 | Long adjectives use "more".
+eng.adjective :: Find the error: "This is the most best book I have read." | This is | the most best | book | I have read | 2 | Double superlative; say "the best".
+eng.adjective :: Find the error: "He is more cleverer than his brother." | He is | more cleverer | than | his brother | 2 | Double comparative; say "cleverer" or "more clever".
+eng.adjective :: Fill in: "I have ____ money left; I cannot buy it." | few | little | a few | many | 2 | Little (almost none) for uncountable money.
+eng.adjective :: Fill in: "There are ____ mistakes in your essay, so it is good." | few | little | a little | much | 1 | Few (almost none) with countable nouns.
+eng.adjective :: Fill in: "I have ____ friends here; we meet often." | a few | a little | little | much | 1 | A few = some (countable).
+eng.adjective :: Fill in: "He is senior ____ me." | than | to | from | of | 2 | Senior, junior, superior, inferior, prior take "to".
+eng.adjective :: Fill in: "This cloth is superior ____ that one." | than | to | from | over | 2 | Superior to.
+eng.adjective :: Fill in: "I prefer tea ____ coffee." | than | to | over than | from | 2 | Prefer … to.
+eng.adjective :: Which is the correct order? | a beautiful old wooden table | a wooden old beautiful table | an old beautiful wooden table | a beautiful wooden old table | 1 | Order: opinion – age – material (OSASCOMP).
+eng.adjective :: Fill in: "She is the ____ of the two sisters." | elder | eldest | older | oldest | 1 | Two members of a family → elder.
+eng.adjective :: Fill in: "He is ____ than I am." | elder | older | eldest | oldest | 2 | Elder is not followed by "than"; use older than.
+eng.adjective :: Fill in: "Give me the ____ news." | last | latest | later | latter | 2 | Latest = most recent.
+eng.adjective :: Fill in: "Of Ram and Shyam, the ____ is taller." | later | latter | latest | last | 2 | Latter = second of two mentioned.
+eng.adjective :: Fill in: "Rani is ____ intelligent girl." | a | an | the | no article | 2 | Intelligent starts with a vowel sound.
+eng.adjective :: The comparative of "good" is — | gooder | better | best | more good | 2 | Good – better – best.
+eng.adjective :: The superlative of "bad" is — | baddest | worse | worst | most bad | 3 | Bad – worse – worst.
+eng.adjective :: Which adjective is formed with a suffix? | careful | care | cared | caring-ly | 1 | care + ful → careful.
+eng.adjective :: Choose the correct sentence. | Each students was present. | Every student was present. | Every students were present. | Each of student was present. | 2 | Every + singular noun + singular verb.
+eng.adjective :: Fill in: "Mount Everest is higher than ____ peak in the world." | any | any other | all | every | 2 | Comparing within the same group needs "any other".
+eng.adjective :: In "a broken glass", "broken" is a — | verb | past participle used as adjective | noun | adverb | 2 | V3 forms can describe nouns.
+eng.adjective :: Fill in: "He has ____ knowledge of computers." | much | many | a few | few of | 1 | Knowledge is uncountable → much.
+eng.adverb :: Pick the adverb: "She sings sweetly." | She | sings | sweetly | none | 3 | Sweetly tells how she sings.
+eng.adverb :: Fill in: "He runs very ____." | fast | fastly | faster than | fasting | 1 | Fast is both adjective and adverb; "fastly" is wrong.
+eng.adverb :: Find the error: "She speaks English good." | She | speaks | English | good | 4 | A verb needs an adverb: well.
+eng.adverb :: Fill in: "I have ____ finished my work." | yet | already | still | ago | 2 | Already in a positive present perfect sentence.
+eng.adverb :: Fill in: "Have you finished your work ____?" | already | yet | still | since | 2 | Yet in questions and negatives.
+eng.adverb :: Fill in: "He came here two days ____." | before | ago | since | back | 2 | Ago with past simple, counting back from now.
+eng.adverb :: Fill in: "The tea is ____ hot to drink." | very | too | so | enough | 2 | Too + adjective + to (meaning not possible).
+eng.adverb :: Fill in: "He is old ____ to vote." | too | enough | very | so | 2 | Adjective + enough + to.
+eng.adverb :: Find the error: "Hardly he had reached when it rained." | Hardly he had | reached | when | it rained | 1 | After a negative adverb at the start, invert: Hardly had he reached…
+eng.adverb :: Choose the correct sentence. | No sooner did he reach than the train left. | No sooner he reached than the train left. | No sooner did he reach when the train left. | No sooner did he reached than the train left. | 1 | No sooner + inverted verb … than.
+eng.adverb :: Fill in: "He hardly ____ any mistakes." | make | makes | made not | doesn't make | 2 | Hardly is already negative; don't add "not".
+eng.adverb :: "Hardly" means — | with great effort | almost not | strongly | quickly | 2 | Hardly = scarcely, almost not.
+eng.adverb :: Pick the adverb of frequency: | always | quickly | here | very | 1 | Always tells how often.
+eng.adverb :: Place the adverb correctly: | He always is late. | He is always late. | Always he late is. | He is late always to. | 2 | Frequency adverb comes after "be" and before a main verb.
+eng.adverb :: Fill in: "She is ____ beautiful." | much | very | many | more | 2 | Very modifies a positive adjective.
+eng.adverb :: Fill in: "She is ____ better now." | very | much | many | most | 2 | Much modifies a comparative.
+eng.adverb :: Fill in: "I am ____ obliged to you." | very much | very | many | most | 1 | Past participles take "much/very much".
+eng.adverb :: The adverb in "He is sitting there" is — | He | is | sitting | there | 4 | There tells the place.
+eng.adverb :: Fill in: "He worked ____ to pass the exam." | hard | hardly | harder than | hardest | 1 | Hard = with effort; hardly = almost not.
+eng.adverb :: Fill in: "The train arrived ____ (= not on time)." | late | lately | latest | later of | 1 | Late = not on time; lately = recently.
+eng.verb :: Fill in: "He ____ to school every day." | go | goes | going | gone | 2 | Third person singular, present simple → goes.
+eng.verb :: The past participle (V3) of "write" is — | wrote | written | writed | writing | 2 | Write – wrote – written.
+eng.verb :: The past form (V2) of "begin" is — | begun | began | beginned | begins | 2 | Begin – began – begun.
+eng.verb :: The V3 of "go" is — | went | gone | goed | going | 2 | Go – went – gone.
+eng.verb :: Find the error: "She has wrote a letter." | She | has | wrote | a letter | 3 | After has/have use V3: written.
+eng.verb :: Choose the transitive verb: | She laughed. | He sleeps. | They bought a car. | Birds fly. | 3 | Bought has an object (a car).
+eng.verb :: Pick the auxiliary verb: "They are playing cricket." | They | are | playing | cricket | 2 | Are helps the main verb playing.
+eng.verb :: Fill in: "You ____ obey your parents." (duty) | should | might | could | would | 1 | Should expresses duty/advice.
+eng.verb :: Fill in: "____ I come in, sir?" (permission, polite) | Can | May | Shall | Must | 2 | May is used for polite permission.
+eng.verb :: Fill in: "If I were a bird, I ____ fly." | will | would | shall | can | 2 | Unreal condition → would.
+eng.verb :: Fill in: "He ____ be at home; his car is outside." (strong guess) | must | ought | shall | need | 1 | Must = logical certainty.
+eng.verb :: Fill in: "I am used to ____ early." | get up | getting up | got up | gets up | 2 | "Used to" (be used to) + gerund.
+eng.verb :: Fill in: "He used to ____ cricket in his childhood." | play | playing | played | plays | 1 | Used to + V1 for a past habit.
+eng.verb :: Fill in: "I look forward to ____ you." | meet | meeting | met | meets | 2 | Look forward to + V-ing.
+eng.verb :: Fill in: "He made me ____." | laugh | to laugh | laughing | laughed | 1 | Make + object + bare infinitive.
+eng.verb :: Fill in: "She let him ____ the car." | to drive | drive | driving | drove | 2 | Let + object + bare infinitive.
+eng.verb :: Fill in: "I want ____ a doctor." | become | to become | becoming | became | 2 | Want + to-infinitive.
+eng.verb :: Fill in: "He avoided ____ to me." | talk | to talk | talking | talked | 3 | Avoid + gerund.
+eng.verb :: The V3 of "lie" (to rest/recline) is — | lied | lain | laid | lay | 2 | Lie – lay – lain (rest); lie – lied – lied (tell a lie).
+eng.verb :: Fill in: "The hen has ____ an egg." | lain | laid | lay | lied | 2 | Lay (put) – laid – laid.
+eng.verb :: Fill in: "The sun ____ in the east." | rise | rises | rose | rising | 2 | Universal truth → present simple.
+eng.verb :: Fill in: "Neither he nor I ____ guilty." | is | am | are | be | 2 | With neither…nor the verb agrees with the nearer subject (I → am).
+eng.verb :: Fill in: "You need not ____ there." | to go | go | going | gone | 2 | Need not + bare infinitive.
+eng.verb :: Fill in: "It is time we ____ home." | go | went | gone | going | 2 | "It is time" + past form for present meaning.
+eng.verb :: Choose the correct sentence. | I am knowing him for years. | I have known him for years. | I know him since years. | I knew him for years now. | 2 | Know is a state verb; with "for" use present perfect.
+eng.verb :: Fill in: "The film was so ____ that I slept." | bored | boring | bore | bores | 2 | -ing describes the thing; -ed describes the feeling.
+eng.tense :: Fill in: "She ____ here since 2020." | lives | is living | has been living | lived | 3 | Since + point of time → present perfect continuous.
+eng.tense :: Fill in: "They ____ cricket for two hours." | are playing | have been playing | play | played since | 2 | Action started in the past and still going on, with "for".
+eng.tense :: Fill in: "When I reached the station, the train ____." | left | has left | had left | leaves | 3 | Earlier of two past actions → past perfect.
+eng.tense :: Fill in: "If it rains, we ____ at home." | stay | will stay | would stay | stayed | 2 | First conditional: if + present, will + V1.
+eng.tense :: Fill in: "I ____ him yesterday." | have met | met | meet | had met | 2 | Definite past time (yesterday) → past simple.
+eng.tense :: Find the error: "I have seen him yesterday." | I | have seen | him | yesterday | 2 | Yesterday needs past simple: I saw him.
+eng.tense :: Fill in: "Look! The baby ____." | sleeps | is sleeping | slept | has slept | 2 | Action happening now → present continuous.
+eng.tense :: Fill in: "By next year, I ____ my degree." | complete | will complete | will have completed | completed | 3 | "By + future time" → future perfect.
+eng.tense :: Fill in: "While I ____ , the phone rang." | read | was reading | am reading | had read | 2 | Longer past action interrupted → past continuous.
+eng.tense :: Fill in: "He ____ to Delhi last week." | goes | has gone | went | had gone | 3 | Last week → past simple.
+eng.tense :: Fill in: "Water ____ at 100 °C." | boil | boils | is boiling | boiled | 2 | Scientific fact → present simple.
+eng.tense :: Fill in: "I will call you when he ____." | will come | comes | came | coming | 2 | After when/if (time clause) use present for future.
+eng.tense :: Fill in: "She ____ the letter before I arrived." | wrote | had written | has written | writes | 2 | Completed before another past action → past perfect.
+eng.tense :: Identify the tense: "They will be travelling tomorrow." | future simple | future continuous | future perfect | present continuous | 2 | will be + V-ing.
+eng.tense :: Identify the tense: "He had been working for hours." | past perfect | past perfect continuous | past continuous | present perfect continuous | 2 | had been + V-ing.
+eng.tense :: Fill in: "It ____ since morning." | is raining | rains | has been raining | rained | 3 | Since morning (still continuing) → present perfect continuous.
+eng.tense :: Find the error: "He did not went to school." | He | did not | went | to school | 3 | After did use V1: go.
+eng.tense :: Fill in: "Mohan ____ his breakfast before he went out." | has had | had had | have | was having | 2 | Earlier past action → had had.
+eng.tense :: Fill in: "The match ____ at 4 p.m. tomorrow (timetable)." | starts | started | has started | had started | 1 | Fixed timetable in future → present simple.
+eng.tense :: Fill in: "He ____ in this office for ten years now." | works | is working | has been working | worked | 3 | Ten years up to now → present perfect continuous.
+eng.tense :: Fill in: "Did you ____ the news?" | heard | hear | hearing | hears | 2 | Did + V1.
+eng.tense :: Which sentence is in present perfect? | He wrote a book. | He has written a book. | He is writing a book. | He had written a book. | 2 | has/have + V3.
+eng.tense :: Fill in: "If I had worked hard, I ____ passed." | will have | would have | would | had | 2 | Third conditional: had + V3 … would have + V3.
+eng.tense :: Fill in: "We ____ dinner when the guests arrived." | have | were having | are having | have had | 2 | Ongoing past action when another happened.
+eng.voice :: Change into passive: "Ram writes a letter." | A letter is written by Ram. | A letter was written by Ram. | A letter is being written by Ram. | A letter has written by Ram. | 1 | Present simple → is/am/are + V3.
+eng.voice :: Change into passive: "She is cooking food." | Food is cooked by her. | Food is being cooked by her. | Food was being cooked by her. | Food has been cooked by her. | 2 | Present continuous → is being + V3.
+eng.voice :: Change into passive: "They have completed the work." | The work has been completed by them. | The work had been completed by them. | The work was completed by them. | The work is completed by them. | 1 | Present perfect → has/have been + V3.
+eng.voice :: Change into passive: "He killed a snake." | A snake is killed by him. | A snake was killed by him. | A snake had killed by him. | A snake was being killed by him. | 2 | Past simple → was/were + V3.
+eng.voice :: Change into passive: "I will help you." | You will help by me. | You will be helped by me. | You would be helped by me. | You are helped by me. | 2 | Future simple → will be + V3.
+eng.voice :: Change into passive: "Who wrote this book?" | By whom was this book written? | Who was this book written? | By whom this book was written? | By whom is this book written? | 1 | Who → By whom + was + subject + V3.
+eng.voice :: Change into passive: "Open the door." | The door is opened. | Let the door be opened. | The door should open. | Let open the door. | 2 | Imperative → Let + object + be + V3.
+eng.voice :: Change into passive: "Did he write the letter?" | Was the letter written by him? | Is the letter written by him? | Did the letter write by him? | Was the letter wrote by him? | 1 | Did + V1 → was/were + V3.
+eng.voice :: Change into passive: "They were playing football." | Football was played by them. | Football was being played by them. | Football had been played by them. | Football is being played by them. | 2 | Past continuous → was/were being + V3.
+eng.voice :: Change into passive: "You must obey the rules." | The rules must obey by you. | The rules must be obeyed by you. | The rules must have obeyed by you. | The rules are obeyed by you. | 2 | Modal + be + V3.
+eng.voice :: Change into active: "The thief was caught by the police." | The police catches the thief. | The police caught the thief. | The police had caught the thief. | The police were catching the thief. | 2 | was + V3 → past simple active.
+eng.voice :: Change into passive: "Everyone loves him." | He is loved by everyone. | He was loved by everyone. | He is being loved by everyone. | He loves everyone. | 1 | Present simple → is + V3.
+eng.voice :: Change into passive: "People speak English all over the world." | English is spoken all over the world. | English was spoken all over the world. | English speaks all over the world. | English has spoken all over the world. | 1 | Vague subjects (people, someone) are usually dropped.
+eng.voice :: Change into passive: "I know him." | He is known by me. | He is known to me. | He was known to me. | He has known to me. | 2 | Know takes "to" in the passive.
+eng.voice :: Change into passive: "The news surprised me." | I was surprised at the news. | I am surprised by news. | The news was surprised to me. | I was surprised with the news. | 1 | Surprise takes "at" in the passive.
+eng.voice :: Change into passive: "The jug contains milk." | Milk is contained in the jug. | Milk is contained by the jug. | Milk contained the jug. | Milk was contained in jug. | 1 | Contain takes "in".
+eng.voice :: Change into passive: "She will have finished the work." | The work will be finished by her. | The work will have been finished by her. | The work would have finished by her. | The work has been finished by her. | 2 | Future perfect → will have been + V3.
+eng.voice :: Change into passive: "Why did you beat him?" | Why was he beaten by you? | Why he was beaten by you? | Why is he beaten by you? | Why was he beat by you? | 1 | Wh-word + was + object + V3.
+eng.voice :: Which tense has no passive form commonly used? | Present simple | Present perfect continuous | Past simple | Future simple | 2 | Perfect continuous tenses are not normally used in the passive.
+eng.voice :: Change into passive: "Please help me." | Please be helped me. | You are requested to help me. | Let me be helped. | I should be helped please. | 2 | Requests with "please" → You are requested to…
+eng.voice :: Change into passive: "Somebody has stolen my bag." | My bag has been stolen. | My bag had been stolen by somebody. | My bag was stolen. | My bag is stolen by somebody. | 1 | Drop "by somebody"; present perfect → has been + V3.
+eng.narration :: Change into indirect speech: He said, "I am ill." | He said that I was ill. | He said that he was ill. | He said that he is ill. | He told that he was ill. | 2 | Past reporting verb → present becomes past; I → he.
+eng.narration :: Change into indirect speech: She said to me, "I will help you." | She told me that she would help me. | She said me that she will help me. | She told me that I would help her. | She told to me that she would help you. | 1 | said to → told; will → would; pronouns change.
+eng.narration :: Change into indirect speech: He said, "I have finished my work." | He said that he has finished his work. | He said that he had finished his work. | He said that I had finished my work. | He said he finished his work. | 2 | Present perfect → past perfect.
+eng.narration :: Change into indirect speech: He said to me, "Where do you live?" | He asked me where did I live. | He asked me where I lived. | He told me where I lived. | He asked me where do I live. | 2 | Wh-questions: asked + wh-word + statement order; present → past.
+eng.narration :: Change into indirect speech: She said to him, "Are you ready?" | She asked him if he was ready. | She asked him that he was ready. | She told him are you ready. | She asked him was he ready. | 1 | Yes/no questions → asked + if/whether.
+eng.narration :: Change into indirect speech: The teacher said, "The earth moves round the sun." | The teacher said that the earth moved round the sun. | The teacher said that the earth moves round the sun. | The teacher told the earth moves round the sun. | The teacher said that the earth had moved round the sun. | 2 | Universal truths do not change tense.
+eng.narration :: Change into indirect speech: He said to me, "Shut the door." | He told me to shut the door. | He ordered me that shut the door. | He said me to shut the door. | He told me that shut the door. | 1 | Commands → told/ordered + to-infinitive.
+eng.narration :: Change into indirect speech: He said to me, "Please lend me your pen." | He requested me to lend him my pen. | He told me please lend him my pen. | He requested me to lend me your pen. | He asked me that I lend him my pen. | 1 | Request → requested + to-infinitive; pronouns change.
+eng.narration :: Change into indirect speech: She said, "What a beautiful scene!" | She exclaimed that it was a very beautiful scene. | She said what a beautiful scene it is. | She exclaimed what a beautiful scene. | She told that it is a beautiful scene. | 1 | Exclamation → exclaimed that + statement.
+eng.narration :: In indirect speech "now" changes to — | then | there | that time ago | soon | 1 | now → then.
+eng.narration :: In indirect speech "yesterday" changes to — | the day before / the previous day | the next day | that day | tomorrow | 1 | yesterday → the previous day.
+eng.narration :: In indirect speech "tomorrow" changes to — | the previous day | the next day / the following day | that day | today | 2 | tomorrow → the next day.
+eng.narration :: In indirect speech "here" changes to — | there | then | that | hence | 1 | here → there.
+eng.narration :: In indirect speech "this" changes to — | these | that | those | it | 2 | this → that; these → those.
+eng.narration :: Change into indirect speech: He said, "I can swim." | He said that he can swim. | He said that he could swim. | He said that I could swim. | He told he could swim. | 2 | can → could.
+eng.narration :: Change into indirect speech: He said to me, "Don't go there." | He told me not to go there. | He told me don't go there. | He said me not go there. | He forbade me not to go there. | 1 | Negative command → told … not to.
+eng.narration :: Change into indirect speech: Ram said, "Let us go for a walk." | Ram proposed that they should go for a walk. | Ram said let us go for a walk. | Ram proposed to let them go for a walk. | Ram told that we should go for a walk. | 1 | "Let us" (suggestion) → proposed/suggested that … should.
+eng.narration :: Change into indirect speech: She said, "I was reading a book." | She said that she had been reading a book. | She said that she was reading a book. | She said she has been reading a book. | She told she had read a book. | 1 | Past continuous → past perfect continuous.
+eng.narration :: Change into direct speech: He told me that he was busy. | He said to me, "I am busy." | He said to me, "He is busy." | He said, "You are busy." | He told me, "I was busy." | 1 | Reverse the changes: was → am, he → I.
+eng.narration :: Change into indirect speech: He said, "Alas! I am ruined." | He exclaimed with sorrow that he was ruined. | He said alas that he was ruined. | He exclaimed with joy that he was ruined. | He told that alas he is ruined. | 1 | Alas → exclaimed with sorrow.
+eng.narration :: Change into indirect speech: The boy said, "May I come in, sir?" | The boy respectfully asked his teacher if he might come in. | The boy said sir may I come in. | The boy asked sir that may he come in. | The boy requested if may he come in. | 1 | Sir → respectfully; may → might; question → if.
+eng.preposition :: Fill in: "He has been ill ____ Monday." | for | since | from | by | 2 | Since + point of time.
+eng.preposition :: Fill in: "He has been ill ____ three days." | since | for | from | during | 2 | For + period of time.
+eng.preposition :: Fill in: "The book is ____ the table." | in | on | at | into | 2 | On = touching a surface.
+eng.preposition :: Fill in: "She jumped ____ the river." | in | into | on | at | 2 | Into shows movement inside.
+eng.preposition :: Fill in: "I will meet you ____ 5 o'clock." | in | on | at | by | 3 | At + exact time.
+eng.preposition :: Fill in: "He was born ____ 15 August." | in | on | at | by | 2 | On + date/day.
+eng.preposition :: Fill in: "We go to school ____ bus." | in | on | by | with | 3 | By + means of transport (general).
+eng.preposition :: Fill in: "He cut the apple ____ a knife." | by | with | from | of | 2 | With + instrument.
+eng.preposition :: Fill in: "Divide the sweets ____ the two boys." | among | between | in | with | 2 | Between for two; among for more than two.
+eng.preposition :: Fill in: "Divide the sweets ____ the five boys." | between | among | in | within | 2 | Among for more than two.
+eng.preposition :: Fill in: "He is good ____ mathematics." | in | at | on | for | 2 | Good at.
+eng.preposition :: Fill in: "She is afraid ____ dogs." | from | of | with | by | 2 | Afraid of.
+eng.preposition :: Fill in: "He died ____ cholera." | from | of | with | by | 2 | Die of a disease; die from a wound/cause.
+eng.preposition :: Fill in: "I am fond ____ music." | for | of | with | at | 2 | Fond of.
+eng.preposition :: Fill in: "He is angry ____ me." | at | with | on | to | 2 | Angry with a person; angry at a thing.
+eng.preposition :: Fill in: "She insisted ____ going alone." | for | on | at | to | 2 | Insist on.
+eng.preposition :: Fill in: "He is married ____ a doctor." | with | to | by | for | 2 | Married to.
+eng.preposition :: Fill in: "This is different ____ that." | than | from | to | with | 2 | Different from.
+eng.preposition :: Fill in: "He is accused ____ theft." | for | of | with | in | 2 | Accused of.
+eng.preposition :: Fill in: "We arrived ____ Raipur in the morning." | at | in | to | on | 2 | Arrive in a city/country; arrive at a small place/building.
+eng.preposition :: Fill in: "The cat is hiding ____ the bed." | under | over | on | above | 1 | Under = below and covered by.
+eng.preposition :: Fill in: "She is sitting ____ me." (next to) | beside | besides | behind of | by side | 1 | Beside = next to; besides = in addition to.
+eng.preposition :: Fill in: "I will finish the work ____ evening." | till | by | until to | in by | 2 | By = not later than.
+eng.preposition :: Fill in: "He walked ____ the road." | across | through | over to | into | 1 | Across = from one side to the other of a surface.
+eng.preposition :: Fill in: "The train passed ____ the tunnel." | across | through | over | into | 2 | Through = inside from one end to the other.
+eng.preposition :: Fill in: "He is junior ____ me." | than | to | from | of | 2 | Junior to.
+eng.conjunction :: Fill in: "He is poor ____ honest." | and | but | so | or | 2 | Contrast → but.
+eng.conjunction :: Fill in: "Work hard ____ you will fail." | and | or | but | so | 2 | Or = otherwise.
+eng.conjunction :: Fill in: "____ he is rich, he is not happy." | Because | Although | Unless | Since | 2 | Contrast in one sentence → although.
+eng.conjunction :: Fill in: "You will not pass ____ you work hard." | if | unless | because | although | 2 | Unless = if not.
+eng.conjunction :: Find the error: "Unless you do not work hard, you will fail." | Unless | you do not | work hard | you will fail | 2 | Unless is already negative; drop "not".
+eng.conjunction :: Fill in: "Although he worked hard, ____ he failed." | but | yet / (nothing) | so | and | 2 | Although is not followed by "but"; "yet" may be used or nothing.
+eng.conjunction :: Fill in: "Wait here ____ I return." | till | unless | since | as if | 1 | Till/until = up to the time.
+eng.conjunction :: Fill in: "Not only he ____ his brother was present." | and | but also | but | also | 2 | Not only … but also.
+eng.conjunction :: Fill in: "Either you ____ your friend has done it." | nor | or | and | but | 2 | Either … or.
+eng.conjunction :: Fill in: "Neither Ram ____ Shyam came." | or | nor | and | but | 2 | Neither … nor.
+eng.conjunction :: Fill in: "No sooner had he left ____ it began to rain." | when | than | then | that | 2 | No sooner … than.
+eng.conjunction :: Fill in: "Hardly had he arrived ____ the bell rang." | than | when | then | so | 2 | Hardly/Scarcely … when.
+eng.conjunction :: Fill in: "He ran fast ____ he might catch the bus." | so that | such that | as | than | 1 | Purpose → so that.
+eng.conjunction :: Fill in: "He is so weak ____ he cannot walk." | that | than | as | so | 1 | So … that (result).
+eng.conjunction :: Fill in: "Take an umbrella ____ it rains." | lest | in case | unless | until | 2 | In case = as a precaution.
+eng.conjunction :: Fill in: "Walk carefully ____ you should fall." | unless | lest | so that | until | 2 | Lest … should (for fear that).
+eng.conjunction :: Fill in: "I don't know ____ he will come or not." | if | whether | that | weather | 2 | Whether … or not.
+eng.conjunction :: Fill in: "He speaks ____ he were a king." | as if | as | like | so | 1 | As if (unreal comparison) + were.
+eng.conjunction :: "Both … and" is an example of — | subordinating conjunction | correlative conjunction | preposition | adverb | 2 | Pairs like both…and, either…or are correlative.
+eng.conjunction :: Pick the subordinating conjunction: | and | but | because | or | 3 | Because begins a dependent clause.
+eng.conjunction :: Fill in: "Ram is taller ____ Shyam." | then | than | that | as | 2 | Comparison → than (not then).
+eng.conjunction :: Fill in: "____ it was raining, we stayed at home." | Although | As | Unless | Lest | 2 | As/since = because.
+eng.articles :: Fill in: "He is ____ honest man." | a | an | the | no article | 2 | Honest begins with a vowel sound (h is silent).
+eng.articles :: Fill in: "She is ____ European." | a | an | the | no article | 1 | European begins with a "yu" sound.
+eng.articles :: Fill in: "He is ____ M.L.A." | a | an | the | no article | 2 | M is read "em", a vowel sound.
+eng.articles :: Fill in: "____ Ganga is a holy river." | A | An | The | No article | 3 | Rivers take "the".
+eng.articles :: Fill in: "____ sun rises in the east." | A | An | The | No article | 3 | Unique objects take "the".
+eng.articles :: Fill in: "He goes to ____ school daily (to study)." | a | the | an | no article | 4 | Places used for their main purpose: go to school.
+eng.articles :: Fill in: "She plays ____ piano well." | a | the | an | no article | 2 | Musical instruments take "the".
+eng.articles :: Fill in: "We play ____ cricket." | a | the | an | no article | 4 | Games take no article.
+eng.articles :: Fill in: "Kalidas is ____ Shakespeare of India." | a | the | an | no article | 2 | Proper noun used as a common noun (comparison) takes "the".
+eng.articles :: Fill in: "____ rich should help ____ poor." | The, the | A, a | The, a | No article, the | 1 | The + adjective = a class of people.
+eng.articles :: Fill in: "It was ____ unique experience." | a | an | the | no article | 1 | Unique begins with a "yu" sound.
+eng.articles :: Fill in: "I waited for ____ hour." | a | an | the | no article | 2 | Hour: h is silent.
+eng.articles :: Fill in: "He is ____ one-eyed man." | a | an | the | no article | 1 | One begins with a "w" sound.
+eng.articles :: Fill in: "Delhi is on ____ Yamuna." | a | the | an | no article | 2 | Rivers take "the".
+eng.articles :: Fill in: "____ Mount Everest is the highest peak." | A | The | An | No article | 4 | Single mountain names take no article (ranges take "the").
+eng.articles :: Fill in: "He is ____ best student in the class." | a | an | the | no article | 3 | Superlatives take "the".
+eng.grammar :: Fill in: "The quality of the mangoes ____ good." | are | is | were | have been | 2 | Subject is "quality" (singular).
+eng.grammar :: Fill in: "Bread and butter ____ my breakfast." | are | is | were | have | 2 | Two nouns forming one idea take a singular verb.
+eng.grammar :: Fill in: "The teacher and poet ____ present." | are | is | were | have been | 2 | One person (one article) → singular.
+eng.grammar :: Fill in: "The teacher and the poet ____ present." | is | are | was | has | 2 | Two persons (article repeated) → plural.
+eng.grammar :: Fill in: "Either Ram or his friends ____ responsible." | is | are | was | has been | 2 | Verb agrees with the nearer subject (friends).
+eng.grammar :: Fill in: "One of my friends ____ a doctor." | are | is | were | have been | 2 | One of + plural noun → singular verb.
+eng.grammar :: Fill in: "The number of students ____ increasing." | are | is | were | have been | 2 | The number (singular) → is.
+eng.grammar :: Fill in: "A number of students ____ absent today." | is | are | was | has been | 2 | A number of = many → plural.
+eng.grammar :: Fill in: "Ten kilometres ____ a long distance." | are | is | were | have | 2 | A total amount/distance is treated as singular.
+eng.grammar :: Fill in: "The jury ____ divided in their opinions." | is | are | was | has | 2 | Members acting separately → plural.
+eng.grammar :: Fill in: "He, along with his friends, ____ coming." | are | is | were | have been | 2 | "Along with" does not change the subject (He).
+eng.grammar :: Fill in: "Many a man ____ tried this." | have | has | are | were | 2 | Many a + singular noun + singular verb.
+eng.grammar :: Fill in: "The news ____ true." | are | is | were | have been | 2 | News is singular.
+eng.grammar :: Fill in: "My scissors ____ blunt." | is | are | was | has been | 2 | Scissors, trousers, spectacles are plural.
+eng.grammar :: Fill in: "Neither of the answers ____ correct." | are | is | were | have been | 2 | Neither of → singular verb.
+eng.grammar :: Fill in: "Physics ____ an interesting subject." | are | is | were | have been | 2 | Subjects ending in -ics are singular.
+eng.tense :: Fill in: "I ____ my homework; now I can play." | finish | have finished | had finished | finishing | 2 | A finished action with a result now → present perfect.
