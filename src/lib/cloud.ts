@@ -27,7 +27,9 @@ export interface SeriesTest {
   /** optional: how many questions to take from each source (keys = items of sources). When set, count = sum. */
   quota?: Record<string, number>
 }
-export interface Settings { mockMinsPerQ?: number; mockNegOn?: boolean; mockNeg?: number; chapterMinsPerQ?: number }
+export interface Settings { mockMinsPerQ?: number; mockNegOn?: boolean; mockNeg?: number; chapterMinsPerQ?: number
+  /** true = a student can stay logged in on only one device; a new login logs the old device out */
+  oneDevice?: boolean }
 export interface Content { notice?: string; questions?: Q[]; notes?: { id: string; c: string; t: string; pts: string[] }[]; examDate?: string; examName?: string
   tests?: SeriesTest[]; edits?: Record<string, Q>; hidden?: string[]; settings?: Settings }
 export interface AttemptRow { id?: number; user_id: string; test_id: string; name: string; marks: number; max_marks: number; correct: number; wrong: number; skipped: number; secs: number; created_at?: string }
@@ -115,9 +117,9 @@ async function enter(userId: string) {
   if (error || !me) {
     const cached = readCache(userId)
     if (cached) { set({ status: 'in', me: { id: userId, username: '', full_name: 'Student', role: 'student', batch: '', phone: '', active: true }, prog: norm(cached.p), sync: 'offline' }); return }
-    await sb.auth.signOut(); set({ status: 'out', me: null, error: friendlyError(error ?? 'Account not found') }); return
+    await sb.auth.signOut({ scope: 'local' }); set({ status: 'out', me: null, error: friendlyError(error ?? 'Account not found') }); return
   }
-  if (!me.active) { await sb.auth.signOut(); set({ status: 'out', me: null, error: 'यह अकाउंट बंद है — Karan से संपर्क करें।' }); return }
+  if (!me.active) { await sb.auth.signOut({ scope: 'local' }); set({ status: 'out', me: null, error: 'यह अकाउंट बंद है — Karan से संपर्क करें।' }); return }
   const { data: row } = await sb.from('ts_state').select('state').eq('user_id', userId).maybeSingle()
   const cached = readCache(userId)
   const prog = cached?.dirty ? norm(cached.p) : norm(row?.state as Progress)
@@ -125,25 +127,68 @@ async function enter(userId: string) {
   set({ status: 'in', me: me as Me, prog, error: '', sync: 'saved' })
   pullContent()
   if (cached?.dirty || !row) push()
+  startDeviceWatch()
 }
 export async function login(username: string, password: string) {
   const { data, error } = await sb.auth.signInWithPassword({ email: emailOf(username), password })
   if (error) throw new Error(friendlyError(error))
+  await sb.rpc('ts_claim_device', { p_ua: navigator.userAgent }).then(() => {}, () => {})
   await enter(data.user.id)
 }
-export async function logout() {
+export async function logout(reason = '') {
   const me = st.me
-  if (me) { await flush(); if (st.prog !== lastPushed) await push() }
-  await sb.auth.signOut().catch(() => {})
+  stopDeviceWatch()
+  if (me) { try { await flush(); if (st.prog !== lastPushed) await push() } catch { /* offline: progress stays in the local cache */ } }
+  // 'local' = only this browser; the student's other devices and Typing by Karan stay logged in
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {})
   if (me) { try { localStorage.removeItem(cacheKey(me.id)) } catch { /* ignore */ } }
   lastPushed = null
-  set({ status: 'out', me: null, prog: emptyProgress(), content: {}, sync: 'idle' })
+  set({ status: 'out', me: null, prog: emptyProgress(), content: {}, sync: 'idle', error: reason })
 }
 export async function initCloud() {
   const { data } = await sb.auth.getSession()
   if (data.session) await enter(data.session.user.id)
   else set({ status: 'out' })
   addEventListener('focus', () => { if (st.status === 'in') pullContent() })
+}
+
+// ---------------------------------------------------------------- devices (one-device rule)
+let watch: ReturnType<typeof setInterval> | undefined
+const onVisible = () => { if (document.visibilityState === 'visible') deviceCheck() }
+async function deviceCheck() {
+  if (st.status !== 'in') return
+  const { data, error } = await sb.rpc('ts_device_check', { p_ua: navigator.userAgent })
+  if (error || data === 'ok' || st.status !== 'in') return
+  await logout(data === 'other'
+    ? 'आपका अकाउंट किसी दूसरे डिवाइस पर लॉग इन हुआ है, इसलिए यहाँ से लॉग आउट कर दिया गया। (Logged in on another device.)'
+    : 'आपको इस डिवाइस से लॉग आउट कर दिया गया है। फिर से लॉग इन करें। (You were logged out.)')
+}
+function startDeviceWatch() {
+  stopDeviceWatch()
+  deviceCheck()
+  watch = setInterval(deviceCheck, 60_000)
+  document.addEventListener('visibilitychange', onVisible)
+}
+function stopDeviceWatch() {
+  if (watch) clearInterval(watch)
+  watch = undefined
+  document.removeEventListener('visibilitychange', onVisible)
+}
+export interface DeviceRow { user_id: string; session_id: string; ua: string | null; ip: string | null; created_at: string; last_seen: string; active: boolean }
+export async function adminDevices(): Promise<DeviceRow[]> {
+  const { data, error } = await sb.rpc('ts_admin_devices')
+  if (error) throw new Error(friendlyError(error))
+  return (data ?? []) as DeviceRow[]
+}
+/** keep = session to leave logged in (others are logged out); no keep = log out everywhere on this site */
+export const adminLogoutDevices = (user: string, keep?: string) => rpc('ts_admin_logout', { p_user: user, p_keep: keep ?? null })
+/** "Chrome · Android phone" from a browser user-agent string */
+export function deviceName(ua?: string | null): string {
+  if (!ua) return 'Unknown device'
+  const b = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser'
+  const o = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? (/Mobile/.test(ua) ? 'Android phone' : 'Android tablet') : /Windows/.test(ua) ? 'Windows PC' : /Mac OS X/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux PC' : 'device'
+  const m = /Android [\d.]+; ([^;)]+?)(?: Build|\))/.exec(ua)
+  return `${b} · ${o}${m && !/^(K|wv|Mobile)$/.test(m[1].trim()) ? ' (' + m[1].trim() + ')' : ''}`
 }
 
 // ---------------------------------------------------------------- admin

@@ -190,3 +190,7 @@ html[data-theme='dark'] .cbt-tabs { background: #16213a; }
 @media (max-width:560px){.quota-row{grid-template-columns:1fr 90px}.quota-row .muted{display:none}}
 
 .cbt-qtext,.qtext,.qrow-main>b,.review>div:first-child{white-space:pre-line}
+/* admin: devices */
+.dev-list{display:flex;flex-direction:column;gap:10px}
+.dev-card{display:flex;flex-direction:column;gap:8px}
+.dev-card.warn{border-color:#f0b4a8;box-shadow:inset 3px 0 0 #d9534f}

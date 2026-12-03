@@ -5,6 +5,7 @@ import { PATTERNS } from './data/patterns'
 import { pyqList, pyqGet, pyqSave, pyqDelete, pyqUploadPdf, pyqPdfUrl, attemptsFor as attemptsOf, type Pyq, type PyqQ } from './lib/cloud'
 import { parseQuestions, parseKey } from './lib/parse'
 import { adminCreate, adminList, adminResetProgress, adminSetActive, adminSetPassword, saveContent, useCloud, attemptsFor, deleteAttempts, type StudentRow, type SeriesTest, type AttemptRow } from './lib/cloud'
+import { adminDevices, adminLogoutDevices, deviceName, getCloud, type DeviceRow } from './lib/cloud'
 import { allQuestions, poolFor, testWindow, testSize } from './lib/engine'
 import { Icon, PageHead, Section } from './components/ui'
 
@@ -12,13 +13,13 @@ const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString('en-IN', { 
 const fmtDT = (d?: string) => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'
 const L = 'ABCD'
 type Flash = (m: string) => void
-type Tab = 'students' | 'series' | 'pyq' | 'questions' | 'settings'
+type Tab = 'students' | 'devices' | 'series' | 'pyq' | 'questions' | 'settings'
 
 export function Admin() {
   const [msg, setMsg] = useState(''), [err, setErr] = useState('')
   const [tab, setTab] = useState<Tab>('series')
   const flash: Flash = m => { setMsg(m); setErr(''); setTimeout(() => setMsg(''), 6000) }
-  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['pyq', 'PYQ papers', 'passage'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['settings', 'Settings, notice & notes', 'rules']]
+  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['pyq', 'PYQ papers', 'passage'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['devices', 'Devices', 'laptop'], ['settings', 'Settings, notice & notes', 'rules']]
   return (
     <div className="page">
       <PageHead title="Admin panel" sub="Build test series, manage every question, set timing and negative marking, and follow your students." icon="admin" />
@@ -29,6 +30,7 @@ export function Admin() {
       {tab === 'pyq' && <PyqAdmin flash={flash} setErr={setErr} />}
       {tab === 'questions' && <QuestionAdmin flash={flash} setErr={setErr} />}
       {tab === 'students' && <StudentsAdmin flash={flash} setErr={setErr} />}
+      {tab === 'devices' && <DevicesAdmin flash={flash} setErr={setErr} />}
       {tab === 'settings' && <SettingsAdmin flash={flash} setErr={setErr} />}
     </div>
   )
@@ -258,6 +260,61 @@ function StudentsAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) =>
         </tbody></table></div>}
     </Section>
     <CreateStudent onDone={m => { flash(m); load() }} />
+  </>
+}
+const ago = (d: string) => { const m = Math.round((Date.now() - new Date(d).getTime()) / 60000); return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago` }
+function DevicesAdmin({ flash, setErr }: { flash: Flash; setErr: (e: string) => void }) {
+  const { content, me } = useCloud()
+  const [rows, setRows] = useState<DeviceRow[] | null>(null)
+  const [people, setPeople] = useState<StudentRow[]>([])
+  const [busy, setBusy] = useState('')
+  const [onlyMulti, setOnlyMulti] = useState(true)
+  const one = !!content.settings?.oneDevice
+  const load = () => Promise.all([adminDevices(), adminList()]).then(([d, p]) => { setRows(d); setPeople(p) }).catch(e => setErr(e.message))
+  useEffect(() => { load() }, []) // eslint-disable-line
+  const byUser = useMemo(() => {
+    const m = new Map<string, DeviceRow[]>()
+    for (const r of rows ?? []) m.set(r.user_id, [...(m.get(r.user_id) ?? []), r])
+    return [...m.entries()].map(([id, ds]) => ({ id, ds, p: people.find(x => x.id === id) }))
+      .filter(x => x.p?.role !== 'admin')
+      .sort((a, b) => b.ds.length - a.ds.length || (a.p?.full_name ?? '').localeCompare(b.p?.full_name ?? ''))
+  }, [rows, people])
+  const multi = byUser.filter(x => x.ds.length > 1)
+  const shown = onlyMulti ? multi : byUser
+  const setOne = async (v: boolean) => {
+    try { await saveContent({ settings: { ...(getCloud().content.settings ?? {}), oneDevice: v } }); flash(v ? 'One-device rule is ON — a new login logs the student out of the old device.' : 'One-device rule is OFF') } catch (e) { setErr((e as Error).message) }
+  }
+  const out = async (uid: string, keep: string | undefined, label: string) => {
+    setBusy(uid)
+    try { const n = await adminLogoutDevices(uid, keep); flash(`${label}: ${n} device${n === 1 ? '' : 's'} logged out`); await load() } catch (e) { setErr((e as Error).message) } finally { setBusy('') }
+  }
+  return <>
+    <div className="kpi-row">
+      <div className="kpi kpi-blue"><div className="kpi-top"><span className="kpi-label">Students logged in</span><span className="kpi-ic"><Icon name="users" size={15} /></span></div><div className="kpi-val">{rows ? byUser.length : '—'}</div><div className="kpi-sub">used the site in the last 30 days</div></div>
+      <div className="kpi kpi-red"><div className="kpi-top"><span className="kpi-label">On 2+ devices</span><span className="kpi-ic"><Icon name="laptop" size={15} /></span></div><div className="kpi-val">{rows ? multi.length : '—'}</div><div className="kpi-sub">possible account sharing</div></div>
+    </div>
+    <Section title="One device per student" icon="key">
+      <div className="panel">
+        <label className="toggle-row"><span className="tr-text"><b>Allow only one device per student</b><span>When a student logs in on a new phone or computer, the old one is logged out within a minute (it shows a message). Only this website — Typing by Karan logins are not touched. Admins are never limited.</span></span><input type="checkbox" className="switch" checked={one} onChange={e => setOne(e.target.checked)} /></label>
+      </div>
+    </Section>
+    <Section title="Logged-in devices" icon="laptop" right={<div className="row gap"><label className="row gap small"><input type="checkbox" checked={onlyMulti} onChange={e => setOnlyMulti(e.target.checked)} /> Only 2+ devices</label><button className="btn sm" onClick={load}><Icon name="sync" size={12} /> Refresh</button></div>}>
+      {!rows ? <div className="empty">Loading…</div> : !shown.length ? <div className="empty">{onlyMulti ? 'No student is logged in on more than one device.' : 'No student has logged in yet.'}</div> :
+        <div className="dev-list">{shown.map(({ id, ds, p }) => <div key={id} className={`panel dev-card ${ds.length > 1 ? 'warn' : ''}`}>
+          <div className="row gap wrap" style={{ justifyContent: 'space-between' }}>
+            <div><b>{p?.full_name ?? 'Unknown'}</b> <span className="muted small">{p?.username}</span>{p?.batch && <span className="tag">{p.batch}</span>} {ds.length > 1 && <span className="tag bad">{ds.length} devices</span>}</div>
+            <div className="row gap wrap">
+              {ds.length > 1 && <button className="btn sm" disabled={busy === id} onClick={() => out(id, ds[0].session_id, p?.username ?? 'Student')}><Icon name="logout" size={12} /> Keep latest, log out others</button>}
+              <button className="btn sm danger" disabled={busy === id || id === me?.id} onClick={() => { if (confirm(`Log ${p?.full_name ?? 'this student'} out of every device on this site?`)) out(id, undefined, p?.username ?? 'Student') }}><Icon name="logout" size={12} /> Log out all</button>
+            </div>
+          </div>
+          <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>Device</th><th>IP address</th><th>Logged in</th><th>Last active</th><th></th></tr></thead><tbody>
+            {ds.map(d => <tr key={d.session_id}><td>{deviceName(d.ua)}</td><td>{d.ip ?? '—'}</td><td>{fmtDT(d.created_at)}</td><td>{ago(d.last_seen)}</td>
+              <td>{d.active && <span className="tag">{one ? 'allowed device' : 'latest login'}</span>}</td></tr>)}
+          </tbody></table></div>
+        </div>)}</div>}
+      <p className="muted small" style={{ marginTop: 8 }}>A device appears after the student opens this site on it. Same IP on two devices usually means the same house or Wi-Fi; very different places at the same time usually means the account is shared.</p>
+    </Section>
   </>
 }
 function StudentLine({ r, onDone, onErr }: { r: StudentRow; onDone: (m: string) => void; onErr: (e: string) => void }) {
