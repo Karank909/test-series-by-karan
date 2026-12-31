@@ -204,3 +204,10 @@ html[data-qsize='xl'] .opt, html[data-qsize='xl'] .cbt-opt { font-size: 20px; }
 .kv { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); } .kv span { min-width: 110px; color: var(--muted); }
 /* phone: language switch lives in Settings, so the top bar keeps Night + Log out readable */
 @media (max-width: 900px) { .side-foot .lang-btn { display: none; } }
+/* CBT: language switch + remove review mark */
+.cbt-lang { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c8d3ef; margin-left: auto; }
+.cbt-lang select { background: #fff; color: #10265e; border: 0; border-radius: 3px; padding: 5px 8px; font: inherit; font-weight: 700; }
+.cbt-lang + .cbt-time { margin-left: 0; }
+.cbt-unmark { background: #fff !important; color: #6f42c1 !important; border-color: #6f42c1 !important; }
+.cbt-noen { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13.5px; color: #8a5a00; background: #fff6dd; border-radius: 3px; padding: 4px 10px; }
+@media (max-width: 600px) { .cbt-lang span { display: none; } }

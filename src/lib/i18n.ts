@@ -113,6 +113,8 @@ const D = {
   'cbt.an': ['उत्तर दिया', 'Answered'], 'cbt.na': ['उत्तर नहीं दिया', 'Not answered'], 'cbt.nv': ['नहीं देखा', 'Not visited'], 'cbt.mr': ['समीक्षा हेतु चिह्नित', 'Marked for review'], 'cbt.am': ['उत्तर दिया व चिह्नित', 'Answered & marked'],
   'cbt.agree': ['मैंने सभी निर्देश पढ़ और समझ लिए हैं।', 'I have read and understood all the instructions.'], 'cbt.back': ['वापस', 'Back'], 'cbt.begin': ['मैं तैयार हूँ — टेस्ट शुरू करें', 'I am ready — begin the test'],
   'cbt.qno': ['प्रश्न क्रमांक {n}', 'Question No. {n}'], 'cbt.marks': ['अंक: +1 · नकारात्मक: 0', 'Marks: +1 · Negative: 0'],
+  'cbt.lang': ['भाषा', 'View in'], 'cbt.unmark': ['समीक्षा चिह्न हटाएँ', 'Remove Review Mark'],
+  'cbt.noEn': ['इस प्रश्न का अंग्रेज़ी अनुवाद अभी उपलब्ध नहीं है — हिंदी में पढ़ें।', 'English version of this question is not available yet — shown in Hindi.'],
   'cbt.markNext': ['समीक्षा हेतु चिह्नित करें और आगे', 'Mark for Review & Next'], 'cbt.clear': ['उत्तर हटाएँ', 'Clear Response'], 'cbt.saveNext': ['सेव करें और आगे बढ़ें', 'Save & Next'],
   'cbt.choose': ['प्रश्न चुनें', 'choose a question'], 'cbt.sumH': ['परीक्षा सारांश', 'Exam summary'], 'cbt.sumQ': ['क्या आप सचमुच टेस्ट जमा करना चाहते हैं? जमा करने के बाद उत्तर नहीं बदले जा सकेंगे।', 'Are you sure you want to submit? You cannot change answers afterwards.'],
   'cbt.yes': ['हाँ, जमा करें', 'Yes, submit'], 'cbt.no': ['नहीं, वापस जाएँ', 'No, go back'],
