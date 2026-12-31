@@ -7,7 +7,7 @@ import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, mark
 import { GROUPS } from './data/groups'
 import { qText, oText } from './lib/qlang'
 import { Icon, PageHead, Section } from './components/ui'
-import { t, nm, getLang, useLang } from './lib/i18n'
+import { t, nm, getLang, useLang, useQLang, setQLang, getQLang } from './lib/i18n'
 import { scene } from './components/scene'
 import type { Done } from './App'
 
@@ -373,7 +373,8 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
   const [z, setZ] = useState<Quiz>(quiz)
   const [now, setNow] = useState(Date.now())
   const exam = z.mode === 'exam', q = z.qs[z.i], n = z.qs.length, ch = z.ans[z.i]
-  const lang = useLang()
+  useLang()
+  const lang = useQLang() // question language only — does not change buttons and menus
   const submit = (force = false) => {
     if (exam && !force && !z.armed && z.ans.some(a => a < 0)) { setZ({ ...z, armed: true }); return }
     if (exam) record(z.qs.map((qq, k) => ({ q: qq, ok: z.ans[k] === qq.a, skip: z.ans[k] < 0 })).filter(x => !x.skip))
@@ -410,6 +411,7 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
     <div className="page">
       <div className="runner-top">
         <div className="runner-head"><b className="hi">{kindName(z.kind, z.s, z.c, n)}{z.set != null ? ` — ${t('u.set', { n: z.set + 1 })}` : ''}</b>
+          <span className="qlang-sw" role="group" aria-label={t('cbt.lang')}>{(['hi', 'en'] as const).map(l => <button key={l} className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setQLang(l)}>{l === 'hi' ? 'हिं' : 'EN'}</button>)}</span>
           <span className="runner-count"><span className="ok-txt">✓ {correct}</span><span className="bad-txt2">✗ {z.qs.filter((qq, k) => z.ans[k] >= 0 && z.ans[k] !== qq.a).length}</span><span>{z.i + 1}/{n}</span></span>
           {exam && <span className={`timer ${left < 60000 ? 'warn' : ''}`}><Icon name="clock" size={16} />{mmss(left)}</span>}</div>
         {n <= 40 ? <ol className="runner-track" aria-hidden="true">{z.qs.map((qq, k) => <li key={k} className={`${k === z.i ? 'cur' : ''} ${exam ? (z.ans[k] >= 0 ? 'fill' : '') : z.ans[k] < 0 ? '' : z.ans[k] === qq.a ? 'ok' : 'bad'}`} />)}</ol>
@@ -481,7 +483,7 @@ export function ResultPage({ done, go, start }: { done: Done; go: Nav; start: St
   )
 }
 function ReviewRow({ n, q, a }: { n: number; q: Q; a: number }) {
-  const lang = useLang()
+  const lang = useQLang()
   return <div className="review"><div className="hi"><b>{n}.</b> {qText(q, lang)}</div>
     <div className={a === q.a ? 'ok-txt' : 'bad-txt2'}>{a === q.a ? t('rv.right') : a < 0 ? t('rv.skip') : t('rv.yours', { a: `${L[a]}. ${oText(q, a, lang)}` })}</div>
     {a !== q.a && <div className="ok-txt">{t('rv.correct', { a: `${L[q.a]}. ${oText(q, q.a, lang)}` })}</div>}
@@ -491,6 +493,7 @@ function ReviewRow({ n, q, a }: { n: number; q: Q; a: number }) {
 // ================================================================ MISTAKES
 export function MistakesPage({ start }: { start: Start }) {
   const { prog: p } = useCloud()
+  useQLang()
   const all = new Map(allQuestions().map(q => [q.id, q]))
   const items = Object.entries(p.mis).map(([id, m]) => ({ q: all.get(id), m })).filter(x => x.q).sort((a, b) => a.m.due.localeCompare(b.m.due))
   const due = dueMistakes(p).length
@@ -501,7 +504,7 @@ export function MistakesPage({ start }: { start: Start }) {
       </PageHead>
       {!items.length ? <div className="empty"><Icon name="ok" /> {t('mis.empty')}</div> :
         <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>{t('col.q')}</th><th>{t('col.subj')}</th><th>{t('col.ans')}</th><th>{t('col.next')}</th></tr></thead><tbody>
-          {items.map(({ q, m }) => <tr key={q!.id}><td className="hi">{qText(q!, getLang())}</td><td>{subject(q!.s) ? nm(subject(q!.s)!) : ''}</td><td className="hi">{oText(q!, q!.a, getLang())}</td><td>{m.due <= dayKey() ? <span className="tag bad">{t('k.today')}</span> : fmtD(m.due)}</td></tr>)}
+          {items.map(({ q, m }) => <tr key={q!.id}><td className="hi">{qText(q!, getQLang())}</td><td>{subject(q!.s) ? nm(subject(q!.s)!) : ''}</td><td className="hi">{oText(q!, q!.a, getQLang())}</td><td>{m.due <= dayKey() ? <span className="tag bad">{t('k.today')}</span> : fmtD(m.due)}</td></tr>)}
         </tbody></table></div>}
     </div>
   )

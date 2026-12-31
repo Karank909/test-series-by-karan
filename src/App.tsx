@@ -9,8 +9,8 @@ import type { Q } from './data/types'
 import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
 import { SettingsPage } from './settings'
-import { applyTheme, applyLook, initialTheme, useTheme } from './theme'
-import { t, useLang, setLang, type TKey } from './lib/i18n'
+import { applyTheme, applyLook, applyWarm, initialTheme, useTheme, useWarm } from './theme'
+import { t, useLang, useQLang, setQLang, type TKey } from './lib/i18n'
 import './extra.css'
 import './theme.css'
 import './design.css'
@@ -20,6 +20,7 @@ import './studio.css'
 
 applyTheme(initialTheme())
 applyLook()
+applyWarm()
 
 const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'settings', 'admin'] as const
 const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', settings: 'settings', admin: 'admin' }
@@ -38,7 +39,7 @@ export default function App() {
   const cloud = useCloud()
   const me = cloud.me
   const [theme, setTheme] = useTheme()
-  const lang = useLang()
+  useLang()
   const LEAVE = t('leave')
   const inTest = useRef(false)
   const [sheet, setSheet] = useState(false)
@@ -68,8 +69,12 @@ export default function App() {
 
   useEffect(() => { document.title = 'Test Series · Karan Typing & Computer Institute' }, [route])
 
-  const langBtn = (cls: string) => <button className={cls} onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} title="हिंदी / English"><Icon name="lang" size={14} />{t('lang.switch')}</button>
-  const corner = <div className="corner-btns">{langBtn('theme-btn')}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button></div>
+  const ql = useQLang(), [warm, , toggleWarm] = useWarm()
+  // quick switch = question language only; menus and buttons are chosen in Settings
+  const langBtn = (cls: string) => <button className={cls} onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')} title={t('qlang.tip')}><Icon name="lang" size={14} />{t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}</button>
+  const warmTip = `${t('eye')}: ${warm !== 'off' ? 'ON' : 'OFF'}`
+  const warmBtn = <button className={`theme-btn warm-btn ${warm !== 'off' ? 'on' : ''}`} onClick={toggleWarm} title={warmTip} aria-label={warmTip} aria-pressed={warm !== 'off'}><Icon name="eye" size={14} /></button>
+  const corner = <div className="corner-btns">{langBtn('theme-btn')}{warmBtn}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button></div>
   if (cloud.status === 'loading') return <div className="login-wrap"><div className="muted">{t('loading')}</div></div>
   if (!me) return <Login corner={corner} />
 
@@ -98,7 +103,7 @@ export default function App() {
           <div className="who"><span className="av">{me.full_name.trim()[0]?.toUpperCase()}</span><div><b>{me.full_name}</b>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')} · {admin ? 'Admin' : me.batch || 'Student'}</span></div></div>
           {langBtn('theme-btn lang-btn')}
-          <div className="row"><button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button>
+          <div className="row">{warmBtn}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button>
             <button className="theme-btn" onClick={doLogout}><Icon name="logout" size={14} />{t('logout')}</button></div>
         </div>
       </aside>
@@ -112,7 +117,8 @@ export default function App() {
           <div className="sheet-who"><span className="av lg">{initial}</span><div><b>{me.full_name}</b><span>{me.username}{me.batch ? ' · ' + me.batch : ''}</span>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')}</span></div></div>
           <button className="sheet-row" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />{theme === 'dark' ? t('day') : t('night')}</button>
-          <button className="sheet-row" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}><Icon name="lang" size={18} />{t('lang.switch')}</button>
+          <button className="sheet-row" onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')}><Icon name="lang" size={18} />{t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}</button>
+          <button className="sheet-row" onClick={toggleWarm} aria-pressed={warm !== 'off'}><Icon name="eye" size={18} />{t('eye')}: {warm !== 'off' ? 'ON' : 'OFF'}</button>
           <button className="sheet-row" onClick={() => { setSheet(false); go('pyq') }}><Icon name="passage" size={18} />{t('nav.pyq')}</button>
           <button className="sheet-row" onClick={() => { setSheet(false); go('settings') }}><Icon name="settings" size={18} />{t('nav.settings')}</button>
           {admin && <button className="sheet-row" onClick={() => { setSheet(false); go('admin') }}><Icon name="admin" size={18} />{t('nav.admin')}</button>}

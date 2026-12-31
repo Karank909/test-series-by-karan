@@ -327,3 +327,20 @@ html[data-style='modern'] {
 .mix-tbl td:nth-child(2) { width: 45%; padding: 0 12px; }
 .mix-tbl td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mix-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; } .mix-bar i { display: block; height: 100%; background: var(--brand); }
+
+/* ---------- eye comfort: warm tint over everything (like a phone night light), same as the typing website ---------- */
+html[data-warm]::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000;
+  background: rgb(255, 152, 40); opacity: var(--warm-a, .07); mix-blend-mode: multiply; }
+html[data-warm][data-theme='dark']::after { mix-blend-mode: soft-light; opacity: calc(var(--warm-a, .07) * 2.2); }
+@media print { html[data-warm]::after { display: none; } }
+.warm-btn { flex: 0 0 38px; justify-content: center; }
+.warm-btn.on { color: #e08a1e; }
+.warm-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.12); }
+.warm-dot.w-off { background: #fff; } .warm-dot.w-low { background: #fff3dc; } .warm-dot.w-mid { background: #ffe5b5; } .warm-dot.w-high { background: #ffd28a; }
+
+/* question language switch inside practice / tests — changes only the questions */
+.qlang-sw { display: inline-flex; border: 1px solid var(--line, #d0d5e0); border-radius: 999px; overflow: hidden; flex: none; }
+.qlang-sw button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--app-font, inherit); padding: 6px 10px; cursor: pointer; min-height: 30px; }
+.qlang-sw button.on { background: var(--brand, #4f63ff); color: #fff; }
+.qlang-sw button:focus-visible { outline: 2px solid var(--brand, #4f63ff); outline-offset: -2px; }
+.side-foot .row .warm-btn, .row > .warm-btn { flex: 0 0 38px; padding-left: 0; padding-right: 0; justify-content: center; }

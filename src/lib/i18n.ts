@@ -10,6 +10,14 @@ export const getLang = () => lang
 export function setLang(l: Lang) { lang = l; document.documentElement.lang = l; try { localStorage.setItem(KEY, l) } catch { /* ignore */ } ls.forEach(f => f()) }
 export const useLang = () => useSyncExternalStore(cb => { ls.add(cb); return () => { ls.delete(cb) } }, () => lang)
 
+/** Question language — separate from the interface language, so switching it inside a test only changes the questions. */
+const QKEY = 'tsbk-qlang'
+let qlang: Lang = (() => { try { const v = localStorage.getItem(QKEY); return v === 'en' ? 'en' : 'hi' } catch { return 'hi' } })()
+const qls = new Set<() => void>()
+export const getQLang = () => qlang
+export function setQLang(l: Lang) { qlang = l; try { localStorage.setItem(QKEY, l) } catch { /* ignore */ } qls.forEach(f => f()) }
+export const useQLang = () => useSyncExternalStore(cb => { qls.add(cb); return () => { qls.delete(cb) } }, () => qlang)
+
 const D = {
   // redesign (Dec 2026)
   'u.menu': ['प्रोफ़ाइल और सेटिंग्स', 'Profile & settings'], 'u.close': ['बंद करें', 'Close'],
@@ -43,7 +51,7 @@ const D = {
   'nav.tests': ['टेस्ट', 'Tests'], 'nav.mistakes': ['मेरी गलतियाँ', 'My mistakes'], 'nav.mistakes.s': ['गलतियाँ', 'Mistakes'], 'nav.progress': ['प्रगति', 'Progress'], 'nav.pyq': ['पिछले वर्ष के प्रश्नपत्र', 'Previous papers'], 'nav.pyq.s': ['PYQ', 'PYQ'], 'nav.admin': ['Admin', 'Admin'],
   'logo.sub': ['टेस्ट सीरीज़ · CGSSB / व्यापम', 'Test Series · CGSSB / Vyapam'], 'loading': ['लोड हो रहा है…', 'Loading…'],
   'sync.saving': ['सेव हो रहा है…', 'Saving…'], 'sync.offline': ['ऑफ़लाइन — बाद में सेव होगा', 'Offline — will save later'], 'sync.saved': ['ऑनलाइन सेव', 'Saved online'],
-  'day': ['दिन', 'Day'], 'night': ['रात', 'Night'], 'logout': ['लॉग आउट', 'Log out'], 'lang.switch': ['English', 'हिंदी'],
+  'day': ['दिन', 'Day'], 'night': ['रात', 'Night'], 'logout': ['लॉग आउट', 'Log out'], 'lang.switch': ['English', 'हिंदी'], 'qlang.hi': ['प्रश्न: हिंदी', 'Questions: Hindi'], 'qlang.en': ['प्रश्न: English', 'Questions: English'], 'qlang.tip': ['प्रश्न किस भाषा में दिखें — मेनू और बटन नहीं बदलते', 'Language of the questions — menus and buttons stay the same'], 'eye': ['आँखों का आराम', 'Eye comfort'],
   'leave': ['टेस्ट छोड़ें? आपके उत्तर सेव नहीं होंगे।', 'Leave the test? Your answers will not be saved.'],
   'noq': ['यहाँ अभी प्रश्न नहीं हैं।', 'No questions here yet.'], 'adminOnly': ['यह पेज केवल Admin के लिए है।', 'Only the admin can open this page.'],
   'footer': ['Karan Typing & Computer Institute, Bhilai · Test Series · नोट्स और प्रश्न हमारे अपने शब्दों में, CGSSB (पूर्व व्यापम) परीक्षा शैली में। परीक्षा पैटर्न के लिए हमेशा cgssb.cgstate.gov.in पर आधिकारिक विज्ञापन देखें।', 'Karan Typing & Computer Institute, Bhilai · Test Series · Notes and questions in our own words, in CGSSB (formerly Vyapam) exam style. Always check the official notification on cgssb.cgstate.gov.in for the exam pattern.'],

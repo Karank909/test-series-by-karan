@@ -57,3 +57,29 @@ export function applyLook(look?: Partial<Look>): Look {
   window.dispatchEvent(new Event('tsbk-theme'))
   return next
 }
+
+/** Eye comfort: a soft warm (amber) tint over the whole screen, like a phone's night light. Same as the typing website. */
+export type Warm = 'off' | 'low' | 'mid' | 'high'
+export const WARM: [Warm, string, string, string, string, number][] = [
+  ['off', 'बंद', 'Off', 'सामान्य रंग', 'Normal colours', 0],
+  ['low', 'कम', 'Low', 'हल्का गर्म — पूरे दिन के लिए', 'A little warm — good all day', 0.07],
+  ['mid', 'मध्यम', 'Medium', 'ज़्यादा गर्म — लंबी पढ़ाई के लिए', 'Warmer, for long study', 0.13],
+  ['high', 'तेज़', 'High', 'गहरा — शाम और रात के लिए', 'Strong, for evening and night', 0.2],
+]
+const WARM_KEY = 'tsbk-warm', WARM_LAST = 'tsbk-warm-last'
+export function applyWarm(w?: Warm): Warm {
+  let cur: Warm = 'off'
+  try { const v = localStorage.getItem(WARM_KEY) as Warm | null; if (v && WARM.some(x => x[0] === v)) cur = v } catch { /* ignore */ }
+  const next = w ?? cur, a = WARM.find(x => x[0] === next)![5]
+  const el = document.documentElement
+  if (a) { el.dataset.warm = next; el.style.setProperty('--warm-a', String(a)) } else { delete el.dataset.warm; el.style.removeProperty('--warm-a') }
+  try { localStorage.setItem(WARM_KEY, next); if (next !== 'off') localStorage.setItem(WARM_LAST, next) } catch { /* ignore */ }
+  window.dispatchEvent(new Event('tsbk-warm'))
+  return next
+}
+export function useWarm(): [Warm, (w: Warm) => void, () => void] {
+  const [w, setW] = useState<Warm>(() => (document.documentElement.dataset.warm as Warm) || 'off')
+  useEffect(() => { const on = () => setW((document.documentElement.dataset.warm as Warm) || 'off'); window.addEventListener('tsbk-warm', on); return () => window.removeEventListener('tsbk-warm', on) }, [])
+  const toggle = () => { let last: Warm = 'low'; try { last = (localStorage.getItem(WARM_LAST) as Warm) || 'low' } catch { /* ignore */ } applyWarm(w === 'off' ? last : 'off') }
+  return [w, applyWarm, toggle]
+}

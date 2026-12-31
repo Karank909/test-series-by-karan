@@ -3,7 +3,7 @@ import { subject } from './data'
 const secName = (id: string) => { const x = subject(id); return x ? nm(x) : id === 'pyq' ? 'प्रश्नपत्र' : id }
 import { useCloud } from './lib/cloud'
 import { saveAttempt, type Quiz } from './lib/engine'
-import { t, nm, useLang, setLang } from './lib/i18n'
+import { t, nm, useLang, useQLang, setQLang } from './lib/i18n'
 import { Icon } from './components/ui'
 import { LogoMark } from './components/Logo'
 import { kindName } from './pages'
@@ -22,7 +22,8 @@ const hms = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); retur
 /** Computer-based-test screen, laid out like the real CGSSB / Vyapam online exam software. */
 export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done) => void; quit: () => void }) {
   const { me } = useCloud()
-  const lang = useLang()
+  useLang() // re-render buttons and labels when the interface language changes
+  const ql = useQLang() // question language — the switch below changes only the questions
   const [z, setZ] = useState<Quiz>(quiz)
   const [agree, setAgree] = useState(false)
   const [confirm, setConfirm] = useState(false)
@@ -64,7 +65,7 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
     <div className="cbt-brand"><LogoMark size={34} /><div><b>Karan Typing &amp; Computer Institute</b><span>{title}</span></div></div>
     <div className="cbt-cand"><span className="cbt-av">{me?.full_name.trim()[0]?.toUpperCase()}</span><div><span>{t('cbt.candidate')}</span><b>{me?.full_name}</b></div></div>
     <label className="cbt-lang"><span>{t('cbt.lang')}</span>
-      <select value={lang} onChange={e => setLang(e.target.value as 'hi' | 'en')}><option value="hi">हिंदी</option><option value="en">English</option></select></label>
+      <select value={ql} onChange={e => setQLang(e.target.value as 'hi' | 'en')}><option value="hi">हिंदी</option><option value="en">English</option></select></label>
     {z.started && <div className={`cbt-time ${left < 5 * 60000 ? 'warn' : ''}`}><span>{t('cbt.timeLeft')}</span><b>{hms(left)}</b></div>}
   </header>
 
@@ -105,13 +106,13 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
       <div className="cbt-body">
         <section className="cbt-q">
           <div className="cbt-qhead"><b>{t('cbt.qno', { n: z.i + 1 })}</b><span>{t('cbt.marksQ', { m: z.marks, n: z.neg ? '−' + z.neg : 0 })}</span></div>
-          <div className="cbt-qtext hi">{qText(q, lang)}</div>
-          {q.s === 'eng' && q.qe && lang !== 'en' && <div className="cbt-qtext-en">{q.qe}</div>}
-          {lang === 'en' && needsEn(q) && <div className="cbt-noen"><Icon name="info" size={13} /> {t('cbt.noEn')}</div>}
+          <div className="cbt-qtext hi">{qText(q, ql)}</div>
+          {q.s === 'eng' && q.qe && ql !== 'en' && <div className="cbt-qtext-en">{q.qe}</div>}
+          {ql === 'en' && needsEn(q) && <div className="cbt-noen"><Icon name="info" size={13} /> {t('cbt.noEn')}</div>}
           <div className="cbt-opts" role="radiogroup">{q.o.map((o, j) => (
             <label key={j} className={`cbt-opt ${z.ans[z.i] === j ? 'sel' : ''}`}>
               <input type="radio" name={`q${z.i}`} checked={z.ans[z.i] === j} onChange={() => pick(j)} />
-              <span className="cbt-ol">{L[j]}</span><span className="hi">{oText(q, j, lang) || o}</span>
+              <span className="cbt-ol">{L[j]}</span><span className="hi">{oText(q, j, ql) || o}</span>
             </label>))}</div>
           <div className="cbt-actions">
             <button className="btn cbt-mark" onClick={markNext}>{t('cbt.markNext')}</button>
