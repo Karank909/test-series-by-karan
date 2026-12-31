@@ -3,7 +3,7 @@ import { Home, SubjectsPage, SubjectPage, ChapterPage, TestsPage, QuizPage, Resu
 import { Admin } from './admin'
 import { ExamPage } from './exam'
 import { Login } from './login'
-import { initCloud, useCloud, logout, type SeriesTest } from './lib/cloud'
+import { initCloud, useCloud, logout, isAdminView, type SeriesTest } from './lib/cloud'
 import { buildQuiz, type Kind, type Quiz } from './lib/engine'
 import type { Q } from './data/types'
 import { Icon } from './components/ui'
@@ -44,7 +44,7 @@ export default function App() {
   const inTest = useRef(false)
   const [sheet, setSheet] = useState(false)
   useEffect(() => { initCloud() }, [])
-  const admin = me?.role === 'admin'
+  const admin = isAdminView(me)
 
   const go: Nav = useCallback((r: string, force?: boolean) => {
     if (!force && inTest.current && !confirm(LEAVE)) return

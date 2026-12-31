@@ -131,12 +131,27 @@ async function enter(userId: string) {
   if (cached?.dirty || !row) push()
   startDeviceWatch()
 }
-export async function login(username: string, password: string) {
+/** Which door the person came in through. Admin tools show only after an admin login; an admin using the
+ *  student login sees the site exactly as students do. (Database rules still decide what anyone can change.) */
+export type Mode = 'student' | 'admin'
+const MODE_KEY = 'tsbk-mode'
+export const getMode = (): Mode => { try { return localStorage.getItem(MODE_KEY) === 'admin' ? 'admin' : 'student' } catch { return 'student' } }
+export const isAdminView = (me: Me | null | undefined) => me?.role === 'admin' && getMode() === 'admin'
+export async function login(username: string, password: string, mode: Mode = 'student') {
   const { data, error } = await sb.auth.signInWithPassword({ email: emailOf(username), password })
   if (error) throw new Error(friendlyError(error))
+  if (mode === 'admin') {
+    const { data: pr } = await sb.from('profiles').select('role').eq('id', data.user.id).maybeSingle()
+    if (pr?.role !== 'admin') {
+      await sb.auth.signOut({ scope: 'local' })
+      throw new Error(getLangSafe() === 'en' ? 'This is not an admin account. Please use Student login.' : 'यह एडमिन अकाउंट नहीं है — कृपया छात्र लॉगिन से लॉगिन करें।')
+    }
+  }
+  try { localStorage.setItem(MODE_KEY, mode) } catch { /* ignore */ }
   await sb.rpc('ts_claim_device', { p_ua: navigator.userAgent }).then(() => {}, () => {})
   await enter(data.user.id)
 }
+const getLangSafe = () => { try { return localStorage.getItem('tsbk-lang') } catch { return 'hi' } }
 export async function logout(reason = '') {
   const me = st.me
   stopDeviceWatch()

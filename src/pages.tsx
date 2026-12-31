@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import { PATTERNS } from './data/patterns'
 import type { Q, Topic } from './data/types'
-import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
+import { useCloud, getCloud, isAdminView, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
 import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, patternTest, setCount, type Kind, type Quiz } from './lib/engine'
 import { GROUPS } from './data/groups'
 import { qText, oText } from './lib/qlang'
@@ -276,7 +276,7 @@ const fmtDT = (d?: string) => d ? new Date(d).toLocaleString(getLang() === 'en' 
 function SeriesList({ start }: { start: Start }) {
   const { content, prog: p, me } = useCloud()
   const [rank, setRank] = useState<SeriesTest | null>(null)
-  const tests = (content.tests ?? []).filter(T => T.published || me?.role === 'admin').slice().reverse()
+  const tests = (content.tests ?? []).filter(T => T.published || isAdminView(me)).slice().reverse()
   return <Section title={t('ser.h')} icon="trophy" sub={t('ser.sub')}>
     {!tests.length ? <div className="empty"><Icon name="info" /> {t('ser.none')}</div> :
       <div className="ser-list">{tests.map(T => {
@@ -333,7 +333,7 @@ export function TestsPage({ start, go }: { start: Start; go?: Nav }) {
   const { prog: p, content, me } = useCloud()
   const due = dueMistakes(p).length
   const total = allQuestions().length
-  const hasSeries = (content.tests ?? []).some(T => T.published || me?.role === 'admin')
+  const hasSeries = (content.tests ?? []).some(T => T.published || isAdminView(me))
   return (
     <div className="page">
       <PageHead title={t('tests.h')} sub={t('tests.sub')} icon="tests" />
@@ -542,7 +542,7 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
   const [exam, setExam] = useState(''), [q, setQ] = useState(''), [busy, setBusy] = useState(''), [rank, setRank] = useState<SeriesTest | null>(null)
   useEffect(() => { pyqList().then(setList).catch(e => setErr(e.message)) }, [])
   const exams = [...new Set((list ?? []).map(x => x.exam).filter(Boolean))].sort()
-  const shown = (list ?? []).filter(x => (x.published || me?.role === 'admin') && (!exam || x.exam === exam) && (!q || `${x.title} ${x.exam} ${x.year ?? ''}`.toLowerCase().includes(q.toLowerCase())))
+  const shown = (list ?? []).filter(x => (x.published || isAdminView(me)) && (!exam || x.exam === exam) && (!q || `${x.title} ${x.exam} ${x.year ?? ''}`.toLowerCase().includes(q.toLowerCase())))
   const openPdf = async (x: Pyq) => { setBusy('pdf' + x.id); try { window.open(await pyqPdfUrl(x.pdf_path!), '_blank', 'noopener') } catch (e) { alert((e as Error).message) } setBusy('') }
   const attempt = async (x: Pyq) => {
     setBusy('t' + x.id)
@@ -574,6 +574,12 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
             {x.qcount > 0 ? <button className="btn primary" disabled={busy === 't' + x.id} onClick={() => attempt(x)}><Icon name="play" size={13} /> {t('pyq.attempt')}</button> : <span className="muted small">{t('pyq.noq')}</span>}
           </div></div> })}</div>}
     {rank && <RankList test={rank} close={() => setRank(null)} />}
+    {list && !list.some(x => x.published && /cgpsc/i.test(x.exam)) && <Section title={t('soon.h')} icon="passage" sub={t('soon.sub')}>
+      <div className="soon-card"><span className="soon-tag">{t('soon.tag')}</span>
+        <b>{t('soon.cgpsc')}</b>
+        <span className="muted small">{t('soon.cgpscP')}</span>
+        <div className="ser-meta"><span><Icon name="passage" size={12} /> {t('soon.p1')}</span><span><Icon name="passage" size={12} /> {t('soon.p2')}</span></div></div>
+    </Section>}
     <PatternList start={start} />
   </div>
 }
