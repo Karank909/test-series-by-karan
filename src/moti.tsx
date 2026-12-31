@@ -40,24 +40,38 @@ export function shrinkImage(file: File, max = 1080, quality = .8): Promise<strin
 
 export const hoursLeft = (m: Moti) => Math.max(0, Math.ceil((new Date(m.expires_at).getTime() - Date.now()) / 36e5))
 
-/** Home page strip. Hidden when there is nothing posted. */
+/** Home page banner: one post at a time, full width, flips every 8 seconds. Hidden when there is nothing posted. */
 export function MotiStrip() {
-  const [list, setList] = useState<Moti[]>([]), [open, setOpen] = useState<Moti | null>(null)
+  const [list, setList] = useState<Moti[]>([]), [i, setI] = useState(0), [open, setOpen] = useState(false), [hold, setHold] = useState(false)
   useEffect(() => { motiList().then(setList).catch(() => {}) }, [])
-  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null) }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [open])
-  if (!list.length) return null
-  return <section className="moti" aria-label={t('moti.h')}>
-    <div className="moti-head"><h2><Icon name="flame" size={18} /> {t('moti.h')}</h2><span className="muted small">{t('moti.sub')}</span></div>
-    <div className="moti-row">{list.map(m => <button key={m.id} className={`moti-card ${m.img ? 'has-img' : ''}`} onClick={() => setOpen(m)}>
-      {m.img && <img src={m.img} alt="" loading="lazy" />}
-      {m.quote && <blockquote className="hi">“{m.quote}”</blockquote>}
+  const n = list.length
+  useEffect(() => {
+    if (n < 2 || hold || open || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setI(k => (k + 1) % n), 8000); return () => clearInterval(id)
+  }, [n, hold, open])
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [open])
+  if (!n) return null
+  const m = list[Math.min(i, n - 1)]
+  return <section className={`moti-banner ${m.img ? '' : 'no-img'}`} aria-label={t('moti.h')} aria-roledescription="carousel"
+    onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+    <button className="mb-media" onClick={() => setOpen(true)} aria-label={t('moti.open')}>
+      {m.img ? <img key={m.id} src={m.img} alt="" /> : <span className="mb-mark" aria-hidden="true">“</span>}
+    </button>
+    <div className="mb-body" aria-live="polite">
+      <div className="mb-top"><span className="mb-label"><Icon name="flame" size={15} /> {t('moti.h')}</span>
+        {n > 1 && <span className="mb-nav">
+          <button onClick={() => setI((i - 1 + n) % n)} aria-label={t('moti.prev')}><Icon name="back" size={15} /></button>
+          <span className="mb-count">{(i % n) + 1} / {n}</span>
+          <button onClick={() => setI((i + 1) % n)} aria-label={t('moti.next')}><Icon name="next" size={15} /></button></span>}</div>
+      {m.quote ? <blockquote key={m.id} className="hi">{m.quote}</blockquote> : <p className="mb-photo-only hi">{t('moti.photo')}</p>}
       {m.by_line && <cite className="hi">— {m.by_line}</cite>}
-    </button>)}</div>
-    {open && <div className="moti-view" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+      {n > 1 && <div className="mb-dots" aria-hidden="true">{list.map((x, k) => <i key={x.id} className={k === i % n ? 'on' : ''} />)}</div>}
+    </div>
+    {open && <div className="moti-view" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
       <figure onClick={e => e.stopPropagation()}>
-        <button className="moti-x" onClick={() => setOpen(null)} aria-label={t('close')}><Icon name="close" size={18} /></button>
-        {open.img && <img src={open.img} alt="" />}
-        {(open.quote || open.by_line) && <figcaption>{open.quote && <blockquote className="hi">“{open.quote}”</blockquote>}{open.by_line && <cite className="hi">— {open.by_line}</cite>}</figcaption>}
+        <button className="moti-x" onClick={() => setOpen(false)} aria-label={t('close')}><Icon name="close" size={18} /></button>
+        {m.img && <img src={m.img} alt="" />}
+        {(m.quote || m.by_line) && <figcaption>{m.quote && <blockquote className="hi">“{m.quote}”</blockquote>}{m.by_line && <cite className="hi">— {m.by_line}</cite>}</figcaption>}
       </figure></div>}
   </section>
 }

@@ -56,7 +56,6 @@ export function Home({ go, start }: { go: Nav; start: Start }) {
   const dateTxt = new Date(examDate + 'T00:00').toLocaleDateString(lang === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
     <div className="page home">
-      <MotiStrip />
       {content.notice?.trim() && <div className="notice"><span className="badge-ic tone-orange"><Icon name="notice" /></span><div><b>{t('notice')}</b><p>{content.notice}</p></div></div>}
 
       <section className="admit" aria-label={examTitle}>
@@ -87,6 +86,8 @@ export function Home({ go, start }: { go: Nav; start: Start }) {
           </div>
         </div>
       </section>
+
+      <MotiStrip />
 
       <div className="home-next">
         {next && <button className="next-card" onClick={() => go('chapter:' + next.id)}>
