@@ -1,41 +1,37 @@
 import type { ReactNode } from 'react'
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import {
-  faHouse, faKeyboard, faGraduationCap, faTriangleExclamation, faBookOpen, faChartLine, faHashtag, faGear, faShieldHalved,
-  faBolt, faFire, faPlay, faCopy, faCheck, faBullseye, faClock, faEye, faEyeSlash, faVolumeHigh, faVolumeXmark, faRotateRight,
-  faArrowRight, faArrowLeft, faLock, faLockOpen, faStar, faTrophy, faPenToSquare, faTrash, faMagnifyingGlass, faFileImport,
-  faDownload, faUpload, faUsers, faUser, faUserPlus, faBullhorn, faSliders, faFileLines, faRightFromBracket, faRightToBracket, faMoon, faSun,
-  faFont, faLanguage, faListCheck, faCircleCheck, faCircleXmark, faCrosshairs, faStopwatch, faFlagCheckered, faXmark, faPaperPlane,
-  faHighlighter, faBook, faClipboardCheck, faRepeat, faWandMagicSparkles, faChalkboardUser, faKey, faUserSlash, faEraser, faCirclePlus,
-  faArrowsRotate, faGauge, faPercent, faListOl, faCalendarDay, faMedal, faSpellCheck, faFileExport, faBars, faCircleInfo,
-  faMap, faGlobe, faCalculator, faBrain, faLaptop, faLayerGroup, faClipboardQuestion, faHourglassHalf, faBookOpenReader, faFilm, faChartPie,
-} from '@fortawesome/free-solid-svg-icons'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+  House, Keyboard, GraduationCap, CircleAlert, BookOpen, ChartLine, Hash, Settings, Shield, Zap, Flame, Play, Copy, Check, Target, Clock,
+  Eye, EyeOff, Volume2, VolumeX, RotateCw, ArrowRight, ArrowLeft, Lock, LockOpen, Star, Trophy, SquarePen, Trash2, Search, FileInput,
+  Download, Upload, Users, User, UserPlus, Megaphone, SlidersHorizontal, FileText, LogOut, LogIn, Moon, Sun, Type, Languages, ListChecks,
+  CircleCheck, CircleX, Crosshair, Timer, Flag, X, Send, Highlighter, Book, ClipboardCheck, Repeat, WandSparkles, Presentation, KeyRound,
+  UserX, Eraser, CirclePlus, RefreshCw, Gauge, Percent, ListOrdered, CalendarDays, MessageCircle, Award, SpellCheck, FileOutput, Menu,
+  Info, Map, Globe, Calculator, Brain, Laptop, ClipboardList, Hourglass, BookOpenText, Film, ChartPie, FileClock, List, Pencil, Funnel,
+  Bell, BellRing, TriangleAlert, Layers, type LucideIcon,
+} from 'lucide-react'
 
-/** Font Awesome icons used across the app, by short name. */
-const ICONS: Record<string, IconDefinition> = {
-  home: faHouse, test: faKeyboard, practice: faKeyboard, lessons: faGraduationCap, mistakes: faTriangleExclamation, library: faBookOpen,
-  progress: faChartLine, altcodes: faHashtag, settings: faGear, admin: faShieldHalved, keyboard: faKeyboard, bolt: faBolt, flame: faFire,
-  play: faPlay, copy: faCopy, check: faCheck, target: faBullseye, clock: faClock, eye: faEye, eyeoff: faEyeSlash, sound: faVolumeHigh,
-  mute: faVolumeXmark, retry: faRotateRight, next: faArrowRight, back: faArrowLeft, lock: faLock, unlock: faLockOpen, star: faStar,
-  trophy: faTrophy, edit: faPenToSquare, trash: faTrash, search: faMagnifyingGlass, import: faFileImport, download: faDownload,
-  upload: faUpload, users: faUsers, user: faUser, adduser: faUserPlus, notice: faBullhorn, rules: faSliders, passage: faFileLines, logout: faRightFromBracket,
-  login: faRightToBracket, moon: faMoon, sun: faSun, font: faFont, lang: faLanguage, tasks: faListCheck, ok: faCircleCheck, bad: faCircleXmark,
-  focus: faCrosshairs, timer: faStopwatch, finish: faFlagCheckered, close: faXmark, send: faPaperPlane, highlight: faHighlighter, book: faBook,
-  submit: faClipboardCheck, repeat: faRepeat, magic: faWandMagicSparkles, teacher: faChalkboardUser, key: faKey, disable: faUserSlash,
-  eraser: faEraser, add: faCirclePlus, sync: faArrowsRotate, gauge: faGauge, percent: faPercent, list: faListOl, today: faCalendarDay,
-  whatsapp: faWhatsapp, medal: faMedal, spell: faSpellCheck, export: faFileExport, menu: faBars, info: faCircleInfo,
-  map: faMap, globe: faGlobe, calc: faCalculator, brain: faBrain, laptop: faLaptop, subjects: faLayerGroup, tests: faClipboardQuestion,
-  hourglass: faHourglassHalf, read: faBookOpenReader, story: faFilm, chart: faChartPie,
+/** Outline (line) icons used across the app, by short name — one consistent stroke style everywhere. */
+const ICONS: Record<string, LucideIcon> = {
+  home: House, test: Keyboard, practice: Keyboard, lessons: GraduationCap, mistakes: CircleAlert, library: BookOpen,
+  progress: ChartLine, altcodes: Hash, settings: Settings, admin: Shield, keyboard: Keyboard, bolt: Zap, flame: Flame,
+  play: Play, copy: Copy, check: Check, target: Target, clock: Clock, eye: Eye, eyeoff: EyeOff, sound: Volume2,
+  mute: VolumeX, retry: RotateCw, next: ArrowRight, back: ArrowLeft, lock: Lock, unlock: LockOpen, star: Star,
+  trophy: Trophy, edit: SquarePen, trash: Trash2, search: Search, import: FileInput, download: Download,
+  upload: Upload, users: Users, user: User, adduser: UserPlus, notice: Megaphone, rules: SlidersHorizontal, passage: FileText, logout: LogOut,
+  login: LogIn, moon: Moon, sun: Sun, font: Type, lang: Languages, tasks: ListChecks, ok: CircleCheck, bad: CircleX,
+  focus: Crosshair, timer: Timer, finish: Flag, close: X, send: Send, highlight: Highlighter, book: Book,
+  submit: ClipboardCheck, repeat: Repeat, magic: WandSparkles, teacher: Presentation, key: KeyRound, disable: UserX,
+  eraser: Eraser, add: CirclePlus, sync: RefreshCw, gauge: Gauge, percent: Percent, list: ListOrdered, today: CalendarDays,
+  whatsapp: MessageCircle, medal: Award, spell: SpellCheck, export: FileOutput, menu: Menu, info: Info,
+  map: Map, globe: Globe, calc: Calculator, brain: Brain, laptop: Laptop, subjects: BookOpen, layers: Layers, tests: ClipboardList,
+  hourglass: Hourglass, read: BookOpenText, story: Film, chart: ChartPie, papers: FileClock, questions: List, duration: Timer,
+  marking: CircleAlert, pdf: FileText, attempt: Pencil, filter: Funnel, bell: Bell, bellon: BellRing, warn: TriangleAlert, rank: Trophy,
 }
 
-
 export function Icon({ name, size = 18, className }: { name: string; size?: number; className?: string }) {
-  const ic = ICONS[name]
-  if (!ic) return null
-  return <FontAwesomeIcon icon={ic} style={{ fontSize: size, width: size * 1.15 }} className={className} aria-hidden="true" fixedWidth />
+  const Ic = ICONS[name]
+  if (!Ic) return null
+  return <Ic size={size} strokeWidth={size <= 14 ? 2.1 : 1.85} className={`ic ${className ?? ''}`} aria-hidden="true" />
 }
 
 export function PageHead({ title, sub, icon, tone = 'blue', children }: { title: string; sub?: string; icon?: string; tone?: string; children?: ReactNode }) {

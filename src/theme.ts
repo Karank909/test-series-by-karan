@@ -16,7 +16,7 @@ export function useTheme(): [Theme, (t: Theme) => void] {
   return [t, applyTheme]
 }
 export const ACCENTS: [string, string, string, string][] = [
-  ['indigo', 'Indigo', '#4f63ff', '#8b5cf6'], ['ocean', 'Ocean', '#0284c7', '#14b8a6'], ['sunset', 'Sunset', '#f97316', '#ec4899'],
+  ['blue', 'Blue', '#3b82f6', '#4f46e5'], ['indigo', 'Indigo', '#4f63ff', '#8b5cf6'], ['ocean', 'Ocean', '#0284c7', '#14b8a6'], ['sunset', 'Sunset', '#f97316', '#ec4899'],
   ['forest', 'Forest', '#16a34a', '#0d9488'], ['royal', 'Royal', '#7c3aed', '#c026d3'],
 ]
 /** [key, Hindi name, English name, Hindi line, English line] */
@@ -39,21 +39,22 @@ export type Look = { accent: string; style: string; font: string; qsize: string 
 const LOOK_KEY = 'tsbk-look'
 /** Same look system as the institute's typing website. Saved on this device — each student can choose their own. */
 export function applyLook(look?: Partial<Look>): Look {
-  let cur: Look = { accent: 'indigo', style: 'modern', font: 'mukta', qsize: 'md' }
+  let cur: Look = { accent: 'blue', style: 'modern', font: 'mukta', qsize: 'md' }
   try {
     const saved = JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}')
     if (!saved.v && saved.font === 'inter') delete saved.font // Dec 2026 redesign: Mukta is the new default font
+    if ((saved.v ?? 0) < 3 && saved.accent === 'indigo') delete saved.accent // new design system: Brand Blue is the default
     cur = { ...cur, ...saved }
   } catch { /* ignore */ }
   const next = { ...cur, ...(look ?? {}) }
   if (!STYLES.some(x => x[0] === next.style)) next.style = 'modern'
-  if (!ACCENTS.some(x => x[0] === next.accent)) next.accent = 'indigo'
+  if (!ACCENTS.some(x => x[0] === next.accent)) next.accent = 'blue'
   if (!APP_FONTS.some(x => x[0] === next.font)) next.font = 'mukta'
   if (!QSIZES.some(x => x[0] === next.qsize)) next.qsize = 'md'
   const el = document.documentElement
   el.dataset.accent = next.accent; el.dataset.style = next.style; el.dataset.qsize = next.qsize
   el.style.setProperty('--app-font', (APP_FONTS.find(x => x[0] === next.font) ?? APP_FONTS[0])[2])
-  try { localStorage.setItem(LOOK_KEY, JSON.stringify({ ...next, v: 2 })) } catch { /* ignore */ }
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify({ ...next, v: 3 })) } catch { /* ignore */ }
   window.dispatchEvent(new Event('tsbk-theme'))
   return next
 }

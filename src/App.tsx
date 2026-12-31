@@ -17,13 +17,14 @@ import './design.css'
 import './looks.css'
 import './app.css'
 import './studio.css'
+import './system.css'
 
 applyTheme(initialTheme())
 applyLook()
 applyWarm()
 
 const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'settings', 'admin'] as const
-const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', settings: 'settings', admin: 'admin' }
+const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'papers', settings: 'settings', admin: 'admin' }
 const GROUP_START: Record<string, TKey> = { home: 'grp.study', tests: 'grp.tests', mistakes: 'grp.track', settings: 'grp.account' }
 /** On phones the bottom bar keeps 5 tabs; these open from the profile sheet or inside Tests. */
 const PHONE_HIDE = new Set(['pyq', 'settings', 'admin'])
