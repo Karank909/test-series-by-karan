@@ -367,3 +367,21 @@ html[data-theme='dark'] .login-simple.is-admin .btn.primary { background: #e2e8f
 .soon-card b { font-size: 16px; }
 .soon-tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
 html[data-theme='dark'] .soon-tag { color: #fcd34d; background: rgba(251, 191, 36, .14); }
+
+/* ---------- PYQ page: exam sections → years → papers ---------- */
+.pyq-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; position: sticky; top: 0; z-index: 6; background: var(--bg); padding: 8px 0; }
+.pyq-bar .topic-chips { position: static; padding: 0; margin: 0; flex: 1 1 auto; }
+.pyq-fams button.on, .pyq-exams button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pyq-fams button i { font-style: normal; font-size: 12px; opacity: .75; margin-left: 4px; }
+.pyq-search { flex: 0 1 300px; }
+.pyq-search input { padding: 9px 0; font-size: 14.5px; }
+.pyq-fam { display: flex; flex-direction: column; gap: 14px; }
+.pyq-fam + .pyq-fam { padding-top: 10px; border-top: 1px solid var(--line); }
+.pyq-fam-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pyq-fam-head h2 { margin: 0; font-size: 21px; }
+.pyq-exams { flex-basis: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
+.pyq-exams button { background: var(--panel); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.pyq-year { display: flex; flex-direction: column; gap: 10px; }
+.pyq-year h3 { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 640px) { .pyq-search { flex-basis: 100%; } }
+@media (max-width: 640px) { .pyq-fam .ser-card { flex-direction: column; align-items: stretch; } .pyq-fam .ser-acts { justify-content: flex-start; flex-wrap: wrap; } }

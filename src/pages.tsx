@@ -7,7 +7,7 @@ import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, mark
 import { GROUPS } from './data/groups'
 import { qText, oText } from './lib/qlang'
 import { Icon, PageHead, Section } from './components/ui'
-import { t, nm, getLang, useLang, useQLang, setQLang, getQLang } from './lib/i18n'
+import { t, nm, getLang, useLang, useQLang, setQLang, getQLang, type TKey } from './lib/i18n'
 import { scene } from './components/scene'
 import type { Done } from './App'
 
@@ -541,7 +541,6 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
   const [list, setList] = useState<Pyq[] | null>(null), [err, setErr] = useState('')
   const [exam, setExam] = useState(''), [q, setQ] = useState(''), [busy, setBusy] = useState(''), [rank, setRank] = useState<SeriesTest | null>(null)
   useEffect(() => { pyqList().then(setList).catch(e => setErr(e.message)) }, [])
-  const exams = [...new Set((list ?? []).map(x => x.exam).filter(Boolean))].sort()
   const shown = (list ?? []).filter(x => (x.published || isAdminView(me)) && (!exam || x.exam === exam) && (!q || `${x.title} ${x.exam} ${x.year ?? ''}`.toLowerCase().includes(q.toLowerCase())))
   const openPdf = async (x: Pyq) => { setBusy('pdf' + x.id); try { window.open(await pyqPdfUrl(x.pdf_path!), '_blank', 'noopener') } catch (e) { alert((e as Error).message) } setBusy('') }
   const attempt = async (x: Pyq) => {
@@ -553,34 +552,52 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
     } catch (e) { alert((e as Error).message) }
     setBusy('')
   }
+  // papers sorted into exam sections (CGSSB/Vyapam, CGPSC, …), and inside each section by year — newest first
+  const famOf = (x: Pyq) => /cgpsc|पीएससी|लोक सेवा/i.test(x.exam) ? 'cgpsc' : 'cgssb'
+  const FAMS: [string, TKey, TKey][] = [['cgssb', 'pyqf.cgssb', 'pyqf.cgssbS'], ['cgpsc', 'pyqf.cgpsc', 'pyqf.cgpscS']]
+  const [fam, setFam] = useState('all')
+  const visible = (list ?? []).filter(x => x.published || isAdminView(me))
+  const count = (f: string) => visible.filter(x => famOf(x) === f).length
+  const card = (x: Pyq) => { const T = pyqAsTest(x), mine = p.results.filter(r => r.testId === T.id), best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
+    return <div key={x.id} className="ser-card live">
+      <div className="ser-main"><b className="hi">{x.title}{!x.published && <span className="tag">draft</span>}</b>
+        <span className="muted small hi">{[x.exam, x.note].filter(Boolean).join(' · ')}</span>
+        <div className="ser-meta">{x.qcount > 0 && <><span><Icon name="tests" size={12} /> {t('ser.q', { n: x.qcount })}</span><span><Icon name="clock" size={12} /> {t('ser.min', { n: x.mins })}</span>
+          <span className={x.neg_on ? 'neg' : ''}><Icon name="target" size={12} /> {x.neg_on ? t('ser.neg', { n: +x.neg }) : t('ser.noneg')}</span></>}
+          {mine.length > 0 && <span className="ok-txt">{t('ser.best', { n: best! })} · {t('pyqf.tries', { n: mine.length })}</span>}</div></div>
+      <div className="ser-acts">
+        {x.pdf_path && <button className="btn" disabled={busy === 'pdf' + x.id} onClick={() => openPdf(x)}><Icon name="passage" size={13} /> {t('pyq.pdf')}</button>}
+        {x.qcount > 0 && <button className="btn" onClick={() => setRank(T)}><Icon name="medal" size={13} /> {t('ser.rank')}</button>}
+        {x.qcount > 0 ? <button className="btn primary" disabled={busy === 't' + x.id} onClick={() => attempt(x)}><Icon name="play" size={13} /> {t('pyq.attempt')}</button> : <span className="muted small">{t('pyq.noq')}</span>}
+      </div></div> }
+  const soon = <div className="soon-card"><span className="soon-tag">{t('soon.tag')}</span><b>{t('soon.cgpsc')}</b>
+    <span className="muted small">{t('soon.cgpscP')}</span>
+    <div className="ser-meta"><span><Icon name="passage" size={12} /> {t('soon.p1')}</span><span><Icon name="passage" size={12} /> {t('soon.p2')}</span></div></div>
   return <div className="page">
     <PageHead title={t('tests.h')} sub={t('pyq.sub')} icon="tests" />
     <TestTabs on="pyq" go={go} />
-    <div className="panel"><div className="form-grid">
-      <label>{t('pyq.all')}<select className="inp" value={exam} onChange={e => setExam(e.target.value)}><option value="">{t('pyq.all')}</option>{exams.map(x => <option key={x}>{x}</option>)}</select></label>
-      <label>{t('pyq.search')}<input className="inp" value={q} onChange={e => setQ(e.target.value)} /></label>
-    </div></div>
-    {err ? <div className="empty">{err}</div> : !list ? <div className="empty">{t('loading')}</div> : !shown.length ? <div className="empty"><Icon name="info" /> {t('pyq.none')}</div> :
-      <div className="ser-list">{shown.map(x => { const T = pyqAsTest(x), mine = p.results.filter(r => r.testId === T.id), best = mine.length ? Math.max(...mine.map(r => r.marks ?? 0)) : null
-        return <div key={x.id} className="ser-card live">
-          <div className="ser-main"><b className="hi">{x.title}{!x.published && <span className="tag">draft</span>}</b>
-            <span className="muted small hi">{[x.exam, x.year, x.note].filter(Boolean).join(' · ')}</span>
-            <div className="ser-meta">{x.qcount > 0 && <><span><Icon name="tests" size={12} /> {t('ser.q', { n: x.qcount })}</span><span><Icon name="clock" size={12} /> {t('ser.min', { n: x.mins })}</span>
-              <span className={x.neg_on ? 'neg' : ''}><Icon name="target" size={12} /> {x.neg_on ? t('ser.neg', { n: +x.neg }) : t('ser.noneg')}</span></>}
-              {best != null && <span className="ok-txt">{t('ser.best', { n: best })}</span>}</div></div>
-          <div className="ser-acts">
-            {x.pdf_path && <button className="btn" disabled={busy === 'pdf' + x.id} onClick={() => openPdf(x)}><Icon name="passage" size={13} /> {t('pyq.pdf')}</button>}
-            {x.qcount > 0 && <button className="btn" onClick={() => setRank(T)}><Icon name="medal" size={13} /> {t('ser.rank')}</button>}
-            {x.qcount > 0 ? <button className="btn primary" disabled={busy === 't' + x.id} onClick={() => attempt(x)}><Icon name="play" size={13} /> {t('pyq.attempt')}</button> : <span className="muted small">{t('pyq.noq')}</span>}
-          </div></div> })}</div>}
+    <div className="pyq-bar">
+      <div className="topic-chips pyq-fams" role="tablist">
+        <button role="tab" aria-selected={fam === 'all'} className={fam === 'all' ? 'on' : ''} onClick={() => { setFam('all'); setExam('') }}>{t('pyq.all')} <i>{visible.length}</i></button>
+        {FAMS.map(([f, k]) => <button key={f} role="tab" aria-selected={fam === f} className={fam === f ? 'on' : ''} onClick={() => { setFam(f); setExam('') }}>{t(k)} <i>{count(f) || t('soon.tag')}</i></button>)}
+      </div>
+      <label className="search-field pyq-search"><Icon name="search" size={14} /><input className="inp" value={q} onChange={e => setQ(e.target.value)} placeholder={t('pyq.search')} aria-label={t('pyq.search')} /></label>
+    </div>
+    {err ? <div className="empty">{err}</div> : !list ? <div className="empty">{t('loading')}</div> :
+      FAMS.filter(([f]) => fam === 'all' || fam === f).map(([f, k, ks]) => {
+        const inFam = shown.filter(x => famOf(x) === f)
+        const exs = [...new Set(visible.filter(x => famOf(x) === f).map(x => x.exam))].sort()
+        const years = [...new Set(inFam.map(x => x.year ?? 0))].sort((a, b) => b - a)
+        if (!inFam.length && f !== 'cgpsc' && (q || exam)) return null
+        return <section key={f} className="pyq-fam">
+          <div className="pyq-fam-head"><h2>{t(k)}</h2><span className="muted small">{t(ks)}</span>
+            {exs.length > 1 && <div className="pyq-exams">{['', ...exs].map(e => <button key={e || 'all'} className={exam === e ? 'on' : ''} onClick={() => setExam(e)}>{e || t('pyq.all')}</button>)}</div>}</div>
+          {!inFam.length ? (f === 'cgpsc' && !q ? soon : <div className="empty"><Icon name="info" /> {t('pyq.none')}</div>) :
+            years.map(y => <div key={y} className="pyq-year"><h3>{y || t('pyqf.noyear')}<span className="muted small"> · {t('pyqf.papers', { n: inFam.filter(x => (x.year ?? 0) === y).length })}</span></h3>
+              <div className="ser-list">{inFam.filter(x => (x.year ?? 0) === y).map(card)}</div></div>)}
+          {f === 'cgssb' && !q && !exam && <PatternList start={start} />}
+        </section> })}
     {rank && <RankList test={rank} close={() => setRank(null)} />}
-    {list && !list.some(x => x.published && /cgpsc/i.test(x.exam)) && <Section title={t('soon.h')} icon="passage" sub={t('soon.sub')}>
-      <div className="soon-card"><span className="soon-tag">{t('soon.tag')}</span>
-        <b>{t('soon.cgpsc')}</b>
-        <span className="muted small">{t('soon.cgpscP')}</span>
-        <div className="ser-meta"><span><Icon name="passage" size={12} /> {t('soon.p1')}</span><span><Icon name="passage" size={12} /> {t('soon.p2')}</span></div></div>
-    </Section>}
-    <PatternList start={start} />
   </div>
 }
 
