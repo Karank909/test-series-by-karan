@@ -605,9 +605,9 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
         if (!inFam.length && f !== 'cgpsc' && (q || exam || year)) return null
         return <section key={f} className="pyq-fam">
           <div className="pyq-fam-head"><h2>{t(k)}</h2><span className="muted small">{t(ks)}</span>
-            {exs.length > 1 && <div className="pyq-exams">{['', ...exs].map(e => <button key={e || 'all'} className={exam === e ? 'on' : ''} onClick={() => setExam(e)}>{e || t('pyq.all')}</button>)}</div>}</div>
+            {exs.length > 1 && <div className="pyq-exams">{['', ...exs].map(e => <button key={e || 'all'} className={exam === e ? 'on' : ''} onClick={() => setExam(e)}>{e ? e.replace(/^(CGSSB|CGPSC)[^—]*—\s*/, '') : t('pyq.all')}</button>)}</div>}</div>
           {!inFam.length ? (f === 'cgpsc' && !q ? soon : <div className="empty"><Icon name="info" /> {t('pyq.none')}</div>) :
-            years.map(y => <div key={y} className="pyq-year"><h3>{y || t('pyqf.noyear')}<span className="muted small"> · {t('pyqf.papers', { n: inFam.filter(x => (x.year ?? 0) === y).length })}</span></h3>
+            years.map(y => <div key={y} className="pyq-year">{(y || years.length > 1) && <h3>{y || t('pyqf.noyear')}<span className="muted small"> · {t('pyqf.papers', { n: inFam.filter(x => (x.year ?? 0) === y).length })}</span></h3>}
               <div className="paper-list">{inFam.filter(x => (x.year ?? 0) === y).map(card)}</div></div>)}
           {f === 'cgssb' && !q && !exam && !year && <PatternList start={start} />}
         </section> })}
