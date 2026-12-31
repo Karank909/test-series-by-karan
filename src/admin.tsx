@@ -1,3 +1,4 @@
+import { MotiAdmin } from './moti'
 import { useEffect, useMemo, useState } from 'react'
 import { SUBJECTS, subject, chapter } from './data'
 import type { Q } from './data/types'
@@ -13,13 +14,13 @@ const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString('en-IN', { 
 const fmtDT = (d?: string) => d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'
 const L = 'ABCD'
 type Flash = (m: string) => void
-type Tab = 'students' | 'devices' | 'series' | 'pyq' | 'questions' | 'settings'
+type Tab = 'students' | 'devices' | 'series' | 'pyq' | 'questions' | 'settings' | 'moti'
 
 export function Admin() {
   const [msg, setMsg] = useState(''), [err, setErr] = useState('')
   const [tab, setTab] = useState<Tab>('series')
   const flash: Flash = m => { setMsg(m); setErr(''); setTimeout(() => setMsg(''), 6000) }
-  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['pyq', 'PYQ papers', 'passage'], ['questions', 'Question bank', 'list'], ['students', 'Students', 'users'], ['devices', 'Devices', 'laptop'], ['settings', 'Settings, notice & notes', 'rules']]
+  const TABS: [Tab, string, string][] = [['series', 'Test series', 'trophy'], ['pyq', 'PYQ papers', 'passage'], ['questions', 'Question bank', 'list'], ['moti', 'Motivation', 'flame'], ['students', 'Students', 'users'], ['devices', 'Devices', 'laptop'], ['settings', 'Settings, notice & notes', 'rules']]
   return (
     <div className="page">
       <PageHead title="Admin panel" sub="Build test series, manage every question, set timing and negative marking, and follow your students." icon="admin" />
@@ -29,6 +30,7 @@ export function Admin() {
       {tab === 'series' && <SeriesAdmin flash={flash} setErr={setErr} />}
       {tab === 'pyq' && <PyqAdmin flash={flash} setErr={setErr} />}
       {tab === 'questions' && <QuestionAdmin flash={flash} setErr={setErr} />}
+      {tab === 'moti' && <MotiAdmin flash={flash} setErr={setErr} />}
       {tab === 'students' && <StudentsAdmin flash={flash} setErr={setErr} />}
       {tab === 'devices' && <DevicesAdmin flash={flash} setErr={setErr} />}
       {tab === 'settings' && <SettingsAdmin flash={flash} setErr={setErr} />}
