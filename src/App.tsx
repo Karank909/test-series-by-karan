@@ -16,6 +16,7 @@ import './theme.css'
 import './design.css'
 import './looks.css'
 import './app.css'
+import './studio.css'
 
 applyTheme(initialTheme())
 applyLook()
@@ -23,6 +24,8 @@ applyLook()
 const TABS = ['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'settings', 'admin'] as const
 const ICON: Record<string, string> = { home: 'home', subjects: 'subjects', tests: 'tests', mistakes: 'mistakes', progress: 'progress', pyq: 'passage', settings: 'settings', admin: 'admin' }
 const GROUP_START: Record<string, TKey> = { home: 'grp.study', tests: 'grp.tests', mistakes: 'grp.track', settings: 'grp.account' }
+/** On phones the bottom bar keeps 5 tabs; these open from the profile sheet or inside Tests. */
+const PHONE_HIDE = new Set(['pyq', 'settings', 'admin'])
 const SHORT: Record<string, TKey> = { subjects: 'nav.subjects.s', mistakes: 'nav.mistakes.s', pyq: 'nav.pyq.s' }
 const readHash = () => decodeURIComponent(location.hash.replace('#', '')) || 'home'
 
@@ -38,6 +41,7 @@ export default function App() {
   const lang = useLang()
   const LEAVE = t('leave')
   const inTest = useRef(false)
+  const [sheet, setSheet] = useState(false)
   useEffect(() => { initCloud() }, [])
   const admin = me?.role === 'admin'
 
@@ -55,7 +59,7 @@ export default function App() {
     return () => { removeEventListener('popstate', onPop); removeEventListener('beforeunload', onUnload) }
   }, [LEAVE])
 
-  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] } = {}) => {
+  const start = (kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[]; set?: number } = {}) => {
     const q = buildQuiz(kind, opts)
     if (!q) { alert(t('noq')); return }
     setQuiz(q); setDone(null); go('quiz', true); inTest.current = q.mode === 'exam'
@@ -74,6 +78,10 @@ export default function App() {
   const highlighted = top === 'subject' || top === 'chapter' ? 'subjects' : top === 'quiz' || top === 'result' ? 'tests' : top
   const tabs = TABS.filter(k => k !== 'admin' || admin)
   const arg = route.slice(top.length + 1)
+  const phoneOn = highlighted === 'pyq' ? 'tests' : highlighted
+  const pageTitle = t(`nav.${['home', 'subjects', 'tests', 'pyq', 'mistakes', 'progress', 'settings', 'admin'].includes(highlighted) ? highlighted : 'home'}` as TKey)
+  const doLogout = async () => { if (inTest.current && !confirm(LEAVE)) return; inTest.current = false; setSheet(false); await logout(); setRoute('home'); history.replaceState(null, '', '#home') }
+  const initial = me.full_name.trim()[0]?.toUpperCase()
 
   return (
     <div className="shell">
@@ -83,7 +91,7 @@ export default function App() {
         </button>
         <nav aria-label="Main">{tabs.map(k => { const n = t(`nav.${k}` as TKey); return (<span key={k} style={{ display: 'contents' }}>
           {GROUP_START[k] && <div className="nav-label">{t(GROUP_START[k])}</div>}
-          <button className={highlighted === k ? 'on' : ''} aria-current={highlighted === k ? 'page' : undefined} title={n} onClick={() => go(k)}>
+          <button className={`${highlighted === k ? 'on' : ''} ${phoneOn === k ? 'm-on' : ''} ${PHONE_HIDE.has(k) ? 'm-hide' : ''}`} aria-current={highlighted === k ? 'page' : undefined} title={n} onClick={() => go(k)}>
             <Icon name={ICON[k]} size={18} /><span className="lbl-long">{n}</span><span className="lbl-short">{SHORT[k] ? t(SHORT[k]) : n}</span>
           </button></span>) })}</nav>
         <div className="side-foot">
@@ -91,19 +99,37 @@ export default function App() {
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')} · {admin ? 'Admin' : me.batch || 'Student'}</span></div></div>
           {langBtn('theme-btn lang-btn')}
           <div className="row"><button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button>
-            <button className="theme-btn" onClick={async () => { if (inTest.current && !confirm(LEAVE)) return; inTest.current = false; await logout(); setRoute('home'); history.replaceState(null, '', '#home') }}><Icon name="logout" size={14} />{t('logout')}</button></div>
+            <button className="theme-btn" onClick={doLogout}><Icon name="logout" size={14} />{t('logout')}</button></div>
         </div>
       </aside>
+      <header className="appbar">
+        <button className="appbar-logo" onClick={() => go('home')} aria-label="Home"><LogoMark size={34} /></button>
+        <b className="appbar-title">{pageTitle}</b>
+        <button className="appbar-av" onClick={() => setSheet(true)} aria-label={t('u.menu')} aria-haspopup="dialog"><span className="av">{initial}</span></button>
+      </header>
+      {sheet && <div className="sheet-wrap" role="dialog" aria-modal="true" aria-label={t('u.menu')} onClick={e => { if (e.target === e.currentTarget) setSheet(false) }}>
+        <div className="sheet">
+          <div className="sheet-who"><span className="av lg">{initial}</span><div><b>{me.full_name}</b><span>{me.username}{me.batch ? ' · ' + me.batch : ''}</span>
+            <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')}</span></div></div>
+          <button className="sheet-row" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />{theme === 'dark' ? t('day') : t('night')}</button>
+          <button className="sheet-row" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}><Icon name="lang" size={18} />{t('lang.switch')}</button>
+          <button className="sheet-row" onClick={() => { setSheet(false); go('pyq') }}><Icon name="passage" size={18} />{t('nav.pyq')}</button>
+          <button className="sheet-row" onClick={() => { setSheet(false); go('settings') }}><Icon name="settings" size={18} />{t('nav.settings')}</button>
+          {admin && <button className="sheet-row" onClick={() => { setSheet(false); go('admin') }}><Icon name="admin" size={18} />{t('nav.admin')}</button>}
+          <button className="sheet-row danger" onClick={doLogout}><Icon name="logout" size={18} />{t('logout')}</button>
+          <button className="btn sheet-close" onClick={() => setSheet(false)}>{t('u.close')}</button>
+        </div>
+      </div>}
       <div className="main">
         <main>
           {top === 'home' && <Home go={go} start={start} />}
           {top === 'subjects' && <SubjectsPage go={go} />}
           {top === 'subject' && <SubjectPage id={arg} go={go} start={start} />}
           {top === 'chapter' && <ChapterPage key={arg} id={arg} go={go} start={start} />}
-          {top === 'tests' && <TestsPage start={start} />}
-          {top === 'quiz' && (quiz ? <QuizPage key={quiz.start} quiz={quiz} finish={finish} /> : <TestsPage start={start} />)}
-          {top === 'result' && (done ? <ResultPage done={done} go={go} start={start} /> : <TestsPage start={start} />)}
-          {top === 'pyq' && <PyqPage start={start} />}
+          {top === 'tests' && <TestsPage start={start} go={go} />}
+          {top === 'quiz' && (quiz ? <QuizPage key={quiz.start} quiz={quiz} finish={finish} /> : <TestsPage start={start} go={go} />)}
+          {top === 'result' && (done ? <ResultPage done={done} go={go} start={start} /> : <TestsPage start={start} go={go} />)}
+          {top === 'pyq' && <PyqPage start={start} go={go} />}
           {top === 'mistakes' && <MistakesPage start={start} />}
           {top === 'progress' && <ProgressPage />}
           {top === 'settings' && <SettingsPage />}

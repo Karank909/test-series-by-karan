@@ -3,14 +3,15 @@ import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import { PATTERNS } from './data/patterns'
 import type { Q, Topic } from './data/types'
 import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
-import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, patternTest, type Kind, type Quiz } from './lib/engine'
+import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, patternTest, setCount, type Kind, type Quiz } from './lib/engine'
+import { GROUPS } from './data/groups'
 import { Icon, PageHead, Section } from './components/ui'
 import { t, nm, getLang } from './lib/i18n'
 import { scene } from './components/scene'
 import type { Done } from './App'
 
 export type Nav = (route: string, force?: boolean) => void
-export type Start = (k: Kind, o?: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] }) => void
+export type Start = (k: Kind, o?: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[]; set?: number }) => void
 const L = 'ABCD'
 const pctOf = (a: number, b: number) => b ? Math.round(a * 100 / b) : 0
 const fmtD = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
@@ -33,66 +34,92 @@ export function kindName(kind: string, sid?: string, cid?: string, n?: number) {
 
 
 // ================================================================ HOME
+/** "x/y chapters read" for a subject */
+const readCount = (p: Progress, sid: string) => { const s = subject(sid); return s ? s.chapters.filter(c => p.chaptersRead[`${sid}.${c.id}`]).length : 0 }
 export function Home({ go, start }: { go: Nav; start: Start }) {
   const { me, prog: p, content } = useCloud()
-  const hour = new Date().getHours()
-  const greet = hour < 12 ? t('g.morning') : hour < 17 ? t('g.day') : t('g.evening')
-  const exam = { date: content.examDate || DEFAULT_EXAM.date, name: content.examName || nm(DEFAULT_EXAM.name) }
-  const daysLeft = Math.ceil((new Date(exam.date + 'T00:00').getTime() - new Date(dayKey() + 'T00:00').getTime()) / 864e5)
+  const lang = getLang()
+  const examName = content.examName || nm(DEFAULT_EXAM.name)
+  const [examTitle, examPosts] = examName.split(' — ')
+  const examDate = content.examDate || DEFAULT_EXAM.date
+  const daysLeft = Math.ceil((new Date(examDate + 'T00:00').getTime() - new Date(dayKey() + 'T00:00').getTime()) / 864e5)
   const all = accOf(p, () => true)
   const due = dueMistakes(p).length
-  const todayDone = p.daily[dayKey()]
   const answeredToday = Object.values(p.att).filter(a => a.last === dayKey()).length
-  const R = 46, C = 2 * Math.PI * R, ring = Math.min(100, pctOf(answeredToday, 20))
+  const filled = Math.min(20, answeredToday)
   const next = SUBJECTS.flatMap(s => s.chapters.map(c => ({ s, c, id: `${s.id}.${c.id}` }))).find(x => !p.chaptersRead[x.id]) ?? null
   const st = streak(p)
+  const solved = Object.keys(p.att).length
+  const fresh = solved === 0
+  const dateTxt = new Date(examDate + 'T00:00').toLocaleDateString(lang === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
-    <div className="page">
+    <div className="page home">
       {content.notice?.trim() && <div className="notice"><span className="badge-ic tone-orange"><Icon name="notice" /></span><div><b>{t('notice')}</b><p>{content.notice}</p></div></div>}
-      <div className="hero">
-        <div className="hero-text">
-          <span className="hero-kicker"><Icon name={hour < 17 ? 'sun' : 'moon'} size={13} />{greet}, {me?.full_name}</span>
-          <h1>{daysLeft > 0 ? t('home.days', { n: daysLeft }) : t('home.nodays')}</h1>
-          <p>{exam.name} · {new Date(exam.date + 'T00:00').toLocaleDateString(getLang() === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-          <div className="hero-actions">
-            <button className="btn primary lg" onClick={() => start('daily')}><Icon name="play" size={15} /> {t('daily20')} {todayDone != null && '✓'}</button>
-            <button className="btn light lg" onClick={() => start('mock')}><Icon name="tests" size={15} /> {t('fullMock')}</button>
-            {due > 0 && <button className="btn light lg" onClick={() => start('revise')}><Icon name="repeat" size={15} /> {t('reviseN', { n: due })}</button>}
+
+      <section className="admit" aria-label={examTitle}>
+        <div className="admit-top">
+          <div className="admit-id">
+            <span className="admit-org">{t('u.admit.org')}</span>
+            <h1 className="admit-title">{examTitle}</h1>
+            {examPosts && <p className="admit-posts">{examPosts}</p>}
+            <dl className="admit-fields">
+              <div><dt>{t('u.admit.cand')}</dt><dd>{me?.full_name}</dd></div>
+              <div><dt>{t('u.admit.roll')}</dt><dd>{me?.username || '—'}</dd></div>
+              <div><dt>{t('u.admit.date')}</dt><dd>{dateTxt}</dd></div>
+            </dl>
+          </div>
+          <div className="admit-count">
+            {daysLeft > 0 ? <><b>{daysLeft}</b><span>{t('u.admit.left')}</span></> : <span className="admit-count-txt">{daysLeft === 0 ? t('u.admit.today') : t('u.admit.over')}</span>}
           </div>
         </div>
-        <div className="ring" aria-label={`${ring}% of today's 20 questions`}>
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r={R} className="ring-bg" /><circle cx="60" cy="60" r={R} className="ring-fg" strokeDasharray={C} strokeDashoffset={C * (1 - ring / 100)} /></svg>
-          <div className="ring-label"><b>{answeredToday}</b><span>{t('ring')}</span></div>
+        <div className="admit-omr">
+          <div className="omr-head"><span>{t('u.omr')}</span><b>{filled}/20</b></div>
+          <ol className="omr-row" aria-label={`${filled} / 20`}>
+            {Array.from({ length: 20 }, (_, k) => <li key={k} className={k < filled ? 'on' : ''}><span>{k + 1}</span><i /></li>)}
+          </ol>
+          <div className="omr-acts">
+            <button className="btn primary" onClick={() => start('daily')}><Icon name="play" size={14} /> {filled >= 20 ? t('u.omr.more') : t('u.omr.start')}</button>
+            {filled >= 20 && <span className="ok-txt"><Icon name="ok" size={14} /> {t('u.omr.done')}</span>}
+            {due > 0 && <button className="btn" onClick={() => start('revise')}><Icon name="repeat" size={14} /> {t('u.rev', { n: due })}</button>}
+          </div>
         </div>
+      </section>
+
+      <div className="home-next">
+        {next && <button className="next-card" onClick={() => go('chapter:' + next.id)}>
+          <span className={`badge-ic tone-${next.s.tone}`}><Icon name={next.s.icon} size={20} /></span>
+          <span className="next-body"><span className="next-k">{t('u.cont')}</span><b className="hi">{nm(next.c)}</b><span className="muted">{nm(next.s)}</span></span>
+          <span className="btn sm">{t('u.cont.btn')}</span>
+        </button>}
+        <button className="next-card mock" onClick={() => start('mock', { n: 100 })}>
+          <span className="badge-ic tone-blue"><Icon name="tests" size={20} /></span>
+          <span className="next-body"><span className="next-k">{t('u.mock')}</span><b>{t('fullMock')}</b><span className="muted">{t('u.mock.d')}</span></span>
+          <span className="btn sm">{t('u.mock.btn')}</span>
+        </button>
       </div>
 
-      {next && <div className="continue-card">
-        <div className="cc-left"><span className={`badge-ic tone-${next.s.tone}`} style={{ width: 52, height: 52, borderRadius: 16 }}><Icon name={next.s.icon} size={22} /></span>
-          <div><span className="muted small">{nm(next.s)} · {t('nextCh')}</span><b>{nm(next.c)}</b><span className="muted small">{next.c.story ? t('flow.story') : t('flow.notes')}</span></div></div>
-        <button className="btn primary" onClick={() => go('chapter:' + next.id)}>{t('startReading')} <Icon name="next" size={14} /></button>
-      </div>}
+      {fresh ? <section className="guide">
+        <h2>{t('u.guide')}</h2>
+        <ol className="guide-steps">
+          {(['1', '2', '3'] as const).map(k => <li key={k}><b>{t(`u.g${k}` as 'u.g1')}</b><span>{t(`u.g${k}.d` as 'u.g1.d')}</span></li>)}
+        </ol>
+      </section> : <section className="stat-band" aria-label={t('nav.progress')}>
+        <div><span>{t('u.s.acc')}</span><b>{all.pct == null ? '—' : all.pct + '%'}</b></div>
+        <div><span>{t('u.s.solved')}</span><b>{solved}<small>/{allQuestions().length}</small></b></div>
+        <div><span>{t('u.s.rev')}</span><b className={due ? 'bad-txt2' : ''}>{due}</b></div>
+        <div><span>{t('u.s.streak')}</span><b>{st}</b><span className="streak-dots" aria-hidden="true">{Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const key = dayKey(d); const on = p.daily[key] != null || p.results.some(r => r.date.startsWith(key)); return <i key={k} className={on ? 'on' : ''} /> })}</span></div>
+      </section>}
 
-      <div className="kpi-row">
-        <div className="kpi kpi-blue"><div className="kpi-top"><span className="kpi-label">{t('k.acc')}</span><span className="kpi-ic"><Icon name="target" size={15} /></span></div>
-          <div className="kpi-val">{all.pct == null ? '—' : all.pct + '%'}</div><div className="kpi-sub">{t('k.answered', { n: all.n })}</div></div>
-        <div className="kpi kpi-violet"><div className="kpi-top"><span className="kpi-label">{t('k.seen')}</span><span className="kpi-ic"><Icon name="tests" size={15} /></span></div>
-          <div className="kpi-val">{Object.keys(p.att).length}<small> / {allQuestions().length}</small></div>
-          <div className="kpi-bar"><div style={{ width: `${pctOf(Object.keys(p.att).length, allQuestions().length)}%` }} /></div><div className="kpi-sub">{t('k.bank')}</div></div>
-        <div className="kpi kpi-red"><div className="kpi-top"><span className="kpi-label">{t('k.mis')}</span><span className="kpi-ic"><Icon name="mistakes" size={15} /></span></div>
-          <div className="kpi-val">{due}<small> {t('k.today')}</small></div><div className="kpi-sub">{t('k.toLearn', { n: Object.keys(p.mis).length })}</div></div>
-        <div className="kpi kpi-orange"><div className="kpi-top"><span className="kpi-label">{t('k.streak')}</span><span className="kpi-ic"><Icon name="flame" size={15} /></span></div>
-          <div className="kpi-val">{st}<small> {t('k.days')}</small></div>
-          <div className="kpi-dots">{Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const key = dayKey(d); const on = p.daily[key] != null || p.results.some(r => r.date.startsWith(key)); return <i key={k} className={on ? 'on' : ''} /> })}</div>
-          <div className="kpi-sub">{t('k.last7')}</div></div>
-      </div>
-
-      <Section title={t('subjects')} icon="subjects" right={<button className="btn sm" onClick={() => go('subjects')}>{t('allSubjects')} <Icon name="next" size={12} /></button>}>
-        <div className="tiles2">{SUBJECTS.map(s => { const a = subjAcc(p, s.id); return (
-          <button key={s.id} className={`tile2 t-${s.tone === 'pink' ? 'red' : s.tone}`} onClick={() => go('subject:' + s.id)}>
-            <span className={`tile2-ic tone-${s.tone}`}><Icon name={s.icon} size={22} /></span>
-            <span className="tile2-body"><b className="hi">{nm(s)}</b><span>{t('chN', { n: s.chapters.length })} · {a.pct == null ? t('notStarted') : t('accN', { n: a.pct })}</span></span>
-            <span className="tile2-go"><Icon name="next" size={12} /></span></button>) })}</div>
-      </Section>
+      <section className="home-subj">
+        <div className="sec-head"><h2>{t('subjects')}</h2><button className="btn sm ghost" onClick={() => go('subjects')}>{t('allSubjects')}</button></div>
+        <div className="subj-rows">{SUBJECTS.map(s => { const a = subjAcc(p, s.id), r = readCount(p, s.id); return (
+          <button key={s.id} className="subj-row" onClick={() => go('subject:' + s.id)}>
+            <span className={`badge-ic tone-${s.tone}`}><Icon name={s.icon} size={18} /></span>
+            <span className="subj-row-main"><b className="hi">{nm(s)}</b>
+              <span className="subj-meter"><i style={{ width: `${pctOf(r, s.chapters.length)}%` }} /></span></span>
+            <span className="subj-row-meta"><span>{t('u.subj.read', { r, n: s.chapters.length })}</span>{a.pct != null && <span className={a.pct < 50 ? 'bad-txt2' : 'ok-txt'}>{t('u.subj.acc', { n: a.pct })}</span>}</span>
+          </button>) })}</div>
+      </section>
     </div>
   )
 }
@@ -103,39 +130,66 @@ export function SubjectsPage({ go }: { go: Nav }) {
   return (
     <div className="page">
       <PageHead title={t('nav.subjects')} sub={t('subj.sub')} icon="subjects" />
-      <div className="subj-grid">{SUBJECTS.map(s => { const a = subjAcc(p, s.id); const n = allQuestions().filter(q => q.s === s.id).length; return (
-        <button key={s.id} className="ch-card" onClick={() => go('subject:' + s.id)}>
-          <span className={`badge-ic tone-${s.tone}`} style={{ width: 52, height: 52, borderRadius: 16 }}><Icon name={s.icon} size={22} /></span>
-          <span style={{ flex: 1 }}><b className="hi">{nm(s)}</b><span className="muted">{t('chN', { n: s.chapters.length })} · {t('qN', { n })}</span>
-            <div className="progress-line"><div style={{ width: `${a.pct ?? 0}%` }} /></div></span>
+      <div className="subj-rows">{SUBJECTS.map(s => { const a = subjAcc(p, s.id), r = readCount(p, s.id), n = allQuestions().filter(q => q.s === s.id).length; return (
+        <button key={s.id} className="subj-row" onClick={() => go('subject:' + s.id)}>
+          <span className={`badge-ic tone-${s.tone}`}><Icon name={s.icon} size={18} /></span>
+          <span className="subj-row-main"><b className="hi">{nm(s)}</b><span className="muted small">{t('chN', { n: s.chapters.length })}, {t('qN', { n })}</span>
+            <span className="subj-meter"><i style={{ width: `${pctOf(r, s.chapters.length)}%` }} /></span></span>
+          <span className="subj-row-meta"><span>{t('u.subj.read', { r, n: s.chapters.length })}</span>{a.pct != null && <span className={a.pct < 50 ? 'bad-txt2' : 'ok-txt'}>{t('u.subj.acc', { n: a.pct })}</span>}</span>
         </button>) })}</div>
     </div>
   )
 }
 
+/** Chapters of a subject in display order, split into groups. */
+function groupsOf(sid: string) {
+  const s = subject(sid)!, gs = GROUPS[sid] ?? [], used = new Set(gs.flatMap(g => g.ids))
+  const out = gs.map(g => ({ name: getLang() === 'en' ? g.en : g.hi, chs: g.ids.map(id => s.chapters.find(c => c.id === id)).filter(Boolean) as typeof s.chapters }))
+  const rest = s.chapters.filter(c => !used.has(c.id))
+  if (rest.length) out.push({ name: gs.length ? t('subjects') : '', chs: rest })
+  return out.filter(g => g.chs.length)
+}
 export function SubjectPage({ id, go, start }: { id: string; go: Nav; start: Start }) {
   const { prog: p } = useCloud()
+  const [q, setQ] = useState('')
   const s = subject(id)
   if (!s) return <div className="empty">{t('notFound')} <button className="link" onClick={() => go('subjects')}>{t('allSubjects')}</button></div>
   const a = subjAcc(p, s.id)
-  const n = allQuestions().filter(q => q.s === s.id).length
+  const n = allQuestions().filter(qq => qq.s === s.id).length
+  const needle = q.trim().toLowerCase()
+  const hit = (c: typeof s.chapters[number]) => !needle || `${c.hi} ${c.en} ${c.topics.map(tp => tp.t + ' ' + tp.te).join(' ')}`.toLowerCase().includes(needle)
+  let no = 0
+  const groups = groupsOf(s.id).map(g => ({ ...g, chs: g.chs.map(c => ({ c, no: ++no })).filter(x => hit(x.c)) })).filter(g => g.chs.length)
   return (
     <div className="page">
       <div><button className="btn sm ghost" onClick={() => go('subjects')}><Icon name="back" size={12} /> {t('allSubjects')}</button></div>
-      <PageHead title={nm(s)} sub={`${t('chN', { n: s.chapters.length })} · ${t('qN', { n })}${a.pct != null ? ` · ${t('yourAcc', { n: a.pct })}` : ''}`} icon={s.icon} tone={s.tone}>
+      <PageHead title={nm(s)} sub={`${t('chN', { n: s.chapters.length })}, ${t('qN', { n })}${a.pct != null ? ` — ${t('yourAcc', { n: a.pct })}` : ''}`} icon={s.icon} tone={s.tone}>
         <button className="btn primary" onClick={() => start('subject-test', { s: s.id, n: 25 })}><Icon name="tests" size={14} /> {t('subjTest')}</button>
       </PageHead>
-      <div className="ch-list">{s.chapters.map((c, i) => { const cid = `${s.id}.${c.id}`; const seen = seenPct(p, cid); const read = !!p.chaptersRead[cid]; return (
-        <button key={c.id} className={`ch-card ${read && seen === 100 ? 'done' : ''}`} onClick={() => go('chapter:' + cid)}>
-          <span className="ch-no">{read && seen === 100 ? <Icon name="check" size={16} /> : i + 1}</span>
-          <span style={{ flex: 1 }}><b className="hi">{nm(c)}</b><span className="muted">{t('qN', { n: c.q.length })}{c.story ? ' · ' + t('hasStory') : ''}{read ? ' · ' + t('read') : ''}</span>
-            <div className="progress-line"><div style={{ width: `${seen}%` }} /></div></span>
-        </button>) })}</div>
+      {s.chapters.length > 8 && <label className="search-field"><Icon name="search" size={16} /><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={t('u.search')} aria-label={t('u.search')} /></label>}
+      {!groups.length && <div className="empty">{t('u.search.none', { q })}</div>}
+      {groups.map(g => <section key={g.name} className="ch-group">
+        {g.name && <h2 className="ch-group-h">{g.name}<span>{g.chs.length}</span></h2>}
+        <div className="ch-rows">{g.chs.map(({ c, no }) => { const cid = `${s.id}.${c.id}`, seen = seenPct(p, cid), read = !!p.chaptersRead[cid], ca = accOf(p, qid => qid.startsWith(cid + '.')), qn = allQuestions().filter(qq => qq.c === cid).length
+          const st = read && seen >= 100 ? 'done' : read ? 'read' : 'new'
+          return (
+          <button key={c.id} className={`ch-row st-${st}`} onClick={() => go('chapter:' + cid)}>
+            <span className="ch-row-no">{st === 'done' ? <Icon name="check" size={14} /> : no}</span>
+            <span className="ch-row-main"><b className="hi">{nm(c)}</b>
+              <span className="ch-row-sub"><span>{t('qN', { n: qn })}</span>{seen > 0 && <span>{seen}% {t('u.seen')}</span>}{ca.pct != null && <span className={ca.pct < 50 ? 'bad-txt2' : 'ok-txt'}>{t('u.subj.acc', { n: ca.pct })}</span>}</span></span>
+            <span className={`ch-pill ${st}`}>{t(`u.st.${st}` as 'u.st.new')}</span>
+          </button>) })}</div>
+      </section>)}
     </div>
   )
 }
 
 // ================================================================ CHAPTER
+/** Make years, amounts and counts in a note line stand out. */
+function marked(line: string) {
+  const parts = line.split(/(\d[\d,.]*(?:\s?(?:ई\.|किमी|वर्ग किमी|हेक्टेयर|%|मीटर|किग्रा|करोड़|लाख))?)/)
+  return parts.map((x, k) => k % 2 ? <b key={k} className="num">{x}</b> : x)
+}
 export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Start }) {
   const { prog: p, content } = useCloud()
   const found = chapter(id)
@@ -149,16 +203,20 @@ export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Sta
   const n = allQuestions().filter(q => q.c === id).length
   const a = accOf(p, qid => qid.startsWith(id + '.'))
   const idx = s.chapters.findIndex(x => x.id === c.id), nextC = s.chapters[idx + 1]
+  const readOn = p.chaptersRead[id]
   const markRead = () => { if (!p.chaptersRead[id]) updateProgress(pp => ({ ...pp, chaptersRead: { ...pp.chaptersRead, [id]: dayKey() } })) }
   const tabs = ([['story', t('tab.story'), 'story'], ['notes', t('tab.notes'), 'read'], ['practice', t('tab.practice'), 'tests']] as const).filter(t => t[0] !== 'story' || c.story)
   const ps = c.story?.panels ?? [], pn = ps[Math.min(panel, ps.length - 1)]
   const bi = s.id === 'eng' /* General English is taught in both languages; all other material is Hindi only */
   const speak = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(pn.t); u.lang = 'hi-IN'; u.rate = .95; speechSynthesis.speak(u) } catch { alert(t('noVoice')) } }
+  const sets = setCount(id)
+  const lastSet = (k: number) => [...p.results].reverse().find(r => r.kind === 'practice' && r.c === id && r.set === k)
+  const jump = (k: number) => document.getElementById(`tp-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
-    <div className="page">
+    <div className="page chapter">
       <div><button className="btn sm ghost" onClick={() => go('subject:' + s.id)}><Icon name="back" size={12} /> {nm(s)}</button></div>
-      <PageHead title={nm(c)} sub={`${t('qN', { n })}${a.pct != null ? ` · ${t('yourAcc', { n: a.pct })}` : ''}`} icon={s.icon} tone={s.tone} />
-      <div className="seg" role="tablist" style={{ alignSelf: 'flex-start' }}>{tabs.map(([k, l, ic]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setPanel(0); if (k === 'practice') markRead() }}><Icon name={ic} size={14} />{l}</button>)}</div>
+      <PageHead title={nm(c)} sub={`${t('qN', { n })}${a.pct != null ? ` — ${t('yourAcc', { n: a.pct })}` : ''}`} icon={s.icon} tone={s.tone} />
+      <div className="tabs-line" role="tablist">{tabs.map(([k, l, ic]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setPanel(0) }}><Icon name={ic} size={15} />{l}</button>)}</div>
 
       {tab === 'story' && pn && <div className="two-col">
         <div className="story">
@@ -177,19 +235,36 @@ export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Sta
       </div>}
 
       {tab === 'notes' && <>
-        {topics.map(tp => <div className="notes-card" key={tp.t}>
-          <h3 className="hi">{tp.t}</h3>{bi && <span className="muted small">{tp.te}</span>}
-          <ul className="pts">{tp.pts.map(([h, e], i) => <li key={i} className="hi">{h}{bi && e && <span className="en">{e}</span>}</li>)}</ul>
-          {tp.trick && <div className="trick"><Icon name="magic" size={16} /><div><b>{t('trick')}</b> {tp.trick}</div></div>}
-        </div>)}
-        <div className="row gap wrap"><button className="btn primary lg" onClick={() => { markRead(); setTab('practice') }}><Icon name="ok" size={15} /> {t('doneReading')}</button></div>
+        {!topics.length ? <div className="empty"><Icon name="info" /> {t('u.notesSoon')}</div> : <>
+          {topics.length > 1 && <nav className="topic-chips" aria-label={t('u.topics')}><span>{t('u.topics')}</span>{topics.map((tp, k) => <button key={k} onClick={() => jump(k)}>{tp.t}</button>)}</nav>}
+          <div className="notes-flow">{topics.map((tp, k) => <article className="note-sec" id={`tp-${k}`} key={k}>
+            <h3 className="hi">{tp.t}</h3>{bi && <span className="muted small">{tp.te}</span>}
+            <ul className="note-pts">{tp.pts.map(([h, e], i) => <li key={i} className="hi">{marked(h)}{bi && e && <span className="en">{e}</span>}</li>)}</ul>
+            {tp.trick && <div className="trick"><Icon name="magic" size={16} /><div><b>{t('trick')}</b> {tp.trick}</div></div>}
+          </article>)}</div>
+        </>}
+        <div className="read-done">
+          {readOn ? <span className="ok-txt"><Icon name="ok" size={15} /> {t('u.readOn', { d: fmtD(readOn) })}</span> : null}
+          <button className="btn primary lg" onClick={() => { markRead(); setTab('practice'); window.scrollTo({ top: 0 }) }}><Icon name="ok" size={15} /> {t('u.markRead')}</button>
+        </div>
       </>}
 
-      {tab === 'practice' && <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <div className="toggle-row" onClick={() => start('practice', { c: id })}><span className="badge-ic tone-green"><Icon name="practice" /></span><span className="tr-text"><b>{t('p.practice')}</b><span>{t('p.practice.d')}</span></span><Icon name="next" size={14} /></div>
-        <div className="toggle-row" onClick={() => start('chapter-test', { c: id })}><span className="badge-ic tone-blue"><Icon name="timer" /></span><span className="tr-text"><b>{t('p.test')}</b><span>{t('p.test.d', { n })}</span></span><Icon name="next" size={14} /></div>
-        {nextC && <div className="toggle-row" onClick={() => go(`chapter:${s.id}.${nextC.id}`)}><span className="badge-ic tone-violet"><Icon name="lessons" /></span><span className="tr-text"><b>{t('p.nextCh', { n: nm(nextC) })}</b></span><Icon name="next" size={14} /></div>}
-      </div>}
+      {tab === 'practice' && <>
+        <section className="sect">
+          <div className="sec-head"><div><h2>{t('u.sets')}</h2><p className="muted small" style={{ margin: 0 }}>{t('u.sets.d')}</p></div></div>
+          <div className="set-grid">{Array.from({ length: sets }, (_, k) => { const r = lastSet(k), from = k * 20 + 1, to = Math.min(n, (k + 1) * 20); const pct = r ? pctOf(r.score, r.total) : null; return (
+            <button key={k} className={`set-card ${r ? (pct! >= 60 ? 'good' : 'weak') : ''}`} onClick={() => start('practice', { c: id, set: k })}>
+              <b>{t('u.set', { n: k + 1 })}</b><span className="muted small">{t('u.set.q', { a: from, b: to })}</span>
+              <span className="set-score">{r ? t('u.set.score', { c: r.score, t: r.total }) : <Icon name="play" size={13} />}</span>
+            </button>) })}</div>
+        </section>
+        <div className="next-card as-row" role="button" tabIndex={0} onClick={() => start('chapter-test', { c: id, n: 25 })} onKeyDown={e => { if (e.key === 'Enter') start('chapter-test', { c: id, n: 25 }) }}>
+          <span className="badge-ic tone-blue"><Icon name="timer" size={20} /></span>
+          <span className="next-body"><span className="next-k">{t('u.chtest')}</span><b>{t('u.chtest.d', { n: Math.min(25, n) })}</b></span>
+          <span className="btn sm">{t('ser.start')}</span>
+        </div>
+        {nextC && <button className="btn ghost" style={{ alignSelf: 'flex-start' }} onClick={() => go(`chapter:${s.id}.${nextC.id}`)}><Icon name="lessons" size={14} /> {t('p.nextCh', { n: nm(nextC) })}</button>}
+      </>}
     </div>
   )
 }
@@ -240,35 +315,53 @@ export function RankList({ test, close }: { test: SeriesTest; close: () => void 
 }
 
 // ================================================================ TESTS
-export function TestsPage({ start }: { start: Start }) {
-  const { prog: p } = useCloud()
+function TestTabs({ on, go }: { on: 'tests' | 'pyq'; go?: Nav }) {
+  return <div className="tabs-line" role="tablist">
+    <button role="tab" aria-selected={on === 'tests'} className={on === 'tests' ? 'on' : ''} onClick={() => go?.('tests')}><Icon name="tests" size={15} />{t('u.testsTab')}</button>
+    <button role="tab" aria-selected={on === 'pyq'} className={on === 'pyq' ? 'on' : ''} onClick={() => go?.('pyq')}><Icon name="passage" size={15} />{t('u.pyqTab')}</button>
+  </div>
+}
+function ActRow({ icon, tone, title, sub, onClick, disabled }: { icon: string; tone: string; title: string; sub: string; onClick: () => void; disabled?: boolean }) {
+  return <button className="subj-row act-row" onClick={onClick} disabled={disabled}>
+    <span className={`badge-ic tone-${tone}`}><Icon name={icon} size={18} /></span>
+    <span className="subj-row-main"><b>{title}</b><span className="muted small">{sub}</span></span>
+    <Icon name="play" size={14} />
+  </button>
+}
+export function TestsPage({ start, go }: { start: Start; go?: Nav }) {
+  const { prog: p, content, me } = useCloud()
   const due = dueMistakes(p).length
   const total = allQuestions().length
+  const hasSeries = (content.tests ?? []).some(T => T.published || me?.role === 'admin')
   return (
     <div className="page">
       <PageHead title={t('tests.h')} sub={t('tests.sub')} icon="tests" />
-      <SeriesList start={start} />
-      <div className="tiles2">
-        <button className="tile2 t-blue" onClick={() => start('mock', { n: 100 })}><span className="tile2-ic tone-grad"><Icon name="tests" size={22} /></span><span className="tile2-body"><b>{t('mock100')}</b><span>{t('mock100.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
-        <button className="tile2 t-teal" onClick={() => start('mock', { n: 50 })}><span className="tile2-ic tone-teal"><Icon name="hourglass" size={22} /></span><span className="tile2-body"><b>{t('mock50')}</b><span>{t('mock50.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
-        <button className="tile2 t-green" onClick={() => start('daily')}><span className="tile2-ic tone-green"><Icon name="today" size={22} /></span><span className="tile2-body"><b>{t('daily20')}</b><span>{t('daily.d')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
-        <button className="tile2 t-red" onClick={() => start('revise')} disabled={!due}><span className="tile2-ic tone-red"><Icon name="repeat" size={22} /></span><span className="tile2-body"><b>{t('revise')}</b><span>{due ? t('revise.due', { n: due }) : t('revise.none')}</span></span><span className="tile2-go"><Icon name="next" size={12} /></span></button>
+      <TestTabs on="tests" go={go} />
+      {hasSeries && <SeriesList start={start} />}
+      <div className="test-cols">
+        <section className="sect"><h2 className="ch-group-h">{t('u.papers')}</h2>
+          <div className="subj-rows">
+            <ActRow icon="tests" tone="blue" title={t('mock100')} sub={t('mock100.d')} onClick={() => start('mock', { n: 100 })} />
+            <ActRow icon="hourglass" tone="teal" title={t('mock50')} sub={t('mock50.d')} onClick={() => start('mock', { n: 50 })} />
+          </div></section>
+        <section className="sect"><h2 className="ch-group-h">{t('u.daily')}</h2>
+          <div className="subj-rows">
+            <ActRow icon="today" tone="green" title={t('daily20')} sub={t('daily.d')} onClick={() => start('daily')} />
+            <ActRow icon="repeat" tone="red" title={t('revise')} sub={due ? t('revise.due', { n: due }) : t('revise.none')} onClick={() => start('revise')} disabled={!due} />
+          </div></section>
       </div>
-      <Section title={t('subjTests')} icon="subjects" sub={t('subjTests.d')}>
-        <div className="ch-list">{SUBJECTS.map(s => { const a = subjAcc(p, s.id); return (
-          <button key={s.id} className="ch-card" onClick={() => start('subject-test', { s: s.id, n: 25 })}>
-            <span className={`badge-ic tone-${s.tone}`}><Icon name={s.icon} size={18} /></span>
-            <span style={{ flex: 1 }}><b className="hi">{nm(s)}</b><span className="muted">{t('subjTest')}{a.pct != null ? ` · ${t('accN', { n: a.pct })}` : ''}</span></span><Icon name="play" size={13} />
-          </button>) })}</div>
-      </Section>
-      <Section title={t('style.h')} icon="info">
+      <section className="sect"><h2 className="ch-group-h">{t('subjTests')}</h2><p className="muted small" style={{ margin: '0 0 10px' }}>{t('subjTests.d')}</p>
+        <div className="subj-rows">{SUBJECTS.map(s => { const a = subjAcc(p, s.id); return (
+          <ActRow key={s.id} icon={s.icon} tone={s.tone} title={nm(s)} sub={`${t('subjTest')}${a.pct != null ? ` — ${t('accN', { n: a.pct })}` : ''}`} onClick={() => start('subject-test', { s: s.id, n: 25 })} />) })}</div>
+      </section>
+      <section className="sect"><h2 className="ch-group-h">{t('style.h')}</h2>
         <div className="two-col">
           <div className="panel"><ul className="pts">{(['style.1', 'style.2', 'style.3', 'style.4'] as const).map(k => <li key={k}>{t(k)}</li>)}</ul></div>
           <div className="panel"><h3 style={{ margin: 0 }}>{t('mix.h')}</h3>
-            {Object.entries(MOCK_MIX).map(([k, v]) => <Bar key={k} name={subject(k) ? nm(subject(k)!) : k} pct={v} />)}
+            <table className="mix-tbl"><tbody>{Object.entries(MOCK_MIX).map(([k, v]) => <tr key={k}><td>{subject(k) ? nm(subject(k)!) : k}</td><td><span className="mix-bar"><i style={{ width: `${v * 3}%` }} /></span></td><td>{v}%</td></tr>)}</tbody></table>
             <p className="muted small">{t('bank', { n: total })}</p></div>
         </div>
-      </Section>
+      </section>
     </div>
   )
 }
@@ -286,11 +379,12 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
     const answered = z.ans.filter(a => a >= 0).length
     const secs = Math.round((Date.now() - z.start) / 1000)
     if (answered) updateProgress(p => ({ ...p,
-      results: [...p.results, { kind: z.kind, s: z.s, c: z.c, score, total: exam ? n : answered, date: new Date().toISOString(), secs }].slice(-300),
+      results: [...p.results, { kind: z.kind, s: z.s, c: z.c, score, total: exam ? n : answered, date: new Date().toISOString(), secs, set: z.set }].slice(-300),
       daily: z.kind === 'daily' ? { ...p.daily, [dayKey()]: score } : p.daily }))
     finish({ quiz: z, secs })
   }
   useEffect(() => { if (!exam) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [exam])
+  useEffect(() => { if (z.shown) document.querySelector('.explain')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [z.shown, z.i])
   useEffect(() => { if (exam && now >= z.end) submit(true) })
   const pick = (j: number) => {
     if (!exam) { if (z.shown) return; record([{ q, ok: j === q.a }]); const ans = z.ans.slice(); ans[z.i] = j; setZ({ ...z, ans, shown: true }); return }
@@ -312,9 +406,12 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
   const correct = z.qs.filter((qq, k) => z.ans[k] === qq.a).length
   return (
     <div className="page">
-      <div className="runner-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: 'var(--panel)', border: '1px solid var(--line)' }}>
-        <div className="rb-title"><span className="badge-ic tone-blue"><Icon name="tests" /></span><div><b className="hi">{kindName(z.kind, z.s, z.c, n)}</b><span className="muted">{t('q.answered', { a: z.ans.filter(a => a >= 0).length, n })}{!exam && ` · ${t('q.correct', { n: correct })}`}</span></div></div>
-        {exam && <span className={`timer ${left < 60000 ? 'warn' : ''}`}><Icon name="clock" size={16} />{mmss(left)}</span>}
+      <div className="runner-top">
+        <div className="runner-head"><b className="hi">{kindName(z.kind, z.s, z.c, n)}{z.set != null ? ` — ${t('u.set', { n: z.set + 1 })}` : ''}</b>
+          <span className="runner-count"><span className="ok-txt">✓ {correct}</span><span className="bad-txt2">✗ {z.qs.filter((qq, k) => z.ans[k] >= 0 && z.ans[k] !== qq.a).length}</span><span>{z.i + 1}/{n}</span></span>
+          {exam && <span className={`timer ${left < 60000 ? 'warn' : ''}`}><Icon name="clock" size={16} />{mmss(left)}</span>}</div>
+        {n <= 40 ? <ol className="runner-track" aria-hidden="true">{z.qs.map((qq, k) => <li key={k} className={`${k === z.i ? 'cur' : ''} ${exam ? (z.ans[k] >= 0 ? 'fill' : '') : z.ans[k] < 0 ? '' : z.ans[k] === qq.a ? 'ok' : 'bad'}`} />)}</ol>
+          : <div className="runner-line" aria-hidden="true"><i style={{ width: `${pctOf(z.ans.filter(a => a >= 0).length, n)}%` }} /></div>}
       </div>
       <div className="qcard">
         <div className="qhead"><span>{t('q.no', { i: z.i + 1, n })}</span><span className="muted small">{subject(q.s) ? nm(subject(q.s)!) : ''}</span></div>
@@ -323,7 +420,7 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
           {q.o.map((o, j) => <button key={j} className={`opt ${cls(j)}`} onClick={() => pick(j)} disabled={!exam && z.shown} aria-pressed={ch === j}><span className="bub">{L[j]}</span><span className="hi">{o}</span></button>)}
           {!exam && z.shown && <div className="explain"><b className={ch === q.a ? 'ok-txt' : 'bad-txt2'}>{ch === q.a ? t('q.right') : t('q.wrongAns', { a: `${L[q.a]}. ${q.o[q.a]}` })}</b><div className="hi">{q.x}</div></div>}
         </div>
-        <div className="qacts">
+        <div className={`qacts ${!exam ? 'sticky-acts' : ''}`}>
           {exam ? <>
             <button className="btn" disabled={!z.i} onClick={() => move(-1)}><Icon name="back" size={13} /> {t('prev')}</button>
             <button className="btn" disabled={z.i >= n - 1} onClick={() => move(1)}>{t('next')} <Icon name="next" size={13} /></button>
@@ -370,7 +467,7 @@ export function ResultPage({ done, go, start }: { done: Done; go: Nav; start: St
           <div className="rh-chips"><span className="stat-pill"><Icon name="ok" size={12} /><b>{score}</b> {t('r.right')}</span><span className="stat-pill"><Icon name="bad" size={12} /><b>{wrong}</b> {t('r.wrong')}</span>
             {exam && <span className="stat-pill"><Icon name="info" size={12} /><b>{skipped}</b> {t('r.skip')}</span>}<span className="stat-pill"><Icon name="clock" size={12} /><b>{Math.floor(done.secs / 60)}:{String(done.secs % 60).padStart(2, '0')}</b> {t('r.min')}</span></div>
           <div className="row gap wrap" style={{ marginTop: 14 }}>
-            {z.kind !== 'series' && <button className="btn primary" onClick={() => start(z.kind, { s: z.s, c: z.c, n: z.kind === 'mock' ? z.qs.length : undefined })}><Icon name="retry" size={13} /> {t('r.again')}</button>}
+            {z.kind !== 'series' && <button className="btn primary" onClick={() => start(z.kind, { s: z.s, c: z.c, n: z.kind === 'mock' ? z.qs.length : undefined, set: z.set })}><Icon name="retry" size={13} /> {t('r.again')}</button>}
             {z.c && <button className="btn" onClick={() => go('chapter:' + z.c)}><Icon name="read" size={13} /> {t('readNotes')}</button>}
             <button className="btn ghost" onClick={() => go('home')}><Icon name="home" size={13} /> {t('nav.home')}</button></div></div>
       </div>
@@ -433,7 +530,7 @@ export function ProgressPage() {
 }
 
 // ================================================================ PYQ — previous year papers
-export function PyqPage({ start }: { start: Start }) {
+export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
   const { prog: p, me } = useCloud()
   const [list, setList] = useState<Pyq[] | null>(null), [err, setErr] = useState('')
   const [exam, setExam] = useState(''), [q, setQ] = useState(''), [busy, setBusy] = useState(''), [rank, setRank] = useState<SeriesTest | null>(null)
@@ -451,7 +548,8 @@ export function PyqPage({ start }: { start: Start }) {
     setBusy('')
   }
   return <div className="page">
-    <PageHead title={t('pyq.h')} sub={t('pyq.sub')} icon="passage" />
+    <PageHead title={t('tests.h')} sub={t('pyq.sub')} icon="tests" />
+    <TestTabs on="pyq" go={go} />
     <div className="panel"><div className="form-grid">
       <label>{t('pyq.all')}<select className="inp" value={exam} onChange={e => setExam(e.target.value)}><option value="">{t('pyq.all')}</option>{exams.map(x => <option key={x}>{x}</option>)}</select></label>
       <label>{t('pyq.search')}<input className="inp" value={q} onChange={e => setQ(e.target.value)} /></label>

@@ -54,16 +54,25 @@ export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode:
   /** CBT state: visited + marked-for-review per question; started after the instructions screen */
   visited: boolean[]; marked: boolean[]; started: boolean; mins: number
   /** marks per correct answer and per wrong answer (0 = no negative marking) */
-  marks: number; neg: number; test?: SeriesTest }
+  marks: number; neg: number; test?: SeriesTest
+  /** practice set (0-based) — a chapter is practised 20 questions at a time */
+  set?: number }
 
 /** Options are shuffled every time so answer positions can't be memorised. */
 const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
 
-export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[] } = {}): Quiz | null {
+export const SET_SIZE = 20
+/** Questions of a chapter in a fixed order, so set 1, set 2 … stay the same each time. */
+export const chapterQs = (c: string) => allQuestions().filter(q => q.c === c)
+export const setCount = (c: string) => Math.ceil(chapterQs(c).length / SET_SIZE)
+
+export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number; test?: SeriesTest; qs?: Q[]; set?: number } = {}): Quiz | null {
   const all = allQuestions(), p = getCloud().prog
   let qs: Q[] = [], title = ''
   if (kind === 'practice' || kind === 'chapter-test') {
-    qs = shuffle(all.filter(q => q.c === opts.c))
+    const inCh = all.filter(q => q.c === opts.c)
+    qs = kind === 'practice' && opts.set != null ? shuffle(inCh.slice(opts.set * SET_SIZE, (opts.set + 1) * SET_SIZE))
+      : kind === 'chapter-test' ? shuffle(inCh).slice(0, opts.n ?? 25) : shuffle(inCh)
     const ch = SUBJECTS.flatMap(s => s.chapters.map(c => [`${s.id}.${c.id}`, c.hi] as const)).find(x => x[0] === opts.c)
     title = (kind === 'practice' ? 'अभ्यास · ' : 'अध्याय टेस्ट · ') + (ch?.[1] ?? '')
   } else if (kind === 'subject-test') {
@@ -107,7 +116,7 @@ export function buildQuiz(kind: Kind, opts: { s?: string; c?: string; n?: number
   const marks = T ? T.marks : 1
   const neg = T ? (T.negOn ? T.neg : 0) : (mode === 'exam' && set.mockNegOn !== false ? (set.mockNeg ?? 0.25) : 0)
   return { kind, title, s: opts.s, c: opts.c, mode, qs: paper ? qs : qs.map(mixOptions), ans: qs.map(() => -1), i: 0, shown: false, start: now, end: mode === 'exam' ? now + mins * 60000 : 0, armed: false,
-    visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T }
+    visited: qs.map((_, k) => k === 0), marked: qs.map(() => false), started: mode !== 'exam', mins, marks, neg, test: T, set: opts.set }
 }
 
 export const hasQuota = (T: SeriesTest) => !!T.quota && T.sources.some(src => (T.quota![src] ?? 0) > 0)

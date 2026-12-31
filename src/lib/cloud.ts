@@ -11,7 +11,9 @@ const emailOf = (u: string) => `${u.trim().toLowerCase()}@typing-by-karan.vercel
 export interface Me { id: string; username: string; full_name: string; role: 'admin' | 'student'; batch: string; phone: string; active: boolean }
 export interface Attempt { c: number; w: number; last: string }
 export interface Mistake { st: number; due: string }
-export interface Result { kind: string; s?: string; c?: string; score: number; total: number; date: string; secs: number; testId?: string; marks?: number; max?: number }
+export interface Result { kind: string; s?: string; c?: string; score: number; total: number; date: string; secs: number; testId?: string; marks?: number; max?: number
+  /** practice set number (0-based) inside a chapter */
+  set?: number }
 export interface Progress { att: Record<string, Attempt>; mis: Record<string, Mistake>; daily: Record<string, number>; results: Result[]; chaptersRead: Record<string, string> }
 /** A test the admin builds: random (or fixed) questions from chosen subjects/chapters, own timing and marking. */
 export interface SeriesTest {

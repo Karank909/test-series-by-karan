@@ -11,6 +11,32 @@ export function setLang(l: Lang) { lang = l; document.documentElement.lang = l; 
 export const useLang = () => useSyncExternalStore(cb => { ls.add(cb); return () => { ls.delete(cb) } }, () => lang)
 
 const D = {
+  // redesign (Dec 2026)
+  'u.menu': ['प्रोफ़ाइल और सेटिंग्स', 'Profile & settings'], 'u.close': ['बंद करें', 'Close'],
+  'u.admit.org': ['छत्तीसगढ़ कर्मचारी चयन मंडल (व्यापमं)', 'Chhattisgarh Staff Selection Board (Vyapam)'],
+  'u.admit.cand': ['परीक्षार्थी', 'Candidate'], 'u.admit.roll': ['रोल', 'Roll'], 'u.admit.date': ['परीक्षा तिथि', 'Exam date'],
+  'u.admit.left': ['दिन बाकी', 'days left'], 'u.admit.today': ['आज परीक्षा है', 'Exam day'], 'u.admit.over': ['परीक्षा हो चुकी', 'Exam over'],
+  'u.omr': ['आज के 20 प्रश्न', 'Today’s 20 questions'], 'u.omr.start': ['डेली 20 शुरू करें', 'Start Daily 20'], 'u.omr.more': ['और 20 प्रश्न करें', 'Do 20 more'],
+  'u.omr.done': ['आज का लक्ष्य पूरा', 'Today’s goal done'],
+  'u.cont': ['यहाँ से आगे पढ़ें', 'Continue reading'], 'u.cont.btn': ['अध्याय खोलें', 'Open chapter'],
+  'u.mock': ['पूरा पेपर हल करें', 'Take a full paper'], 'u.mock.d': ['100 प्रश्न, 2 घंटे 15 मिनट, −0.25 नकारात्मक अंकन — असली परीक्षा जैसा', '100 questions, 2 h 15 min, −0.25 negative marking — like the real exam'],
+  'u.mock.btn': ['मॉक टेस्ट शुरू करें', 'Start mock test'],
+  'u.rev': ['{n} गलतियाँ आज दोहरानी हैं', '{n} mistakes to revise today'], 'u.rev.btn': ['अभी दोहराएँ', 'Revise now'],
+  'u.guide': ['शुरुआत ऐसे करें', 'How to start'],
+  'u.g1': ['एक अध्याय के नोट्स पढ़ें', 'Read one chapter’s notes'], 'u.g1.d': ['छत्तीसगढ़ GK से शुरू करें — इसके सबसे ज़्यादा अंक आते हैं।', 'Start with CG GK — it carries the most marks.'],
+  'u.g2': ['उसी अध्याय का 20 प्रश्नों का सेट हल करें', 'Solve a 20-question set from it'], 'u.g2.d': ['हर उत्तर के बाद सही उत्तर और कारण दिखेगा।', 'You see the right answer and the reason after each one.'],
+  'u.g3': ['हफ़्ते में एक बार पूरा मॉक टेस्ट दें', 'Take one full mock test a week'], 'u.g3.d': ['गलत उत्तर अपने आप गलतियों की कॉपी में जुड़ते हैं।', 'Wrong answers go into your mistake book automatically.'],
+  'u.s.acc': ['सटीकता', 'Accuracy'], 'u.s.solved': ['प्रश्न हल किए', 'Questions solved'], 'u.s.rev': ['आज दोहराने हैं', 'To revise today'], 'u.s.streak': ['लगातार दिन', 'Day streak'],
+  'u.subj.read': ['{r}/{n} अध्याय पढ़े', '{r}/{n} chapters read'], 'u.subj.acc': ['{n}% सही', '{n}% right'],
+  'u.search': ['अध्याय खोजें…', 'Search chapters…'], 'u.search.none': ['"{q}" से कोई अध्याय नहीं मिला।', 'No chapter matches "{q}".'],
+  'u.st.new': ['नया', 'New'], 'u.seen': ['देखे', 'seen'], 'u.st.read': ['पढ़ा', 'Read'], 'u.st.done': ['पूरा', 'Done'],
+  'u.sets': ['20-20 प्रश्नों के सेट', 'Sets of 20 questions'], 'u.sets.d': ['एक बार में एक सेट — हर उत्तर के बाद सही उत्तर और कारण।', 'One set at a time — right answer and reason after each.'],
+  'u.set': ['सेट {n}', 'Set {n}'], 'u.set.q': ['प्रश्न {a}–{b}', 'Q {a}–{b}'], 'u.set.score': ['{c}/{t} सही', '{c}/{t} right'],
+  'u.chtest': ['अध्याय टेस्ट', 'Chapter test'], 'u.chtest.d': ['{n} प्रश्न, टाइमर और नकारात्मक अंकन के साथ — परीक्षा जैसा', '{n} questions with timer and negative marking — like the exam'],
+  'u.topics': ['इस अध्याय में', 'In this chapter'], 'u.markRead': ['पढ़ लिया — अभ्यास करें', 'Done reading — practise'], 'u.readOn': ['आपने यह अध्याय {d} को पढ़ा', 'You read this chapter on {d}'],
+  'u.notesSoon': ['इस अध्याय के नोट्स जल्द जोड़े जाएँगे। तब तक अभ्यास से तैयारी करें।', 'Notes for this chapter are coming soon. Practise in the meantime.'],
+  'u.papers': ['पूरे पेपर', 'Full papers'], 'u.daily': ['रोज़ का अभ्यास', 'Daily practice'],
+  'u.pyqTab': ['पिछले प्रश्नपत्र', 'Previous papers'], 'u.testsTab': ['टेस्ट', 'Tests'],
   // shell
   'grp.study': ['पढ़ाई', 'Study'], 'grp.tests': ['परीक्षा', 'Exams'], 'grp.track': ['ट्रैक', 'Track'], 'grp.account': ['खाता', 'Account'], 'nav.settings': ['सेटिंग्स', 'Settings'],
   'nav.home': ['होम', 'Home'], 'nav.subjects': ['विषय और नोट्स', 'Subjects & notes'], 'nav.subjects.s': ['विषय', 'Subjects'],

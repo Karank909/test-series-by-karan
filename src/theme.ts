@@ -39,17 +39,21 @@ export type Look = { accent: string; style: string; font: string; qsize: string 
 const LOOK_KEY = 'tsbk-look'
 /** Same look system as the institute's typing website. Saved on this device — each student can choose their own. */
 export function applyLook(look?: Partial<Look>): Look {
-  let cur: Look = { accent: 'indigo', style: 'modern', font: 'inter', qsize: 'md' }
-  try { cur = { ...cur, ...JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}') } } catch { /* ignore */ }
+  let cur: Look = { accent: 'indigo', style: 'modern', font: 'mukta', qsize: 'md' }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}')
+    if (!saved.v && saved.font === 'inter') delete saved.font // Dec 2026 redesign: Mukta is the new default font
+    cur = { ...cur, ...saved }
+  } catch { /* ignore */ }
   const next = { ...cur, ...(look ?? {}) }
   if (!STYLES.some(x => x[0] === next.style)) next.style = 'modern'
   if (!ACCENTS.some(x => x[0] === next.accent)) next.accent = 'indigo'
-  if (!APP_FONTS.some(x => x[0] === next.font)) next.font = 'inter'
+  if (!APP_FONTS.some(x => x[0] === next.font)) next.font = 'mukta'
   if (!QSIZES.some(x => x[0] === next.qsize)) next.qsize = 'md'
   const el = document.documentElement
   el.dataset.accent = next.accent; el.dataset.style = next.style; el.dataset.qsize = next.qsize
   el.style.setProperty('--app-font', (APP_FONTS.find(x => x[0] === next.font) ?? APP_FONTS[0])[2])
-  try { localStorage.setItem(LOOK_KEY, JSON.stringify(next)) } catch { /* ignore */ }
+  try { localStorage.setItem(LOOK_KEY, JSON.stringify({ ...next, v: 2 })) } catch { /* ignore */ }
   window.dispatchEvent(new Event('tsbk-theme'))
   return next
 }
