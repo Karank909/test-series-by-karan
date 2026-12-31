@@ -56,11 +56,11 @@ const D = {
   'noq': ['यहाँ अभी प्रश्न नहीं हैं।', 'No questions here yet.'], 'adminOnly': ['यह पेज केवल Admin के लिए है।', 'Only the admin can open this page.'],
   'footer': ['Karan Typing & Computer Institute, Bhilai · Test Series · नोट्स और प्रश्न हमारे अपने शब्दों में, CGSSB (पूर्व व्यापम) परीक्षा शैली में। परीक्षा पैटर्न के लिए हमेशा cgssb.cgstate.gov.in पर आधिकारिक विज्ञापन देखें।', 'Karan Typing & Computer Institute, Bhilai · Test Series · Notes and questions in our own words, in CGSSB (formerly Vyapam) exam style. Always check the official notification on cgssb.cgstate.gov.in for the exam pattern.'],
   // login
-  'login.sub': ['टेस्ट सीरीज़ · CGSSB (व्यापम) परीक्षा की तैयारी', 'Test Series · CGSSB (Vyapam) exam preparation'], 'login.h': ['नमस्ते! लॉगिन करें', 'Welcome! Please log in'],
+  'login.sub': ['CGSSB (व्यापम) परीक्षा की तैयारी', 'CGSSB (Vyapam) exam preparation'], 'login.h': ['नमस्ते! लॉगिन करें', 'Welcome! Please log in'],
   'login.p': ['संस्थान की टाइपिंग वेबसाइट वाला ही यूज़रनेम और पासवर्ड यहाँ भी चलेगा।', 'Use the same username and password as the institute’s typing website.'],
   'login.f1': ['नोट्स', 'Notes'], 'login.f2': ['कहानी से समझें', 'Story lessons'], 'login.f3': ['मॉक टेस्ट', 'Mock tests'], 'login.f4': ['गलतियों की कॉपी', 'Mistake book'],
   'login.user': ['यूज़रनेम', 'Username'], 'login.pass': ['पासवर्ड', 'Password'], 'login.btn': ['लॉगिन करें', 'Log in'], 'login.busy': ['लॉगिन हो रहा है…', 'Logging in…'],
-  'login.forgot': ['पासवर्ड भूल गए? Karan से नया पासवर्ड लें।', 'Forgot your password? Ask Karan to reset it.'], 'show': ['दिखाएँ', 'Show'], 'hide': ['छिपाएँ', 'Hide'],
+  'login.forgot': ['टाइपिंग वेबसाइट वाला ही लॉगिन चलेगा। पासवर्ड भूल गए तो Karan से पूछें।', 'Use your typing website login. Forgot your password? Ask Karan.'], 'show': ['दिखाएँ', 'Show'], 'hide': ['छिपाएँ', 'Hide'],
   // home
   'g.morning': ['सुप्रभात', 'Good morning'], 'g.day': ['नमस्ते', 'Good afternoon'], 'g.evening': ['शुभ संध्या', 'Good evening'],
   'home.days': ['परीक्षा में {n} दिन बाकी — रोज़ 20 प्रश्न, एक अध्याय।', '{n} days to the exam — 20 questions and one chapter a day.'],

@@ -10,7 +10,7 @@ import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
 import { SettingsPage } from './settings'
 import { applyTheme, applyLook, applyWarm, initialTheme, useTheme, useWarm } from './theme'
-import { t, useLang, useQLang, setQLang, type TKey } from './lib/i18n'
+import { t, useLang, setLang, useQLang, setQLang, type TKey } from './lib/i18n'
 import './extra.css'
 import './theme.css'
 import './design.css'
@@ -39,7 +39,7 @@ export default function App() {
   const cloud = useCloud()
   const me = cloud.me
   const [theme, setTheme] = useTheme()
-  useLang()
+  const lang = useLang()
   const LEAVE = t('leave')
   const inTest = useRef(false)
   const [sheet, setSheet] = useState(false)
@@ -74,9 +74,11 @@ export default function App() {
   const langBtn = (cls: string) => <button className={cls} onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')} title={t('qlang.tip')}><Icon name="lang" size={14} />{t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}</button>
   const warmTip = `${t('eye')}: ${warm !== 'off' ? 'ON' : 'OFF'}`
   const warmBtn = <button className={`theme-btn warm-btn ${warm !== 'off' ? 'on' : ''}`} onClick={toggleWarm} title={warmTip} aria-label={warmTip} aria-pressed={warm !== 'off'}><Icon name="eye" size={14} /></button>
-  const corner = <div className="corner-btns">{langBtn('theme-btn')}{warmBtn}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button></div>
   if (cloud.status === 'loading') return <div className="login-wrap"><div className="muted">{t('loading')}</div></div>
-  if (!me) return <Login corner={corner} />
+  // login screen: only the menu-language switch and day/night, kept small
+  const loginCorner = <div className="corner-btns login-corner"><button className="theme-btn" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} aria-label="हिंदी / English">{lang === 'hi' ? 'English' : 'हिंदी'}</button>
+    <button className="theme-btn icon-only" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t('day') : t('night')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} /></button></div>
+  if (!me) return <Login corner={loginCorner} />
 
   const top = route.split(':')[0]
   if (top === 'quiz' && quiz?.mode === 'exam') return <ExamPage key={quiz.start} quiz={quiz} finish={finish} quit={() => { inTest.current = false; setQuiz(null); history.back() }} />

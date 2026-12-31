@@ -344,3 +344,16 @@ html[data-warm][data-theme='dark']::after { mix-blend-mode: soft-light; opacity:
 .qlang-sw button.on { background: var(--brand, #4f63ff); color: #fff; }
 .qlang-sw button:focus-visible { outline: 2px solid var(--brand, #4f63ff); outline-offset: -2px; }
 .side-foot .row .warm-btn, .row > .warm-btn { flex: 0 0 38px; padding-left: 0; padding-right: 0; justify-content: center; }
+
+/* ---------- login: simple and quiet ---------- */
+.login-wrap:has(.login-simple) { background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.login.login-simple { width: min(380px, 100%); gap: 16px; padding: 36px 32px 28px; border-radius: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 32px rgba(15, 23, 42, .06); }
+.ls-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-bottom: 8px; }
+.ls-head h1 { margin: 8px 0 0; font: 700 22px/1.2 var(--app-font, inherit); letter-spacing: -.01em; }
+.ls-head p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.login-simple .lf > span:first-child { font-size: 13px; font-weight: 600; }
+.login-simple .btn.primary { margin-top: 4px; justify-content: center; }
+.ls-help { margin: 2px 0 0 !important; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.ls-foot { margin: 0; color: var(--muted); font-size: 12px; }
+.login-corner .theme-btn { font-size: 13px; }
+.login-corner .icon-only { padding-left: 10px; padding-right: 10px; }
