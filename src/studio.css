@@ -309,7 +309,9 @@ html[data-style='modern'] {
 @media (max-width: 900px) {
   .runner-top { top: 57px; }
   .topic-chips { top: 57px; }
-  .qacts.sticky-acts { position: sticky; bottom: 72px; z-index: 4; background: var(--panel); border-top: 1px solid var(--line); margin: 0 -1px -1px; }
+  /* no sticky bar here: on phones it covered option D before the student scrolled */
+  .qacts.sticky-acts { border-top: 1px solid var(--line); }
+  .qacts .q-hint { display: none; }
   .qacts.sticky-acts .btn.primary { flex: 1; justify-content: center; }
   .notes-flow { padding: 2px 18px; }
   .note-pts li { font-size: 16.5px; }

@@ -435,7 +435,7 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
             <button className="btn primary" onClick={() => submit()}><Icon name="submit" size={14} /> {z.armed ? t('q.submitLeft', { n: z.ans.filter(a => a < 0).length }) : t('q.submit')}</button>
           </> : <>
             {z.shown ? (z.i < n - 1 ? <button className="btn primary" onClick={() => move(1)}>{t('q.nextQ')} <Icon name="next" size={13} /></button> : <button className="btn primary" onClick={() => submit(true)}>{t('q.result')} <Icon name="finish" size={13} /></button>)
-              : <span className="muted">{t('q.hint')}</span>}
+              : <span className="muted q-hint">{t('q.hint')}</span>}
             <button className="btn ghost" onClick={() => submit(true)}><Icon name="finish" size={13} /> {t('q.stop')}</button>
           </>}
         </div>
