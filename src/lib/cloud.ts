@@ -236,7 +236,7 @@ export async function deleteAttempts(testId: string) {
 }
 
 // ---------------------------------------------------------------- PYQ papers (previous-year question papers)
-export interface PyqQ { q: string; o: string[]; a: number; x?: string; /** section (subject id) */ s?: string }
+export interface PyqQ { q: string; o: string[]; a: number; x?: string; /** section (subject id) */ s?: string; /** English question and options */ qe?: string; oe?: string[] }
 export interface Pyq { questions_url?: string | null; id: string; title: string; exam: string; year: number | null; note: string; pdf_path: string | null; qcount: number; mins: number; marks: number; neg_on: boolean; neg: number; published: boolean; created_at?: string; questions?: PyqQ[] }
 const PYQ_COLS = 'id,title,exam,year,note,pdf_path,qcount,mins,marks,neg_on,neg,published,created_at'
 export async function pyqList(): Promise<Pyq[]> {

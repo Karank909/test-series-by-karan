@@ -2,6 +2,7 @@ import type { Q, RawQ, RawUnit, Subject } from './types'
 import { CGGK } from './cggk'
 import { CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUSTRY, CG_POLITY, CG_PANCHAYAT, CG_TRIBES2, CG_FESTIVALS, CG_ANCIENT, CG_MEDIEVAL, CG_LIT, CG_MODERN, CG_PANCHAYAT2, CG_DANCE, CG_STATEHOOD } from './cg_more1'
 import { EXTRA, BANK_ERRORS } from './bank'
+import { english, EN_ERRORS } from './en'
 import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
 import { MATHS2, REASONING2, ENGLISH2, HINDI2, COMPUTER2, CG_BHASHA, MORE_TOPICS } from './subjects3'
 
@@ -23,7 +24,7 @@ for (const s of SUBJECTS) for (const c of s.chapters) {
   c.q = c.q.concat(add.filter(r => { const k = key(r); if (seen.has(k)) return false; seen.add(k); return true }))
 }
 export const BANK_UNKNOWN = Object.keys(EXTRA).filter(k => !SUBJECTS.some(s => s.chapters.some(c => `${s.id}.${c.id}` === k)))
-export { BANK_ERRORS }
+export { BANK_ERRORS, EN_ERRORS }
 
 /** CGSSB-style full mock: share of questions per subject (adjust when the notification is out). */
 export const MOCK_MIX: Record<string, number> = { cg: 25, gs: 10, maths: 15, reason: 15, hindi: 10, eng: 10, comp: 15 }
@@ -32,6 +33,7 @@ export const subject = (id: string) => SUBJECTS.find(s => s.id === id)
 export function chapter(id: string): { s: Subject; c: RawUnit } | undefined {
   for (const s of SUBJECTS) { const c = s.chapters.find(x => `${s.id}.${x.id}` === id); if (c) return { s, c } }
 }
-export const BUILT_IN: Q[] = SUBJECTS.flatMap(s => s.chapters.flatMap(c => c.q.map((r, i) => ({
-  id: `${s.id}.${c.id}.${i}`, s: s.id, c: `${s.id}.${c.id}`, q: r[0], qe: r[1], o: r[2], a: r[3], x: r[4],
-}))))
+export const BUILT_IN: Q[] = SUBJECTS.flatMap(s => s.chapters.flatMap(c => c.q.map((r, i) => {
+  const e = r[1] ? undefined : english(r[0], r[2])
+  return { id: `${s.id}.${c.id}.${i}`, s: s.id, c: `${s.id}.${c.id}`, q: r[0], qe: r[1] || e?.qe || '', o: r[2], a: r[3], x: r[4], oe: e?.oe }
+})))

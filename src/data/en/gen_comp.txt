@@ -1,0 +1,257 @@
+# English for generated parts of comp_more.txt — gen/os/g_comp.py
+2b08y8c0u9w :: What is the binary form of the decimal number (21)₁₀? | = | = | = | =
+gjypgr7lew :: What is the binary form of the decimal number (217)₁₀? | = | = | = | =
+x5dui28r0r :: What is the binary form of the decimal number (19)₁₀? | = | = | = | =
+182ferrjnvx :: What is the binary form of the decimal number (93)₁₀? | = | = | = | =
+yqyva2txfa :: What is the binary form of the decimal number (18)₁₀? | = | = | = | =
+qevpu2o2ch :: What is the binary form of the decimal number (166)₁₀? | = | = | = | =
+1ahddbd9aq :: What is the binary form of the decimal number (158)₁₀? | = | = | = | =
+xul8c6jqmw :: What is the binary form of the decimal number (179)₁₀? | = | = | = | =
+1dk9klg08nr :: What is the binary form of the decimal number (248)₁₀? | = | = | = | =
+1ah2ok631dc :: What is the binary form of the decimal number (77)₁₀? | = | = | = | =
+22me04zkvs3 :: What is the binary form of the decimal number (26)₁₀? | = | = | = | =
+1zvlsx0lirq :: What is the binary form of the decimal number (79)₁₀? | = | = | = | =
+2gbqz7qopzt :: What is the binary form of the decimal number (62)₁₀? | = | = | = | =
+2d5tp2h4f5v :: What is the binary form of the decimal number (47)₁₀? | = | = | = | =
+rdlbiyunkq :: What is the binary form of the decimal number (146)₁₀? | = | = | = | =
+sodj7afqyj :: What is the binary form of the decimal number (211)₁₀? | = | = | = | =
+1g674oqdrnj :: What is the binary form of the decimal number (254)₁₀? | = | = | = | =
+k1xbvu9g4q :: What is the binary form of the decimal number (191)₁₀? | = | = | = | =
+zzdfmnhjq2 :: What is the binary form of the decimal number (147)₁₀? | = | = | = | =
+1h9r4ptidvd :: What is the binary form of the decimal number (144)₁₀? | = | = | = | =
+14oqup5b0qc :: What is the binary form of the decimal number (95)₁₀? | = | = | = | =
+18i6e5sahfn :: What is the binary form of the decimal number (49)₁₀? | = | = | = | =
+97zzhhxtm1 :: What is the binary form of the decimal number (253)₁₀? | = | = | = | =
+1xt7uww1pce :: What is the binary form of the decimal number (48)₁₀? | = | = | = | =
+xxrsuzojtq :: What is the binary form of the decimal number (50)₁₀? | = | = | = | =
+2d8nus0mmb3 :: What is the binary form of the decimal number (127)₁₀? | = | = | = | =
+19uxzugxuah :: What is the binary form of the decimal number (224)₁₀? | = | = | = | =
+1fg37nk6v73 :: What is the binary form of the decimal number (203)₁₀? | = | = | = | =
+hkxiu5nfdf :: What is the binary form of the decimal number (167)₁₀? | = | = | = | =
+2afu37lkucm :: What is the binary form of the decimal number (27)₁₀? | = | = | = | =
+2go3td1vtwn :: What is the binary form of the decimal number (45)₁₀? | = | = | = | =
+29r5fu9y9eo :: What is the binary form of the decimal number (237)₁₀? | = | = | = | =
+ad1wicnz24 :: What is the binary form of the decimal number (221)₁₀? | = | = | = | =
+1hfkasd9ao0 :: What is the binary form of the decimal number (10)₁₀? | = | = | = | =
+7e1pi1i6fa :: What is the binary form of the decimal number (190)₁₀? | = | = | = | =
+1vseutcj8dq :: What is the binary form of the decimal number (252)₁₀? | = | = | = | =
+2a71z5ei31l :: What is the decimal value of the binary number (11010)₂? | = | = | = | =
+11ni21y1lwg :: What is the decimal value of the binary number (1101010)₂? | = | = | = | =
+uoga326gqx :: What is the decimal value of the binary number (1101110)₂? | = | = | = | =
+1s166vdjomo :: What is the decimal value of the binary number (101000)₂? | = | = | = | =
+1t0lwqz8uoc :: What is the decimal value of the binary number (1100001)₂? | = | = | = | =
+1gebd9vjagc :: What is the decimal value of the binary number (10010011)₂? | = | = | = | =
+2cs4brmuqk5 :: What is the decimal value of the binary number (1000000)₂? | = | = | = | =
+duy78xwjib :: What is the decimal value of the binary number (1101000)₂? | = | = | = | =
+kjy0m1ucq3 :: What is the decimal value of the binary number (11111011)₂? | = | = | = | =
+16fpypfb97o :: What is the decimal value of the binary number (1011100)₂? | = | = | = | =
+9hzo7khf80 :: What is the decimal value of the binary number (11011)₂? | = | = | = | =
+2gfo61vgqbw :: What is the decimal value of the binary number (1001010)₂? | = | = | = | =
+1cr3d7pxy7s :: What is the decimal value of the binary number (1011)₂? | = | = | = | =
+1j7jrbenz1g :: What is the decimal value of the binary number (11100111)₂? | = | = | = | =
+1yihhg2s96s :: What is the decimal value of the binary number (10010001)₂? | = | = | = | =
+1dflqdq80nk :: What is the decimal value of the binary number (11001000)₂? | = | = | = | =
+1i6z434lhah :: What is the decimal value of the binary number (11111100)₂? | = | = | = | =
+1e8e9199t20 :: What is the decimal value of the binary number (1100101)₂? | = | = | = | =
+10s5wuxwgon :: What is the decimal value of the binary number (110111)₂? | = | = | = | =
+11lq9svv0b5 :: What is the decimal value of the binary number (1000)₂? | = | = | = | =
+1evlm0yku61 :: What is the decimal value of the binary number (1111100)₂? | = | = | = | =
+zmj9jwm7yx :: What is the decimal value of the binary number (101101)₂? | = | = | = | =
+16b74dwhx02 :: What is the decimal value of the binary number (11100000)₂? | = | = | = | =
+1z624vkzpbp :: What is the decimal value of the binary number (11010110)₂? | = | = | = | =
+220m9fqapif :: What is the decimal value of the binary number (10000100)₂? | = | = | = | =
+4wcim58fac :: What is the decimal value of the binary number (11010001)₂? | = | = | = | =
+1oncq9frlk3 :: What is the decimal value of the binary number (1000100)₂? | = | = | = | =
+1c538atbtbf :: What is the decimal value of the binary number (10000111)₂? | = | = | = | =
+2g016cgxny9 :: What is the decimal value of the binary number (1110101)₂? | = | = | = | =
+s8o5id0jx8 :: What is the decimal value of the binary number (10111)₂? | = | = | = | =
+zkyrbxlh73 :: What is the decimal value of the binary number (11100001)₂? | = | = | = | =
+1e65nlkn91n :: What is the decimal value of the binary number (10100010)₂? | = | = | = | =
+179h5vmg89y :: What is the decimal value of the binary number (1000010)₂? | = | = | = | =
+1agdqspulh5 :: What is the decimal value of the binary number (1001100)₂? | = | = | = | =
+kuyu7d5psc :: What is the decimal value of the binary number (101010)₂? | = | = | = | =
+amqeim3c4e :: What is the decimal value of the binary number (11110000)₂? | = | = | = | =
+3fui18mk71 :: What is the decimal value of the binary number (11000011)₂? | = | = | = | =
+1g1q29toui9 :: What is the decimal value of the binary number (110)₂? | = | = | = | =
+1bbv4gtm1sk :: Convert (261)₁₀ into octal. | = | = | = | =
+2fmrsjsk6wb :: Convert (475)₁₀ into octal. | = | = | = | =
+1dwyz3auozm :: Convert (20)₁₀ into octal. | = | = | = | =
+kl1qnn2nw7 :: Convert (247)₁₀ into octal. | = | = | = | =
+22ab1rt5pl2 :: Convert (258)₁₀ into octal. | = | = | = | =
+1rwv02ddxkt :: Convert (256)₁₀ into octal. | = | = | = | =
+217nl655uiy :: Convert (253)₁₀ into octal. | = | = | = | =
+byj183i46a :: Convert (361)₁₀ into octal. | = | = | = | =
+20jf9s29hyr :: Convert (101)₁₀ into octal. | = | = | = | =
+a1n9u2k1bq :: Convert (303)₁₀ into octal. | = | = | = | =
+14jvzksjc3l :: Convert (245)₁₀ into octal. | = | = | = | =
+1hz59d9i2kc :: Convert (381)₁₀ into octal. | = | = | = | =
+27d05t8fb6l :: Convert (370)₁₀ into octal. | = | = | = | =
+12r4rw3jnpa :: Convert (479)₁₀ into octal. | = | = | = | =
+1upyr3gllh2 :: Convert (241)₁₀ into octal. | = | = | = | =
+iydyi28l89 :: Convert (458)₁₀ into octal. | = | = | = | =
+2b87fbg1be2 :: Convert (91)₁₀ into octal. | = | = | = | =
+2qbd5ybj33 :: Convert (383)₁₀ into octal. | = | = | = | =
+435gap6lcg :: Convert (63)₁₀ into octal. | = | = | = | =
+1ofc7xy1b1q :: Convert (169)₁₀ into octal. | = | = | = | =
+1ayxc3vut2p :: Convert (163)₁₀ into octal. | = | = | = | =
+2f560pt5lhk :: Convert (291)₁₀ into octal. | = | = | = | =
+a80akznopu :: Convert (93)₁₀ into octal. | = | = | = | =
+18dtl7l4n1c :: Convert (41)₁₀ into octal. | = | = | = | =
+1jdmidzjzzv :: Convert (1802)₁₀ into hexadecimal. | = | = | = | =
+17mjqsp6784 :: Convert (3222)₁₀ into hexadecimal. | = | = | = | =
+1fchzzg2skb :: Convert (3845)₁₀ into hexadecimal. | = | = | = | =
+1av7xwudfda :: Convert (1878)₁₀ into hexadecimal. | = | = | = | =
+690x2ymfw1 :: Convert (443)₁₀ into hexadecimal. | = | = | = | =
+22c34f2wc13 :: Convert (3829)₁₀ into hexadecimal. | = | = | = | =
+ganlc4p08i :: Convert (2902)₁₀ into hexadecimal. | = | = | = | =
+j73389uljx :: Convert (4074)₁₀ into hexadecimal. | = | = | = | =
+1ngdnirg19v :: Convert (3408)₁₀ into hexadecimal. | = | = | = | =
+1ozranw0u2 :: Convert (3187)₁₀ into hexadecimal. | = | = | = | =
+2f0ogrcfv60 :: Convert (906)₁₀ into hexadecimal. | = | = | = | =
+1a89geyqwxh :: Convert (1955)₁₀ into hexadecimal. | = | = | = | =
+1y1osccw0r7 :: Convert (1906)₁₀ into hexadecimal. | = | = | = | =
+2ddzzgq8blv :: Convert (3152)₁₀ into hexadecimal. | = | = | = | =
+219gdht5eoh :: Convert (783)₁₀ into hexadecimal. | = | = | = | =
+xumfgetsfq :: Convert (1117)₁₀ into hexadecimal. | = | = | = | =
+2c0nc6uyrdf :: Convert (2867)₁₀ into hexadecimal. | = | = | = | =
+1coiufuk413 :: Convert (955)₁₀ into hexadecimal. | = | = | = | =
+juaoap14py :: Convert (1829)₁₀ into hexadecimal. | = | = | = | =
+1t2g75naza3 :: Convert (1826)₁₀ into hexadecimal. | = | = | = | =
+h3119in87m :: Convert (3625)₁₀ into hexadecimal. | = | = | = | =
+1zg1z2tl818 :: Convert (2132)₁₀ into hexadecimal. | = | = | = | =
+cu8tlq4wm5 :: Convert (785)₁₀ into hexadecimal. | = | = | = | =
+m204am6oq8 :: Convert (3307)₁₀ into hexadecimal. | = | = | = | =
+1nok4aattq6 :: Convert (3167)₁₀ into hexadecimal. | = | = | = | =
+22631onggxz :: What is the decimal value of the hexadecimal number (E0)₁₆? | = | = | = | =
+117kfoqpf6y :: What is the decimal value of the hexadecimal number (70)₁₆? | = | = | = | =
+1hddn4nwejm :: What is the decimal value of the hexadecimal number (26)₁₆? | = | = | = | =
+rowoq2bh19 :: What is the decimal value of the hexadecimal number (20)₁₆? | = | = | = | =
+1bjf91bgikw :: What is the decimal value of the hexadecimal number (02)₁₆? | = | = | = | =
+1v2r9enjpo6 :: What is the decimal value of the hexadecimal number (24)₁₆? | = | = | = | =
+j127mcotd6 :: What is the decimal value of the hexadecimal number (BD)₁₆? | = | = | = | =
+lz1bf7792b :: What is the decimal value of the hexadecimal number (89)₁₆? | = | = | = | =
+14p1rq4j4ol :: What is the decimal value of the hexadecimal number (DB)₁₆? | = | = | = | =
+1ate91skuct :: What is the decimal value of the hexadecimal number (AC)₁₆? | = | = | = | =
+2bs4wylo0g6 :: What is the decimal value of the hexadecimal number (C0)₁₆? | = | = | = | =
+axuqbwj3qj :: What is the decimal value of the hexadecimal number (1C)₁₆? | = | = | = | =
+1el9s400exs :: What is the decimal value of the hexadecimal number (ED)₁₆? | = | = | = | =
+288p4wqrefk :: What is the decimal value of the hexadecimal number (3F)₁₆? | = | = | = | =
+1m7blvc8tf7 :: What is the decimal value of the hexadecimal number (E5)₁₆? | = | = | = | =
+it6ck4e03z :: What is the decimal value of the hexadecimal number (B1)₁₆? | = | = | = | =
+2gef7c4039g :: What is the decimal value of the hexadecimal number (85)₁₆? | = | = | = | =
+1ye2cwfclv6 :: What is the decimal value of the hexadecimal number (68)₁₆? | = | = | = | =
+kqkmd4p6l7 :: Add in binary: 111 + 11011 = ? | = | = | = | =
+1c56auuadej :: Add in binary: 11001 + 1101 = ? | = | = | = | =
+2f1cynrc9ft :: Add in binary: 11001 + 11 = ? | = | = | = | =
+a6ur61s2gw :: Add in binary: 11010 + 11 = ? | = | = | = | =
+19sitci6r5q :: Add in binary: 100 + 111011 = ? | = | = | = | =
+1k8ocgwlah1 :: Add in binary: 1100 + 11111 = ? | = | = | = | =
+1wzzu79uilj :: Add in binary: 1010 + 1000 = ? | = | = | = | =
+1cb2y9m804t :: Add in binary: 100110 + 1010 = ? | = | = | = | =
+2fch6zaliss :: Add in binary: 110111 + 101011 = ? | = | = | = | =
+kth0e9cps4 :: Add in binary: 111000 + 110111 = ? | = | = | = | =
+uxggjmy4p8 :: Add in binary: 1010 + 1100 = ? | = | = | = | =
+10mmb25hsb2 :: Add in binary: 10010 + 111000 = ? | = | = | = | =
+2bcq7ekyh6s :: Add in binary: 100011 + 11000 = ? | = | = | = | =
+2vk9ut5hj7 :: Add in binary: 10100 + 11100 = ? | = | = | = | =
+1nzg115n69e :: Add in binary: 110011 + 11 = ? | = | = | = | =
+1ps9oa9di38 :: What is the full form of "CPU"? | = | = | = | =
+154zb5uslxj :: What is the full form of "ALU"? | = | = | = | =
+28sj31zexdh :: What is the full form of "RAM"? | = | = | = | =
+1k2m79naugq :: What is the full form of "ROM"? | = | = | = | =
+2eptkevws6q :: What is the full form of "PROM"? | = | = | = | =
+yfd8uiys1s :: What is the full form of "EPROM"? | = | = | = | =
+226oe30lqua :: What is the full form of "BIOS"? | = | = | = | =
+13p47a3s93p :: What is the full form of "USB"? | = | = | = | =
+1rnyu2deq17 :: What is the full form of "HDD"? | = | = | = | =
+1iz8zzm6mqd :: What is the full form of "SSD"? | = | = | = | =
+20zi70zh61k :: What is the full form of "DVD"? | = | = | = | =
+k8ml51ehe2 :: What is the full form of "LED"? | = | = | = | =
+1qezponecta :: What is the full form of "LCD"? | = | = | = | =
+55ps7d7un5 :: What is the full form of "CRT"? | = | = | = | =
+48izb3ki2x :: What is the full form of "VDU"? | = | = | = | =
+eyyme80xx7 :: What is the full form of "GUI"? | = | = | = | =
+1lfssnje0la :: What is the full form of "CLI"? | = | = | = | =
+uhba4lyzm8 :: What is the full form of "OS"? | = | = | = | =
+gm8k8yvn6i :: What is the full form of "DOS"? | = | = | = | =
+1a71i8d8uly :: What is the full form of "HTML"? | = | = | = | =
+t7wnie2a58 :: What is the full form of "HTTP"? | = | = | = | =
+fxmseqlvtu :: What is the full form of "HTTPS"? | = | = | = | =
+276nawscsrv :: What is the full form of "FTP"? | = | = | = | =
+2d680x8rxkl :: What is the full form of "SMTP"? | = | = | = | =
+4288kuzl6o :: What is the full form of "POP"? | = | = | = | =
+q6wcez4ayn :: What is the full form of "IMAP"? | = | = | = | =
+mo7i5b7sa3 :: What is the full form of "TCP"? | = | = | = | =
+2e3nkxkfq1t :: What is the full form of "IP"? | = | = | = | =
+1iuh6iq8ley :: What is the full form of "DNS"? | = | = | = | =
+1mzuuikcrq0 :: What is the full form of "DHCP"? | = | = | = | =
+2dsv5vtg80y :: What is the full form of "LAN"? | = | = | = | =
+29dxdfmdr4 :: What is the full form of "WAN"? | = | = | = | =
+dclg4cd9dz :: What is the full form of "MAN"? | = | = | = | =
+2b9bi9pb4ah :: What is the full form of "PAN"? | = | = | = | =
+cian22wa35 :: What is the full form of "WLAN"? | = | = | = | =
+28vxwadwft8 :: What is the full form of "Wi-Fi"? | = | = | = | =
+u523514mi3 :: What is the full form of "ISP"? | = | = | = | =
+x668p39oi3 :: What is the full form of "WWW"? | = | = | = | =
+2twb73mn9m :: What is the full form of "URL"? | = | = | = | =
+s42fdcow22 :: What is the full form of "MODEM"? | = | = | = | =
+qcr3hja7o0 :: What is the full form of "NIC"? | = | = | = | =
+b7sa1tpj23 :: What is the full form of "MAC"? | = | = | = | =
+1id3y3xtdid :: What is the full form of "VPN"? | = | = | = | =
+24wbvl6kirk :: What is the full form of "OCR"? | = | = | = | =
+fema31t7mx :: What is the full form of "OMR"? | = | = | = | =
+1xuiibuatfi :: What is the full form of "MICR"? | = | = | = | =
+e5isrtbdwe :: What is the full form of "BCR"? | = | = | = | =
+8ivvn8mv11 :: What is the full form of "DPI"? | = | = | = | =
+hlkn3ycro5 :: What is the full form of "PPM"? | = | = | = | =
+2f5jurdddq1 :: What is the full form of "RPM"? | = | = | = | =
+1rrb2d7tyka :: What is the full form of "ASCII"? | = | = | = | =
+274la13234d :: What is the full form of "BCD"? | = | = | = | =
+ivii4ak9s9 :: What is the full form of "EBCDIC"? | = | = | = | =
+tiah7lx09c :: What is the full form of "PDF"? | = | = | = | =
+k4x9v1pyi8 :: What is the full form of "JPEG"? | = | = | = | =
+1cu0tao0sym :: What is the full form of "GIF"? | = | = | = | =
+1h4ceo7kpa9 :: What is the full form of "PNG"? | = | = | = | =
+12sg5ygfypn :: What is the full form of "MP3"? | = | = | = | =
+1bsywsqbl2f :: What is the full form of "SQL"? | = | = | = | =
+fb9fvssenp :: What is the full form of "DBMS"? | = | = | = | =
+g5h31007xl :: What is the full form of "RDBMS"? | = | = | = | =
+1v0rptabn6c :: What is the full form of "AI"? | = | = | = | =
+sbnnnjplz2 :: What is the full form of "IoT"? | = | = | = | =
+2ayios6b6r7 :: What is the full form of "UPS"? | = | = | = | =
+wxnisun21k :: What is the full form of "SMPS"? | = | = | = | =
+22anps906xc :: What is the full form of "VGA"? | = | = | = | =
+5h4wvbwxaw :: What is the full form of "HDMI"? | = | = | = | =
+uyizo2tmx3 :: What is the full form of "IC"? | = | = | = | =
+1wd1b87bp3d :: What is the full form of "VLSI"? | = | = | = | =
+j6mr8j5u6e :: What is the full form of "ENIAC"? | = | = | = | =
+147rodgnhkq :: What is the full form of "UNIVAC"? | = | = | = | =
+159wldpbn0d :: What is the full form of "COBOL"? | = | = | = | =
+hjjhe84zd5 :: What is the full form of "FORTRAN"? | = | = | = | =
+2ggzd58swno :: What is the full form of "BASIC"? | = | = | = | =
+16vafjyu3kj :: What is the full form of "IDE"? | = | = | = | =
+1znf6noji4d :: What is the full form of "CAD"? | = | = | = | =
+5nxxnmiva3 :: What is the full form of "e-mail"? | = | = | = | =
+bz6rfh080g :: What is the full form of "CC"? | = | = | = | =
+19bbnuorhmq :: What is the full form of "BCC"? | = | = | = | =
+m22e7tm6xe :: What is the full form of "OTP"? | = | = | = | =
+cjq5vfxnyk :: What is the full form of "PIN"? | = | = | = | =
+axo05oxigg :: What is the full form of "ATM"? | = | = | = | =
+26au5mbokiq :: What is the full form of "UPI"? | = | = | = | =
+1kjsblshc6c :: What is the full form of "NEFT"? | = | = | = | =
+j2vjdj7o9d :: What is the full form of "RTGS"? | = | = | = | =
+24vfp4unswd :: What is the full form of "IMPS"? | = | = | = | =
+282o2dhxfc8 :: What is the full form of "KYC"? | = | = | = | =
+1p877o7mjtc :: What is the full form of "GPS"? | = | = | = | =
+2avyqml2ppp :: What is the full form of "SIM"? | = | = | = | =
+1oiduwru4sb :: What is the full form of "GSM"? | = | = | = | =
+1ileykwiv0w :: What is the full form of "CDMA"? | = | = | = | =
+2dbu9sq7ecw :: What is the full form of "LTE"? | = | = | = | =
+1k1rkuuy6dy :: What is the full form of "NFC"? | = | = | = | =
+1k9efqtoo2w :: What is the full form of "RFID"? | = | = | = | =
+1hkyocezalw :: What is the full form of "QR"? | = | = | = | =
+1kytaazbkv6 :: What is the full form of "CAPTCHA"? | = | = | = | =
+23vugpsh0ku :: What is the full form of "C-DAC"? | = | = | = | =
+ymn4rygqap :: What is the full form of "NIC (भारत)"? | = | = | = | =
+os1taejeol :: What is the full form of "CSC"? | = | = | = | =
+16ajd9j0nrl :: What is the full form of "ICT"? | = | = | = | =

@@ -7,6 +7,7 @@ import { t, nm, useLang, setLang } from './lib/i18n'
 import { Icon } from './components/ui'
 import { LogoMark } from './components/Logo'
 import { kindName } from './pages'
+import { qText, oText, needsEn } from './lib/qlang'
 import type { Done } from './App'
 
 const L = 'ABCD'
@@ -104,13 +105,13 @@ export function ExamPage({ quiz, finish, quit }: { quiz: Quiz; finish: (d: Done)
       <div className="cbt-body">
         <section className="cbt-q">
           <div className="cbt-qhead"><b>{t('cbt.qno', { n: z.i + 1 })}</b><span>{t('cbt.marksQ', { m: z.marks, n: z.neg ? '−' + z.neg : 0 })}</span></div>
-          {lang === 'en' && q.qe ? <><div className="cbt-qtext">{q.qe}</div><div className="cbt-qtext-en hi">{q.q}</div></>
-            : <><div className="cbt-qtext hi">{q.q}</div>{q.s === 'eng' && q.qe && <div className="cbt-qtext-en">{q.qe}</div>}
-              {lang === 'en' && !q.qe && /[\u0900-\u097F]/.test(q.q) && <div className="cbt-noen"><Icon name="info" size={13} /> {t('cbt.noEn')}</div>}</>}
+          <div className="cbt-qtext hi">{qText(q, lang)}</div>
+          {q.s === 'eng' && q.qe && lang !== 'en' && <div className="cbt-qtext-en">{q.qe}</div>}
+          {lang === 'en' && needsEn(q) && <div className="cbt-noen"><Icon name="info" size={13} /> {t('cbt.noEn')}</div>}
           <div className="cbt-opts" role="radiogroup">{q.o.map((o, j) => (
             <label key={j} className={`cbt-opt ${z.ans[z.i] === j ? 'sel' : ''}`}>
               <input type="radio" name={`q${z.i}`} checked={z.ans[z.i] === j} onChange={() => pick(j)} />
-              <span className="cbt-ol">{L[j]}</span><span className="hi">{o}</span>
+              <span className="cbt-ol">{L[j]}</span><span className="hi">{oText(q, j, lang) || o}</span>
             </label>))}</div>
           <div className="cbt-actions">
             <button className="btn cbt-mark" onClick={markNext}>{t('cbt.markNext')}</button>

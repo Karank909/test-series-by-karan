@@ -59,7 +59,7 @@ export interface Quiz { kind: Kind; title: string; s?: string; c?: string; mode:
   set?: number }
 
 /** Options are shuffled every time so answer positions can't be memorised. */
-const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) } }
+const mixOptions = (q: Q): Q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, o: ord.map(i => q.o[i]), oe: q.oe && ord.map(i => q.oe![i]), a: ord.indexOf(q.a) } }
 
 export const SET_SIZE = 20
 /** Questions of a chapter in a fixed order, so set 1, set 2 … stay the same each time. */

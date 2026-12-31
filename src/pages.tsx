@@ -5,8 +5,9 @@ import type { Q, Topic } from './data/types'
 import { useCloud, getCloud, updateProgress, attemptsFor, pyqList, pyqGet, pyqPdfUrl, pyqAsTest, type Progress, type SeriesTest, type AttemptRow, type Pyq } from './lib/cloud'
 import { accOf, allQuestions, dayKey, dueMistakes, record, seenPct, streak, marksOf, testWindow, testSize, patternTest, setCount, type Kind, type Quiz } from './lib/engine'
 import { GROUPS } from './data/groups'
+import { qText, oText } from './lib/qlang'
 import { Icon, PageHead, Section } from './components/ui'
-import { t, nm, getLang } from './lib/i18n'
+import { t, nm, getLang, useLang } from './lib/i18n'
 import { scene } from './components/scene'
 import type { Done } from './App'
 
@@ -372,6 +373,7 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
   const [z, setZ] = useState<Quiz>(quiz)
   const [now, setNow] = useState(Date.now())
   const exam = z.mode === 'exam', q = z.qs[z.i], n = z.qs.length, ch = z.ans[z.i]
+  const lang = useLang()
   const submit = (force = false) => {
     if (exam && !force && !z.armed && z.ans.some(a => a < 0)) { setZ({ ...z, armed: true }); return }
     if (exam) record(z.qs.map((qq, k) => ({ q: qq, ok: z.ans[k] === qq.a, skip: z.ans[k] < 0 })).filter(x => !x.skip))
@@ -416,9 +418,9 @@ export function QuizPage({ quiz, finish }: { quiz: Quiz; finish: (d: Done) => vo
       <div className="qcard">
         <div className="qhead"><span>{t('q.no', { i: z.i + 1, n })}</span><span className="muted small">{subject(q.s) ? nm(subject(q.s)!) : ''}</span></div>
         <div className="qbody">
-          <p className="qtext hi">{q.q}</p>{q.s === 'eng' && q.qe ? <p className="qtext-en">{q.qe}</p> : <div style={{ height: 14 }} />}
-          {q.o.map((o, j) => <button key={j} className={`opt ${cls(j)}`} onClick={() => pick(j)} disabled={!exam && z.shown} aria-pressed={ch === j}><span className="bub">{L[j]}</span><span className="hi">{o}</span></button>)}
-          {!exam && z.shown && <div className="explain"><b className={ch === q.a ? 'ok-txt' : 'bad-txt2'}>{ch === q.a ? t('q.right') : t('q.wrongAns', { a: `${L[q.a]}. ${q.o[q.a]}` })}</b><div className="hi">{q.x}</div></div>}
+          <p className="qtext hi">{qText(q, lang)}</p>{q.s === 'eng' && q.qe && lang !== 'en' ? <p className="qtext-en">{q.qe}</p> : <div style={{ height: 14 }} />}
+          {q.o.map((_, j) => <button key={j} className={`opt ${cls(j)}`} onClick={() => pick(j)} disabled={!exam && z.shown} aria-pressed={ch === j}><span className="bub">{L[j]}</span><span className="hi">{oText(q, j, lang)}</span></button>)}
+          {!exam && z.shown && <div className="explain"><b className={ch === q.a ? 'ok-txt' : 'bad-txt2'}>{ch === q.a ? t('q.right') : t('q.wrongAns', { a: `${L[q.a]}. ${oText(q, q.a, lang)}` })}</b><div className="hi">{q.x}</div></div>}
         </div>
         <div className={`qacts ${!exam ? 'sticky-acts' : ''}`}>
           {exam ? <>
@@ -479,9 +481,10 @@ export function ResultPage({ done, go, start }: { done: Done; go: Nav; start: St
   )
 }
 function ReviewRow({ n, q, a }: { n: number; q: Q; a: number }) {
-  return <div className="review"><div className="hi"><b>{n}.</b> {q.q}</div>
-    <div className={a === q.a ? 'ok-txt' : 'bad-txt2'}>{a === q.a ? t('rv.right') : a < 0 ? t('rv.skip') : t('rv.yours', { a: `${L[a]}. ${q.o[a]}` })}</div>
-    {a !== q.a && <div className="ok-txt">{t('rv.correct', { a: `${L[q.a]}. ${q.o[q.a]}` })}</div>}
+  const lang = useLang()
+  return <div className="review"><div className="hi"><b>{n}.</b> {qText(q, lang)}</div>
+    <div className={a === q.a ? 'ok-txt' : 'bad-txt2'}>{a === q.a ? t('rv.right') : a < 0 ? t('rv.skip') : t('rv.yours', { a: `${L[a]}. ${oText(q, a, lang)}` })}</div>
+    {a !== q.a && <div className="ok-txt">{t('rv.correct', { a: `${L[q.a]}. ${oText(q, q.a, lang)}` })}</div>}
     <div className="muted small hi">{q.x}</div></div>
 }
 
@@ -498,7 +501,7 @@ export function MistakesPage({ start }: { start: Start }) {
       </PageHead>
       {!items.length ? <div className="empty"><Icon name="ok" /> {t('mis.empty')}</div> :
         <div className="tbl-wrap"><table className="tbl stack"><thead><tr><th>{t('col.q')}</th><th>{t('col.subj')}</th><th>{t('col.ans')}</th><th>{t('col.next')}</th></tr></thead><tbody>
-          {items.map(({ q, m }) => <tr key={q!.id}><td className="hi">{q!.q}</td><td>{subject(q!.s) ? nm(subject(q!.s)!) : ''}</td><td className="hi">{q!.o[q!.a]}</td><td>{m.due <= dayKey() ? <span className="tag bad">{t('k.today')}</span> : fmtD(m.due)}</td></tr>)}
+          {items.map(({ q, m }) => <tr key={q!.id}><td className="hi">{qText(q!, getLang())}</td><td>{subject(q!.s) ? nm(subject(q!.s)!) : ''}</td><td className="hi">{oText(q!, q!.a, getLang())}</td><td>{m.due <= dayKey() ? <span className="tag bad">{t('k.today')}</span> : fmtD(m.due)}</td></tr>)}
         </tbody></table></div>}
     </div>
   )
@@ -542,7 +545,7 @@ export function PyqPage({ start, go }: { start: Start; go?: Nav }) {
     setBusy('t' + x.id)
     try {
       const full = await pyqGet(x.id)
-      const qs: Q[] = (full.questions ?? []).filter(y => y.a >= 0 && y.o.length === 4).map((y, i) => ({ id: `pyq.${x.id}.${i}`, s: y.s || 'pyq', c: 'pyq.' + x.id, q: y.q, qe: '', o: y.o, a: y.a, x: y.x ?? '' }))
+      const qs: Q[] = (full.questions ?? []).filter(y => y.a >= 0 && y.o.length === 4).map((y, i) => ({ id: `pyq.${x.id}.${i}`, s: y.s || 'pyq', c: 'pyq.' + x.id, q: y.q, qe: y.qe ?? '', o: y.o, oe: y.oe, a: y.a, x: y.x ?? '' }))
       start('series', { test: pyqAsTest(full), qs })
     } catch (e) { alert((e as Error).message) }
     setBusy('')
