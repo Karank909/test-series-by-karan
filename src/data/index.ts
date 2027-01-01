@@ -4,6 +4,7 @@ import { CG_NAMING, CG_PHYSIO, CG_WATER, CG_CLIMATE, CG_WILD, CG_AGRI, CG_INDUST
 import { EXTRA, BANK_ERRORS } from './bank'
 import { english, EN_ERRORS } from './en'
 import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
+import { BOOK_TOPICS } from './cg_book'
 import { MATHS2, REASONING2, ENGLISH2, HINDI2, COMPUTER2, CG_BHASHA, MORE_TOPICS } from './subjects3'
 
 export const SUBJECTS: Subject[] = [
@@ -15,7 +16,7 @@ export const SUBJECTS: Subject[] = [
   { id: 'eng', hi: 'सामान्य अंग्रेज़ी', en: 'General English', icon: 'font', tone: 'pink', chapters: [...ENGLISH, ...ENGLISH2] },
   { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: [...COMPUTER, ...COMPUTER2] },
 ]
-for (const s of SUBJECTS) for (const c of s.chapters) { const m = MORE_TOPICS[`${s.id}.${c.id}`]; if (m) c.topics = c.topics.concat(m) }
+for (const s of SUBJECTS) for (const c of s.chapters) { const k = `${s.id}.${c.id}`, m = MORE_TOPICS[k], b = BOOK_TOPICS[k]; if (m) c.topics = c.topics.concat(m); if (b) c.topics = c.topics.concat(b) }
 // add the text question banks (src/data/bank/*.txt) to their chapters; existing question ids stay the same
 for (const s of SUBJECTS) for (const c of s.chapters) {
   const add = EXTRA[`${s.id}.${c.id}`]; if (!add) continue
