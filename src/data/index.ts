@@ -20,7 +20,9 @@ export const SUBJECTS: Subject[] = [
 for (const s of SUBJECTS) for (const c of s.chapters) { const k = `${s.id}.${c.id}`, m = MORE_TOPICS[k], b = BOOK_TOPICS[k], b2 = BOOK2_TOPICS[k]
   const base = m ? c.topics.concat(m) : c.topics, book = [...(b ?? []), ...(b2 ?? [])]
   // Detailed book notes lead; the older short topics stay as a quick-revision block after them.
-  c.topics = book.length ? [...book, ...base.map(x => ({ ...x, quick: true }))] : base
+  // CG GK shows only the notes from Karan's book; the story lessons are off until new ones are made.
+  c.topics = s.id === 'cg' ? book : base
+  c.story = undefined
 }
 // add the text question banks (src/data/bank/*.txt) to their chapters; existing question ids stay the same
 for (const s of SUBJECTS) for (const c of s.chapters) {
