@@ -10,7 +10,7 @@ import { Icon } from './components/ui'
 import { LogoMark, Wordmark } from './components/Logo'
 import { SettingsPage } from './settings'
 import { applyTheme, applyLook, applyWarm, initialTheme, useTheme, useWarm } from './theme'
-import { t, useLang, setLang, useQLang, setQLang, type TKey } from './lib/i18n'
+import { t, useLang, setLang, type TKey } from './lib/i18n'
 import './extra.css'
 import './theme.css'
 import './design.css'
@@ -70,7 +70,7 @@ export default function App() {
 
   useEffect(() => { document.title = 'Test Series · Karan Typing & Computer Institute' }, [route])
 
-  const ql = useQLang(), [warm, , toggleWarm] = useWarm()
+  const [warm, , toggleWarm] = useWarm()
   // quick switches live in the sidebar footer toolbar and the phone profile sheet
   const warmTip = `${t('eye')}: ${warm !== 'off' ? 'ON' : 'OFF'}`
   if (cloud.status === 'loading') return <div className="login-wrap"><div className="muted">{t('loading')}</div></div>
@@ -104,7 +104,7 @@ export default function App() {
           <div className="who"><span className="av">{me.full_name.trim()[0]?.toUpperCase()}</span><div><b>{me.full_name}</b>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')} · {admin ? 'Admin' : me.batch || 'Student'}</span></div></div>
           <div className="foot-tools" role="toolbar" aria-label={t('u.menu')}>
-            <button className="ft-btn ft-lang" onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')} data-tip={t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')} aria-label={t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}><Icon name="lang" size={15} /><span>{ql === 'hi' ? 'हिं' : 'EN'}</span></button>
+            <button className="ft-btn ft-lang" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} data-tip={t('mlang.tip')} aria-label={t('mlang.tip')}><Icon name="lang" size={15} /><span>{lang === 'hi' ? 'हिं' : 'EN'}</span></button>
             <button className={`ft-btn ${warm !== 'off' ? 'on' : ''}`} onClick={toggleWarm} data-tip={warmTip} aria-label={warmTip} aria-pressed={warm !== 'off'}><Icon name="eye" size={16} /></button>
             <button className="ft-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} data-tip={theme === 'dark' ? t('day') : t('night')} aria-label={theme === 'dark' ? t('day') : t('night')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} /></button>
             <button className="ft-btn ft-out" onClick={doLogout} data-tip={t('logout')} aria-label={t('logout')}><Icon name="logout" size={16} /></button>
@@ -121,7 +121,7 @@ export default function App() {
           <div className="sheet-who"><span className="av lg">{initial}</span><div><b>{me.full_name}</b><span>{me.username}{me.batch ? ' · ' + me.batch : ''}</span>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')}</span></div></div>
           <button className="sheet-row" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />{theme === 'dark' ? t('day') : t('night')}</button>
-          <button className="sheet-row" onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')}><Icon name="lang" size={18} />{t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}</button>
+          <button className="sheet-row" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}><Icon name="lang" size={18} />{t('mlang.row')}</button>
           <button className="sheet-row" onClick={toggleWarm} aria-pressed={warm !== 'off'}><Icon name="eye" size={18} />{t('eye')}: {warm !== 'off' ? 'ON' : 'OFF'}</button>
           <button className="sheet-row" onClick={() => { setSheet(false); go('pyq') }}><Icon name="passage" size={18} />{t('nav.pyq')}</button>
           <button className="sheet-row" onClick={() => { setSheet(false); go('settings') }}><Icon name="settings" size={18} />{t('nav.settings')}</button>
