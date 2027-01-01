@@ -71,10 +71,8 @@ export default function App() {
   useEffect(() => { document.title = 'Test Series · Karan Typing & Computer Institute' }, [route])
 
   const ql = useQLang(), [warm, , toggleWarm] = useWarm()
-  // quick switch = question language only; menus and buttons are chosen in Settings
-  const langBtn = (cls: string) => <button className={cls} onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')} title={t('qlang.tip')}><Icon name="lang" size={14} />{t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}</button>
+  // quick switches live in the sidebar footer toolbar and the phone profile sheet
   const warmTip = `${t('eye')}: ${warm !== 'off' ? 'ON' : 'OFF'}`
-  const warmBtn = <button className={`theme-btn warm-btn ${warm !== 'off' ? 'on' : ''}`} onClick={toggleWarm} title={warmTip} aria-label={warmTip} aria-pressed={warm !== 'off'}><Icon name="eye" size={14} /></button>
   if (cloud.status === 'loading') return <div className="login-wrap"><div className="muted">{t('loading')}</div></div>
   // login screen: only the menu-language switch and day/night, kept small
   const loginCorner = <div className="corner-btns login-corner"><button className="theme-btn" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} aria-label="हिंदी / English">{lang === 'hi' ? 'English' : 'हिंदी'}</button>
@@ -105,9 +103,12 @@ export default function App() {
         <div className="side-foot">
           <div className="who"><span className="av">{me.full_name.trim()[0]?.toUpperCase()}</span><div><b>{me.full_name}</b>
             <span><i className={`sync-dot ${cloud.sync}`} />{cloud.sync === 'saving' ? t('sync.saving') : cloud.sync === 'offline' ? t('sync.offline') : t('sync.saved')} · {admin ? 'Admin' : me.batch || 'Student'}</span></div></div>
-          {langBtn('theme-btn lang-btn')}
-          <div className="row">{warmBtn}<button className="theme-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />{theme === 'dark' ? t('day') : t('night')}</button>
-            <button className="theme-btn" onClick={doLogout}><Icon name="logout" size={14} />{t('logout')}</button></div>
+          <div className="foot-tools" role="toolbar" aria-label={t('u.menu')}>
+            <button className="ft-btn ft-lang" onClick={() => setQLang(ql === 'hi' ? 'en' : 'hi')} data-tip={t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')} aria-label={t(ql === 'hi' ? 'qlang.hi' : 'qlang.en')}><Icon name="lang" size={15} /><span>{ql === 'hi' ? 'हिं' : 'EN'}</span></button>
+            <button className={`ft-btn ${warm !== 'off' ? 'on' : ''}`} onClick={toggleWarm} data-tip={warmTip} aria-label={warmTip} aria-pressed={warm !== 'off'}><Icon name="eye" size={16} /></button>
+            <button className="ft-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} data-tip={theme === 'dark' ? t('day') : t('night')} aria-label={theme === 'dark' ? t('day') : t('night')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} /></button>
+            <button className="ft-btn ft-out" onClick={doLogout} data-tip={t('logout')} aria-label={t('logout')}><Icon name="logout" size={16} /></button>
+          </div>
         </div>
       </aside>
       <header className="appbar">
