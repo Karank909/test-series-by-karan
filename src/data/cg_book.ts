@@ -229,9 +229,9 @@ const rocks: Topic[] = [
 ]
 
 export const BOOK_TOPICS: Record<string, Topic[]> = {
-  'cg.intro': [...intro, ...symbols, ...districts],
-  'cg.naming': naming,
+  'cg.intro': [...intro, ...symbols],
+  'cg.naming': [...naming, ...borders, ...districts],
   'cg.statehood': statehood,
-  'cg.geo': [...geo, ...borders],
+  'cg.geo': geo,
   'cg.physio': [...physio, ...rocks],
 }

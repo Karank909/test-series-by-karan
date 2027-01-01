@@ -5,6 +5,7 @@ import { EXTRA, BANK_ERRORS } from './bank'
 import { english, EN_ERRORS } from './en'
 import { CG_STYLE, INDIA, MATHS, REASONING, HINDI, ENGLISH, COMPUTER } from './subjects2'
 import { BOOK_TOPICS } from './cg_book'
+import { BOOK2_TOPICS } from './cg_book2'
 import { MATHS2, REASONING2, ENGLISH2, HINDI2, COMPUTER2, CG_BHASHA, MORE_TOPICS } from './subjects3'
 
 export const SUBJECTS: Subject[] = [
@@ -16,7 +17,11 @@ export const SUBJECTS: Subject[] = [
   { id: 'eng', hi: 'सामान्य अंग्रेज़ी', en: 'General English', icon: 'font', tone: 'pink', chapters: [...ENGLISH, ...ENGLISH2] },
   { id: 'comp', hi: 'कंप्यूटर ज्ञान', en: 'Computer Knowledge', icon: 'laptop', tone: 'red', chapters: [...COMPUTER, ...COMPUTER2] },
 ]
-for (const s of SUBJECTS) for (const c of s.chapters) { const k = `${s.id}.${c.id}`, m = MORE_TOPICS[k], b = BOOK_TOPICS[k]; if (m) c.topics = c.topics.concat(m); if (b) c.topics = c.topics.concat(b) }
+for (const s of SUBJECTS) for (const c of s.chapters) { const k = `${s.id}.${c.id}`, m = MORE_TOPICS[k], b = BOOK_TOPICS[k], b2 = BOOK2_TOPICS[k]
+  const base = m ? c.topics.concat(m) : c.topics, book = [...(b ?? []), ...(b2 ?? [])]
+  // Detailed book notes lead; the older short topics stay as a quick-revision block after them.
+  c.topics = book.length ? [...book, ...base.map(x => ({ ...x, quick: true }))] : base
+}
 // add the text question banks (src/data/bank/*.txt) to their chapters; existing question ids stay the same
 for (const s of SUBJECTS) for (const c of s.chapters) {
   const add = EXTRA[`${s.id}.${c.id}`]; if (!add) continue

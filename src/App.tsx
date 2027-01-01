@@ -18,6 +18,7 @@ import './looks.css'
 import './app.css'
 import './studio.css'
 import './system.css'
+import './notes.css'
 
 applyTheme(initialTheme())
 applyLook()

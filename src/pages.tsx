@@ -1,4 +1,5 @@
 import { MotiStrip } from './moti'
+import { NotesView, NotesSearch, hasCarriedQuery } from './notes'
 import { useEffect, useState } from 'react'
 import { SUBJECTS, subject, chapter, MOCK_MIX } from './data'
 import { PATTERNS } from './data/patterns'
@@ -134,6 +135,7 @@ export function SubjectsPage({ go }: { go: Nav }) {
   return (
     <div className="page">
       <PageHead title={t('nav.subjects')} sub={t('subj.sub')} icon="subjects" />
+      <NotesSearch go={go} />
       <div className="subj-rows">{SUBJECTS.map(s => { const a = subjAcc(p, s.id), r = readCount(p, s.id), n = allQuestions().filter(q => q.s === s.id).length; return (
         <button key={s.id} className="subj-row" onClick={() => go('subject:' + s.id)}>
           <span className={`badge-ic tone-${s.tone}`}><Icon name={s.icon} size={18} /></span>
@@ -189,15 +191,10 @@ export function SubjectPage({ id, go, start }: { id: string; go: Nav; start: Sta
 }
 
 // ================================================================ CHAPTER
-/** Make years, amounts and counts in a note line stand out. */
-function marked(line: string) {
-  const parts = line.split(/(\d[\d,.]*(?:\s?(?:ई\.|किमी|वर्ग किमी|हेक्टेयर|%|मीटर|किग्रा|करोड़|लाख))?)/)
-  return parts.map((x, k) => k % 2 ? <b key={k} className="num">{x}</b> : x)
-}
 export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Start }) {
   const { prog: p, content } = useCloud()
   const found = chapter(id)
-  const [tab, setTab] = useState<'story' | 'notes' | 'practice'>(() => found?.c.story ? 'story' : 'notes')
+  const [tab, setTab] = useState<'story' | 'notes' | 'practice'>(() => found?.c.story && !hasCarriedQuery() ? 'story' : 'notes')
   const [panel, setPanel] = useState(0)
   useEffect(() => { try { speechSynthesis.cancel() } catch { /* ignore */ } }, [panel, tab])
   if (!found) return <div className="empty">{t('notFound')} <button className="link" onClick={() => go('subjects')}>{t('allSubjects')}</button></div>
@@ -215,7 +212,6 @@ export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Sta
   const speak = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(pn.t); u.lang = 'hi-IN'; u.rate = .95; speechSynthesis.speak(u) } catch { alert(t('noVoice')) } }
   const sets = setCount(id)
   const lastSet = (k: number) => [...p.results].reverse().find(r => r.kind === 'practice' && r.c === id && r.set === k)
-  const jump = (k: number) => document.getElementById(`tp-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
     <div className="page chapter">
       <div><button className="btn sm ghost" onClick={() => go('subject:' + s.id)}><Icon name="back" size={12} /> {nm(s)}</button></div>
@@ -240,12 +236,7 @@ export function ChapterPage({ id, go, start }: { id: string; go: Nav; start: Sta
 
       {tab === 'notes' && <>
         {!topics.length ? <div className="empty"><Icon name="info" /> {t('u.notesSoon')}</div> : <>
-          {topics.length > 1 && <nav className="topic-chips" aria-label={t('u.topics')}><span>{t('u.topics')}</span>{topics.map((tp, k) => <button key={k} onClick={() => jump(k)}>{tp.t}</button>)}</nav>}
-          <div className="notes-flow">{topics.map((tp, k) => <article className="note-sec" id={`tp-${k}`} key={k}>
-            <h3 className="hi">{tp.t}</h3>{bi && <span className="muted small">{tp.te}</span>}
-            <ul className="note-pts">{tp.pts.map(([h, e], i) => <li key={i} className="hi">{marked(h)}{bi && e && <span className="en">{e}</span>}</li>)}</ul>
-            {tp.trick && <div className="trick"><Icon name="magic" size={16} /><div><b>{t('trick')}</b> {tp.trick}</div></div>}
-          </article>)}</div>
+          <NotesView topics={topics} bi={bi} />
         </>}
         <div className="read-done">
           {readOn ? <span className="ok-txt"><Icon name="ok" size={15} /> {t('u.readOn', { d: fmtD(readOn) })}</span> : null}
